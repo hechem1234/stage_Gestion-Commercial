@@ -1,0 +1,18 @@
+<div class="order-summary">
+    <h3>Bills</h3>
+    <div *ngFor="let order of orders">
+      <div class="order-item">
+        <img [src]="order.image" alt="{{ order.label }}">
+        <p>{{ order.label }}</p>
+        <p>{{ order.quantity }} x {{ order.price | currency }}</p>
+      </div>
+    </div>
+  
+    <div class="totals">
+      <p>Subtotal: {{ subtotal | currency }}</p>
+      <p>Discount: {{ discount | currency }}</p>
+      <p>Tax: {{ tax | currency }}</p>
+      <p>Total: {{ total | currency }}</p>
+    </div>
+  </div>
+  

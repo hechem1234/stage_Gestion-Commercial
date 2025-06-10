@@ -1,0 +1,9 @@
+<div class="menu-item">
+    <img [src]="item.image" alt="{{ item.label }}">
+    <div class="item-details">
+      <h3>{{ item.label }}</h3>
+      <p>{{ item.price  }}</p>
+      <button mat-raised-button color="primary" (click)="addToBilling(item)">Add to Billing</button>
+    </div>
+  </div>
+  
