@@ -1,0 +1,44 @@
+/* Plein écran pour le formulaire */
+.article-form {
+  max-width: 100%;
+  width: 100%;
+  padding: 2rem;
+  box-sizing: border-box;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* En-tête du formulaire */
+.article-form h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+/* Organisation des champs par ligne */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Chaque champ prend une part égale de l’espace */
+.form-row mat-form-field {
+  flex: 1 1 30%;
+  min-width: 200px;
+}
+
+/* Boutons d'action */
+.article-form button {
+  margin-right: 1rem;
+}
+
+/* Bouton "Fermer" en haut à gauche */
+.left-buttons {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+}

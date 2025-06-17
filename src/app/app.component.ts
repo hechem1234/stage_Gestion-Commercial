@@ -132,6 +132,18 @@ export class AppComponent {
      * Add your own routes here
      */
     this.navigationService.items = [
+       {
+        type: "subheading",
+        label: "Gestion",
+        children: [
+          {
+            type: "link",
+            label: "Gestion Article",
+            route: "pages/param-article/home",
+            icon: "mat:insights",
+          },
+        ],
+      },
       {
         type: "subheading",
         label: "Dashboards",

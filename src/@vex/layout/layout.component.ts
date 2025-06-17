@@ -41,6 +41,7 @@ export class LayoutComponent implements OnInit, AfterViewInit {
     startWith(null),
     map(() => checkRouterChildsData(this.router.routerState.root.snapshot, data => data.containerEnabled))
   );
+  
 
   searchOpen$ = this.layoutService.searchOpen$;
 
@@ -88,6 +89,7 @@ export class LayoutComponent implements OnInit, AfterViewInit {
       filter(([event, matches]) => !matches),
       untilDestroyed(this)
     ).subscribe(() => this.sidenav.close());
+    
   }
 
   ngAfterViewInit(): void {

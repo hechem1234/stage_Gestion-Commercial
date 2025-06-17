@@ -1,3 +1,4 @@
+
 <div [class.container]="isVerticalLayout$ | async" class="toolbar w-full px-gutter flex items-center">
   <button (click)="openSidenav()" [class.hidden]="!mobileQuery" mat-icon-button type="button">
     <mat-icon svgIcon="mat:menu"></mat-icon>
@@ -10,14 +11,14 @@
     <h1 [class.hidden]="!mobileQuery" class="title ltr:pl-4 rtl:pr-4 m-0 select-none">VEX</h1>
   </a>
 
-  <button *ngIf="isHorizontalLayout$ | async"
+  <!-- <button *ngIf="isHorizontalLayout$ | async"
           [class.hidden]="mobileQuery"
           [matMenuTriggerFor]="addNewMenu"
           color="primary"
           mat-flat-button
           type="button">Add New
-  </button>
-
+  </button> -->
+<!-- 
   <mat-menu #addNewMenu="matMenu" [overlapTrigger]="false" xPosition="after" yPosition="below">
     <button mat-menu-item>
       <mat-icon svgIcon="mat:person_add"></mat-icon>
@@ -38,9 +39,9 @@
       <mat-icon svgIcon="mat:ballot"></mat-icon>
       <span>Add Document</span>
     </button>
-  </mat-menu>
+  </mat-menu> -->
 
-  <mat-menu #documentMenu="matMenu">
+  <!-- <mat-menu #documentMenu="matMenu">
     <button mat-menu-item>
       <mat-icon svgIcon="mat:description"></mat-icon>
       <span>Add Quote</span>
@@ -75,22 +76,22 @@
        [class.hidden]="mobileQuery"
        class="px-gutter flex-none flex items-center">
     <vex-navigation-item *ngFor="let item of navigationItems" [item]="item"></vex-navigation-item>
-  </div>
+  </div> -->
 
   <span class="flex-1"></span>
 
   <div class="-mx-1 flex items-center">
-    <div class="px-1">
+    <!-- <div class="px-1">
       <button (click)="openSearch()" mat-icon-button type="button">
         <mat-icon color="primary" svgIcon="mat:search"></mat-icon>
       </button>
-    </div>
+    </div> -->
 
-    <div class="px-1">
+    <!-- <div class="px-1">
       <vex-toolbar-notifications></vex-toolbar-notifications>
-    </div>
+    </div> -->
 
-    <div class="px-1">
+    <!-- <div class="px-1">
       <button (click)="openQuickpanel()" mat-icon-button type="button">
         <mat-icon color="primary" svgIcon="mat:bookmarks"></mat-icon>
       </button>
@@ -99,8 +100,8 @@
     <div class="px-1">
       <button [matMenuTriggerFor]="languageMenu" mat-icon-button type="button">
         <mat-icon svgIcon="flag:united-states"></mat-icon>
-      </button>
-    </div>
+      </button> -->
+    <!-- </div> -->
 
     <div *ngIf="userVisible$ | async" class="px-1">
       <vex-toolbar-user></vex-toolbar-user>
@@ -112,10 +113,10 @@
         <span>English</span>
       </button>
 
-      <button mat-menu-item>
+      <!-- <button mat-menu-item>
         <mat-icon svgIcon="flag:germany"></mat-icon>
         <span>German</span>
-      </button>
+      </button> -->
     </mat-menu>
   </div>
 </div>

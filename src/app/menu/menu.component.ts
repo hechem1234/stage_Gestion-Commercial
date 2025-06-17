@@ -23,8 +23,8 @@ export class MenuComponent implements OnInit {
   }
   links: (Link & { icon: string })[] = [
     {
-      label: 'Stock',
-      route: '/apps/aio-table',
+      label: 'Parameters De Base',
+      route: '/pages/param-article/home',
       icon: 'mat:store'
     },
     {

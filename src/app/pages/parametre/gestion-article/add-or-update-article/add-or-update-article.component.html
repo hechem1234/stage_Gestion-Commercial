@@ -1,0 +1,53 @@
+
+
+<div class="left-buttons">
+    <button mat-button style="background-color: red; color:white" (click)="fermerAdd()">Fermer</button>
+</div>
+<form (ngSubmit)="onSubmit()" [formGroup]="mainForm" class="article-form">
+  <h2>Ajouter un Article</h2>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>ID Article</mat-label>
+      <input matInput formControlName="id_article" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nom Article</mat-label>
+      <input matInput formControlName="nom_article" required>
+    </mat-form-field>
+  </div>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Unité</mat-label>
+      <input matInput formControlName="unite">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>TVA</mat-label>
+      <input matInput formControlName="tva">
+    </mat-form-field>
+  </div>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Marque</mat-label>
+      <input matInput formControlName="marque">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Famille Article</mat-label>
+      <input matInput formControlName="famille_article">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Catégorie</mat-label>
+      <input matInput formControlName="categorie">
+    </mat-form-field>
+  </div>
+<div class="actions flex items-center justify-end gap-2">
+                <button mat-button type="button" (click)="fermerAdd()">Annuler</button>
+                <button mat-raised-button color="primary" type="submit">Ajouter</button>
+            </div>
+        </form>
