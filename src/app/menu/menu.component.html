@@ -15,9 +15,10 @@
       <div *ngFor="let link of links; trackBy: trackByRoute" class="bg-foreground rounded-lg">
         <a #rla="routerLinkActive"
           [ngClass]="{ 'border-primary bg-primary/10': rla.isActive, 'hover:bg-app-bar border-gray-200 border-transparent': !rla.isActive }"
-          [routerLink]="link.route"
+          [routerLink]="link.route" (click)="storeLinkLabel(link.label)"
           class="border block text-center p-6 trans-ease-out cursor-pointer relative text-dark flex flex-col items-center justify-center rounded-lg"
           matRipple routerLinkActive="">
+
           <mat-icon [class.text-hint]="!rla.isActive" [class.text-primary]="rla.isActive" [svgIcon]="link.icon"
             class="trans-ease-out icon-3xl">
           </mat-icon>

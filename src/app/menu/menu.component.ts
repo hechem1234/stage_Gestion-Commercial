@@ -26,36 +26,42 @@ export class MenuComponent implements OnInit {
       label: 'Parameters De Base',
       route: '/pages/param-article/home',
       icon: 'mat:store'
+
     },
-    {
+    /**{
       label: 'Achat',
       route: '/apps/aio-table',
       icon: 'mat:add_shopping_cart'
-    },
+    },**/
     {
       label: 'Vente',
-      route: '/apps/aio-table',
+      route: '/pages/vente-devis/home',
       icon: 'mat:trending_up'
     },
-    {
+    /**{
       label: 'Fabrication',
       route: '/apps/aio-table',
       icon: 'mat:settings'
-    },
+    },**/
     {
       label: 'Caisse',
       route: '/modeCaisse',
       icon: 'mat:airplay'
     },
-    {
+    /**{
       label: 'Finance',
       route: '/apps/aio-table',
       icon: 'mat:attach_money'
-    }
+    }**/
   ];
 
   trackByRoute = trackByRoute;
 
+  storeLinkLabel(label: string) {
+    localStorage.setItem('lastClick', label)
+     
+  }
+ 
 
   ngOnInit() {
   }

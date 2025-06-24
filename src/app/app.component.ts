@@ -1,4 +1,4 @@
-import { Component, Inject, LOCALE_ID, Renderer2 } from "@angular/core";
+import { Component, Inject, LOCALE_ID, OnInit, Renderer2 } from "@angular/core";
 import { ConfigService } from "../@vex/config/config.service";
 import { Settings } from "luxon";
 import { DOCUMENT } from "@angular/common";
@@ -19,13 +19,15 @@ import {
   ColorVariable,
   colorVariables,
 } from "../@vex/components/config-panel/color-variables";
+import { link } from "fs";
 
 @Component({
   selector: "vex-root",
   templateUrl: "./app.component.html",
   styleUrls: ["./app.component.scss"],
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+
   constructor(
     private configService: ConfigService,
     private renderer: Renderer2,
@@ -127,24 +129,66 @@ export class AppComponent {
         });
       }
     });
+  }
+  ngOnInit() {
+    const role = localStorage.getItem('lastClick')
+    if (role) {
+      this.updateMenu(role);
+    }
+  }
+  updateMenu(role: string) {
+    let menuItems = [];
+    if (role === 'Parameters De Base') {
+      menuItems = [
+        {
+          type: "subheading",
+          label: "Gestion",
+          children: [
+            {
+              type: "link",
+              label: "Gestion Article",
+              route: "pages/param-article/home",
+              icon: "mat:insights",
+            },
+            {
+              type: "link",
+              label: "Gestion Client",
+              route: "pages/param-client/home",
+              icon: "mat:person_outline",
+            },
+          ],
+        },
+      ]
 
-    /**
-     * Add your own routes here
-     */
-    this.navigationService.items = [
-       {
-        type: "subheading",
-        label: "Gestion",
-        children: [
-          {
-            type: "link",
-            label: "Gestion Article",
-            route: "pages/param-article/home",
-            icon: "mat:insights",
-          },
-        ],
-      },
-      {
+    } else if (role === 'Vente') {
+
+      menuItems = [
+        {
+          type: "subheading",
+          label: "vente",
+          children: [
+            {
+              type: "link",
+              label: "Devis",
+              route: "pages/vente-devis/home",
+              icon: "mat:insights",
+
+            },
+
+          ],
+        },
+      ]
+
+    }
+    this.navigationService.items = menuItems;
+  }
+}
+/**
+ * Add your own routes here
+ */
+//  if()
+
+/**{
         type: "subheading",
         label: "Dashboards",
         children: [
@@ -255,7 +299,4 @@ export class AppComponent {
         label: "Configuration",
         route: () => this.layoutService.openConfigpanel(),
         icon: "mat:settings",
-      },
-    ];
-  }
-}
+      },**/

@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Observable, of, ReplaySubject } from 'rxjs';
-import { filter } from 'rxjs/operators';
+
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -125,7 +125,7 @@ export class GestionArticleComponent implements OnInit, AfterViewInit {
 
 updateCustomer(row):void{}
 
-  fermer(){}
+  fermer(){this.router.navigate(['/menu'])}
 
 
   onFilterChange(value: string) {

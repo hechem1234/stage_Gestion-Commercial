@@ -1,4 +1,3 @@
-import { ar } from "date-fns/locale";
 
 export class  article {
   id_article:number;

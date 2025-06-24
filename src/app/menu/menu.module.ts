@@ -18,7 +18,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
     MatButtonModule,
     MatExpansionModule,
     MatRippleModule,
-    MatIconModule
+    MatIconModule,
   ]
 })
 export class MenuModule {

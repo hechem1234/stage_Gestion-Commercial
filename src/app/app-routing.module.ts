@@ -95,6 +95,14 @@ const routes: VexRoutes = [
             path: 'param-article',
             loadChildren: () => import('./pages/parametre/gestion-article/gestion-article.module').then(m => m.GestionArticleModule)
           },
+            {
+            path: 'param-client',
+            loadChildren: () => import('./pages/parametre/gestion-client/gestion-client.module').then(m => m.GestionClientModule)
+          },
+             {
+            path: 'vente-devis',
+            loadChildren: () => import('./pages/vente/devis/devis.module').then(m => m.DevisModule)
+          },
          
           {
             path: 'error-404',
