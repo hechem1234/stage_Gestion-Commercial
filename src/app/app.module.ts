@@ -12,7 +12,7 @@ import { ContainedBarComponent } from '../@vex/components/contained-bar/containe
 
 
 @NgModule({
-  declarations: [AppComponent, ContainedBarComponent],
+  declarations: [AppComponent, ContainedBarComponent ],
   imports: [
     BrowserModule,
     AppRoutingModule,

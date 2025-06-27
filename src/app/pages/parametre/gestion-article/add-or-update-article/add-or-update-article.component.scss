@@ -4,18 +4,12 @@
   width: 100%;
   padding: 2rem;
   box-sizing: border-box;
-  background-color: #f9f9f9;
+  
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* En-tête du formulaire */
-.article-form h2 {
-  text-align: center;
-  margin-bottom: 2rem;
-  font-size: 1.8rem;
-}
 
 /* Organisation des champs par ligne */
 .form-row {
@@ -25,20 +19,39 @@
   margin-bottom: 1.5rem;
 }
 
-/* Chaque champ prend une part égale de l’espace */
+
 .form-row mat-form-field {
   flex: 1 1 30%;
   min-width: 200px;
 }
 
-/* Boutons d'action */
 .article-form button {
   margin-right: 1rem;
 }
 
-/* Bouton "Fermer" en haut à gauche */
-.left-buttons {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
+
+
+
+
+
+.fixed {
+  position: fixed;
+}
+.inset-0 {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.bg-opacity-50 {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.z-50 {
+  z-index: 50;
+}
+.max-h-\[90vh\] {
+  max-height: 90vh;
+}
+.overflow-y-auto {
+  overflow-y: auto;
 }

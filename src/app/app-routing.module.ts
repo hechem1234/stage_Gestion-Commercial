@@ -82,15 +82,7 @@ const routes: VexRoutes = [
       {
         path: 'pages',
         children: [
-          // {
-          //   path: 'pricing',
-          //   loadChildren: () => import('./pages/pages/pricing/pricing.module').then(m => m.PricingModule)
-          // },
- 
-          // {
-          //   path: 'guides',
-          //   loadChildren: () => import('./pages/pages/guides/guides.module').then(m => m.GuidesModule)
-          // },
+
           {
             path: 'param-article',
             loadChildren: () => import('./pages/parametre/gestion-article/gestion-article.module').then(m => m.GestionArticleModule)
@@ -99,6 +91,27 @@ const routes: VexRoutes = [
             path: 'param-client',
             loadChildren: () => import('./pages/parametre/gestion-client/gestion-client.module').then(m => m.GestionClientModule)
           },
+           
+          { path: 'param-tva',
+            loadChildren: () => import('./pages/parametre/gestion-tva/gestion-tva.module').then(m => m.GestionTvaModule)
+          },
+           {path: 'param-categorie',
+            loadChildren: () => import('./pages/parametre/gestion-categorie/gestion-categorie.module').then(m => m.GestionCategorieModule)
+          },
+             {path: 'param-unite',
+            loadChildren: () => import('./pages/parametre/gestion-unite/gestion-unite.module').then(m => m.GestionUniteModule)
+          },
+          {path: 'param-ordre-achat',
+            loadChildren: () => import('./pages/parametre/gestion-ordre-achat/gestion-ordre-achat.module').then(m => m.GestionOrdreAchatModule)
+          },
+          {path: 'param-code-art-equi',
+            loadChildren: () => import('./pages/parametre/gestion-code-art-equi/gestion-code-art-equi.module').then(m => m.GestionCodeArtEquiModule)
+          },
+          {path: 'param-famille-article',
+            loadChildren: () => import('./pages/parametre/gestion-famille-article/gestion-famille-article.module').then(m => m.GestionFamilleArticleModule)
+          },
+
+          
              {
             path: 'vente-devis',
             loadChildren: () => import('./pages/vente/devis/devis.module').then(m => m.DevisModule)

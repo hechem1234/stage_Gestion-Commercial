@@ -9,35 +9,131 @@ import { Router } from '@angular/router';
 })
 export class AddOrUpdateArticleComponent {
   mainForm!: FormGroup;
-   articles: any[] = [];
- 
-  constructor(private fb:FormBuilder,private router:Router){
-   
-  }
-  
-  ngOnInit():void{this.initmainform()}
-
-
-    initmainform(): void {
+  images: any[] = [];
+  familleOptions: string[] = ['test', 'test'];
+  typeOptions: string[] = ['test', 'test'];
+  marqueOptions: string[] = ['test', 'test'];
+  categorieOptions: string[] = ['test', 'test',];
+  tvaOptions: number[] = [0, 1];
+  fabricantOptions: string[] = ['test', 'test'];
+  refFrsOptions: string[] = ['test', 'test'];
+  uniteOptions: string[] = ['test', 'test'];
+  cabFabricantOptions: string[] = ['test', , 'test'];
+  showSummary = false;
+  constructor(private fb: FormBuilder, private router: Router) {
     this.mainForm = this.fb.group({
-      id_article: [''],
-      nom_article: [''],
-      unite: [''],
-      tva: [''],
+      famille: [''],
+      réference: [''],
+      type: [''],
       marque: [''],
-      famille_article: [''],
-      categorie: ['']
+      désignation: [''],
+      catégorie: [''],
+      tva: [''],
+      fabriquant: [''],
+      fournisseur: [''],
+      ref_frs: [''],
+      casier: [''],
+      unité: [''],
+      code_douane: [''],
+      càb_fabriquant: [''],
+      càb_interne: [''],
+      N_ordre: [''],
+      pa_devise: [''],
+      coef_achat: [''],
+      coef_vente: [''],
+      pa_unité: [''],
+      unité_achat: [''],
+      coefficient: [''],
+      pa_brut: [''],
+      rem2: [''],
+      rem1: [''],
+      fodec: [''],
+      dcons: [''],
+      panetht: [''],
+      panetttc: [''],
+      pamp: [''],
+      calc_sur: [''],
+      marge: [''],
+      pvhit: [''],
+      pvttc: [''],
+      prix_public: [''],
+      marge_min: [''],
+      pvht_min: [''],
+      pvttc_min: [''],
+      rem_vente: [''],
+      rem_max: [''],
+      qté_promo: [''],
+      rem_promo: [''],
+      pvht_promo: [''],
+      qté_stock_max: [''],
+      qté_stock_min: [''],
+      qté_embalage_vente: [''],
+      qté_embalage_achat: [''],
+      complément_de_prix: [''],
+      colisage: [''],
+      unité_par_colis: [''],
+      poids_unitaire: [''],
+      date_péromption: [''],
+      rayon: [''],
+      etage: [''],
+      description: [''],
+      qté_stock: [''],
+      inventaire: [''],
+      reliquat: [''],
+      encours: [''],
+      point_bonus: [''],
+      commision: [''],
     });
+
   }
-  fermerAdd():void{
+
+  ngOnInit(): void { }
+
+
+
+  fermerAdd(): void {
     this.router.navigate(['/pages/param-article/home']);
   }
-    onSubmit(): void {
-    if (this.mainForm.valid) {
-      this.articles.push(this.mainForm.value);
-      console.log("Article ajouté :", this.mainForm.value);
-      console.log("Liste des articles :", this.articles);
-      this.fermerAdd();
+  save() {
+    this.showSummary = true;
+  }
+
+  // Ajoutez cette nouvelle méthode :
+  confirmAdd() {
+    const article = this.mainForm.value;
+    console.log('Article à ajouter:', article);
+    this.showSummary = false;
+    // Ici vous pouvez ajouter la logique pour enregistrer l'article
+  }
+  onFileSelected(event: any): void {
+    const files = event.target.files;
+    if (files) {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const reader = new FileReader();
+
+        reader.onload = (e: any) => {
+          this.images.push({
+            file: file,
+            previewUrl: e.target.result,
+            isMain: this.images.length === 0
+          });
+        };
+
+        reader.readAsDataURL(file);
+      }
     }
   }
+
+
+  removeImage(index: number): void {
+    this.images.splice(index, 1);
+
+    if (this.images.length > 0 && !this.images.some(img => img.isMain)) {
+      this.images[0].isMain = true;
+    }
+  }
+
+
+
 }

@@ -3,6 +3,8 @@ import { Link } from '../../@vex/interfaces/link.interface';
 import { trackByRoute } from '../../@vex/utils/track-by';
 import { fadeInUp400ms } from '../../@vex/animations/fade-in-up.animation';
 import { stagger40ms } from '../../@vex/animations/stagger.animation';
+import { AppComponent } from '../app.component';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -17,7 +19,7 @@ import { stagger40ms } from '../../@vex/animations/stagger.animation';
 export class MenuComponent implements OnInit {
 
   constructor(
-
+private appComponent : AppComponent,private router:Router
   ) {
 
   }
@@ -28,11 +30,7 @@ export class MenuComponent implements OnInit {
       icon: 'mat:store'
 
     },
-    /**{
-      label: 'Achat',
-      route: '/apps/aio-table',
-      icon: 'mat:add_shopping_cart'
-    },**/
+
     {
       label: 'Vente',
       route: '/pages/vente-devis/home',
@@ -57,9 +55,10 @@ export class MenuComponent implements OnInit {
 
   trackByRoute = trackByRoute;
 
-  storeLinkLabel(label: string) {
+  storeLinkLabel(label: string, route:any) {
     localStorage.setItem('lastClick', label)
-     
+    this.appComponent.setRole(label);
+    this.router.navigateByUrl(route);
   }
  
 

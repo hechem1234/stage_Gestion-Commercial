@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import {  FormArray, Validators } from '@angular/forms';
+import { FormArray, Validators } from '@angular/forms';
 
 @Component({
   selector: 'vex-add-or-update-client',
@@ -10,97 +10,80 @@ import {  FormArray, Validators } from '@angular/forms';
 })
 export class AddOrUpdateClientComponent {
 
-mainForm!: FormGroup;
-showSummary = false;
-   
-   familles:string[] = ['test1', 'test2'];
-   types:string[] = ['test2', 'test1'];
-   tarifs:string[] = ['test1', 'test2'];
-   modesReglement:string[] = ['test1', 'test2'];
-   banques:string[] = ['test1', 'test2'];
-   depots:string[] = ['test1', 'test2'];
-   ribComptes:string[] = ['test1', 'test2'];
+  mainForm!: FormGroup;
+  showSummary = false;
 
+  familles: string[] = ['test1', 'test2'];
+  types: string[] = ['test2', 'test1'];
+  tarifs: string[] = ['test1', 'test2'];
+  modesReglement: string[] = ['test1', 'test2'];
+  banques: string[] = ['test1', 'test2'];
+  depots: string[] = ['test1', 'test2'];
+  ribComptes: string[] = ['test1', 'test2'];
 
+  constructor(private fb: FormBuilder, private router: Router) {
+    this.mainForm = this.fb.group({
+      code: [''],
+      nom: [''],
+      Mf: [''],
+      famile: [''],
+      type: [''],
+      catégorie: [''],
+      tél1: [null],
+      tél2: [null],
+      fax: [null],
+      adresse: [''],
+      secteur: [''],
+      cp: [''],
+      ville: [''],
+      GSM1: [''],
+      GSM2: [''],
+      email1: [''],
+      email2: [''],
+      Resp: [''],
+      à_contacter: [''],
+      dépot: [''],
+      représentant: [''],
+      expedition: [''],
+      rib_compte: [''],
+      autorisation_N: [null],
+      date_fin: [null],
+      BCN: [null],
+      tarif: [null],
+      remis: [null],
+      majoration: [null],
+      plaf_crédit: [null],
+      marge: [null],
+      mod_reg: [''],
+      banque: [''],
+      rib: [''],
+      ville_r: [''],
+      adresse_r: [''],
+      nb_jour: [null],
+      observation: [''],
+      depot: [''],
+      zone: ['']
 
-
- 
-  constructor(private fb:FormBuilder,private router:Router){
-   
+    });
   }
-  
-  ngOnInit(){
-    
-    this.initmainform()
-    
+
+  ngOnInit() {
   }
 
-
-    initmainform(): void {
-this.mainForm = this.fb.group({
-
-  code: [''],
-  nom: [''],
-  Mf: [''],
-  famile: [''],
-  type: [''],
-  catégorie: [''],
-  tél1: [null],
-  tél2: [null],
-  fax: [null],
-  adresse: [''],
-  secteur: [''],
-  cp: [''],
-  ville: [''],
-  GSM1: [''],
-  GSM2: [''],
-  email1: [''],
-  email2: [''],
-  Resp: [''],
-  à_contacter: [''],
-  dépot: [''],
-  représentant: [''],
-  expedition: [''],
-  rib_compte: [''],
-  autorisation_N: [null],
-  date_fin: [null],
-  BCN: [null],
-  tarif: [null],
-  remis: [null],
-  majoration: [null],
-  plaf_crédit: [null],
-  marge: [null],
-  mod_reg: [''],
-  banque: [''],
-  rib: [''],
-  ville_r: [''],
-  adresse_r: [''],
-  nb_jour: [null],
-  observation: [''],
-  depot: [''],
-  zone:['']
-  
-   });
-  }
-  fermerAdd():void{
+  fermerAdd(): void {
     this.router.navigate(['/pages/param-client/home']);
   }
-    addclient() {
-     const client = this.mainForm.value;
-     
+  addclient() {
+    const client = this.mainForm.value;
+
   }
-  save(){
+  save() {
     this.showSummary = true;
   }
-
-  
-
   confirmAdd() {
-    
     const client = this.mainForm.value;
-    console.log('Client à ajouter:', client); 
+    console.log('Client à ajouter:', client);
     this.showSummary = false;
-    
   }
 }
 

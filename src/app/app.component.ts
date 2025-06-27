@@ -20,6 +20,7 @@ import {
   colorVariables,
 } from "../@vex/components/config-panel/color-variables";
 import { link } from "fs";
+import { BehaviorSubject } from "rxjs";
 
 @Component({
   selector: "vex-root",
@@ -27,6 +28,8 @@ import { link } from "fs";
   styleUrls: ["./app.component.scss"],
 })
 export class AppComponent implements OnInit {
+  private menuSubject = new BehaviorSubject<string>('');
+  menu$ = this.menuSubject.asObservable();
 
   constructor(
     private configService: ConfigService,
@@ -130,8 +133,13 @@ export class AppComponent implements OnInit {
       }
     });
   }
+  setRole(role: string) {
+    localStorage.setItem('lastClickedLabel', role);
+    this.updateMenu(role);
+  }
+
   ngOnInit() {
-    const role = localStorage.getItem('lastClick')
+    const role = localStorage.getItem('lastClickedLabel');
     if (role) {
       this.updateMenu(role);
     }
@@ -144,18 +152,57 @@ export class AppComponent implements OnInit {
           type: "subheading",
           label: "Gestion",
           children: [
+
             {
               type: "link",
               label: "Gestion Article",
               route: "pages/param-article/home",
-              icon: "mat:insights",
+              icon: "mat:inventory_2",
             },
             {
               type: "link",
               label: "Gestion Client",
               route: "pages/param-client/home",
-              icon: "mat:person_outline",
+              icon: "mat:people",
             },
+            {
+              type: "link",
+              label: "Gestion TVA",
+              route: "pages/param-tva/home",
+              icon: "mat:receipt_long",
+            },
+            {
+              type: "link",
+              label: "Gestion Catégorie",
+              route: "pages/param-categorie/home",
+              icon: "mat:category",
+            },
+            {
+              type: "link",
+              label: "Gestion Unité",
+              route: "pages/param-unite/home",
+              icon: "mat:straighten",
+            },
+            {
+              type: "link",
+              label: "Gestion Ordre Achat",
+              route: "pages/param-ordre-achat/home",
+              icon: "mat:shopping_cart",
+            },
+            {
+              type: "link",
+              label: "Gestion Code Article Equi",
+              route: "pages/param-code-art-equi/home",
+              icon: "mat:sync_alt",
+            },
+            {
+              type: "link",
+              label: "Gestion Famille Article",
+              route: "pages/param-famille-article/home",
+              icon: "mat:group_work",
+            }
+
+
           ],
         },
       ]
