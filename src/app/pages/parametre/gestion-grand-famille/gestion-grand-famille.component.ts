@@ -106,7 +106,7 @@ export class GestionGrandFamilleComponent  implements OnInit, AfterViewInit{
   updateGrandFamille(row): void { }
 
   fermer() {
-    this.router.navigate(['/menu']);
+    this.router.navigate(['']);
   }
 
   toggleColumnVisibility(column, event) {

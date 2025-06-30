@@ -104,7 +104,7 @@ export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
   updateCode(row): void { }
 
   fermer() {
-    this.router.navigate(['/menu']);
+    this.router.navigate(['']);
   }
 
   toggleColumnVisibility(column, event) {

@@ -100,7 +100,7 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
   updateCategorie(row): void {}
 
   fermer() {
-    this.router.navigate(['/menu']);
+    this.router.navigate(['']);
   }
 
   toggleColumnVisibility(column, event) {
