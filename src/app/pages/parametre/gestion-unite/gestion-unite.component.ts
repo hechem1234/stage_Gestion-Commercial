@@ -13,6 +13,7 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Unite } from '../../../models/unite.model';
 import { Router } from '@angular/router';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @UntilDestroy()
 @Component({
@@ -35,7 +36,8 @@ import { Router } from '@angular/router';
 export class GestionUniteComponent implements OnInit, AfterViewInit {
 
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
-  
+  @ViewChild('addUniteDialog') addUniteDialogTemplate!: TemplateRef<any>;
+
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
   selectedPrintOption: string = 'simple';
@@ -53,12 +55,17 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
   selection = new SelectionModel<Unite>(true, []);
   searchCtrl = new UntypedFormControl();
 
-  
+  labels = aioTableLabels;
+  addUniteForm: FormGroup;
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router) {
+  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+    this.addUniteForm = this.fb.group({
+      id: [''],
+      unite: ['']
+    });
   }
 
   get visibleColumns() {
@@ -70,7 +77,7 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
     
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
-    )
+    ).subscribe(value => this.onFilterChange(value));
   }
 
   ngAfterViewInit() {
@@ -78,7 +85,14 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
     this.dataSource.sort = this.sort;
   }
 
- 
+  onFilterChange(value: string) {
+    if (!this.dataSource) {
+      return;
+    }
+    value = value.trim();
+    value = value.toLowerCase();
+    this.dataSource.filter = value;
+  }
 
   deleteUnites(): void {}
   deleteUnite(): void {}
@@ -88,8 +102,6 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
   fermer() {
     this.router.navigate(['/menu']);
   }
-
- 
 
   toggleColumnVisibility(column, event) {
     event.stopPropagation();
@@ -103,8 +115,6 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
     return numSelected === numRows;
   }
 
-
-
   masterToggle() {
     this.isAllSelected() ?
       this.selection.clear() :
@@ -115,7 +125,19 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
     return column.property;
   }
 
-  addUnite(): void {
-    this.router.navigate(['pages/param-unite/add-unite']);
+  openAddUniteDialog(): void {
+    const dialogRef = this.dialog.open(this.addUniteDialogTemplate, {
+      width: '600px'
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Nouvelle unité:', result);
+      }
+    });
+  }
+
+  onNoClick(): void {
+    this.dialog.closeAll();
   }
 }

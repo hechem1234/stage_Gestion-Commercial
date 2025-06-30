@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { GestionCategorieComponent } from './gestion-categorie.component';
-import { AddCategorieComponent } from './add-categorie/add-categorie.component';
+
 
 const routes: Routes = [
   {
@@ -9,10 +9,7 @@ const routes: Routes = [
     component:GestionCategorieComponent,
     
   },
-   {
-    path:'add-categorie',
-    component:AddCategorieComponent,
-  }
+
 ];
 
 

@@ -13,6 +13,7 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Categorie } from '../../../models/categorie.model';
 import { Router } from '@angular/router';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @UntilDestroy()
 @Component({
@@ -35,7 +36,8 @@ import { Router } from '@angular/router';
 export class GestionCategorieComponent implements OnInit, AfterViewInit {
 
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
-  
+  @ViewChild('addCategorieDialog') addCategorieDialogTemplate!: TemplateRef<any>;
+
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
   selectedPrintOption: string = 'simple';
@@ -43,7 +45,6 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
   @Input()
   columns: TableColumn<Categorie>[] = [
     { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
-    
     { label: 'Catégorie', property: 'categorie', type: 'text', visible: true, cssClasses: ['text-secondary', 'font-medium'] },
     { label: 'Désignation', property: 'designation', type: 'text', visible: true, cssClasses: ['text-secondary'] }
   ];
@@ -54,12 +55,17 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
   selection = new SelectionModel<Categorie>(true, []);
   searchCtrl = new UntypedFormControl();
 
-
+  labels = aioTableLabels;
+  addCategorieForm: FormGroup;
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router) {
+  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+    this.addCategorieForm = this.fb.group({
+      categorie: [''],
+      designation: ['']
+    });
   }
 
   get visibleColumns() {
@@ -71,7 +77,7 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
     
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
-    )
+    ).subscribe(value => this.onFilterChange(value));
   }
 
   ngAfterViewInit() {
@@ -79,8 +85,13 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
     this.dataSource.sort = this.sort;
   }
 
-  openPrintDialog() {
-    this.dialogRef = this.dialog.open(this.printDialog);
+  onFilterChange(value: string) {
+    if (!this.dataSource) {
+      return;
+    }
+    value = value.trim();
+    value = value.toLowerCase();
+    this.dataSource.filter = value;
   }
 
   deleteCategories(): void {}
@@ -91,8 +102,6 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
   fermer() {
     this.router.navigate(['/menu']);
   }
-
-
 
   toggleColumnVisibility(column, event) {
     event.stopPropagation();
@@ -106,8 +115,6 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
     return numSelected === numRows;
   }
 
-
-
   masterToggle() {
     this.isAllSelected() ?
       this.selection.clear() :
@@ -118,7 +125,19 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
     return column.property;
   }
 
-  addCategorie(): void {
-    this.router.navigate(['pages/param-categorie/add-categorie']);
+  openAddCategorieDialog(): void {
+    const dialogRef = this.dialog.open(this.addCategorieDialogTemplate, {
+      width: '600px'
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Nouvelle catégorie:', result);
+      }
+    });
+  }
+
+  onNoClick(): void {
+    this.dialog.closeAll();
   }
 }

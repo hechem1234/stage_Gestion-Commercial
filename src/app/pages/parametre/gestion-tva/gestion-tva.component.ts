@@ -13,7 +13,7 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { tva } from '../../../models/tva.model';
 import { Router } from '@angular/router';
-
+import { FormBuilder, FormGroup } from '@angular/forms';
 @UntilDestroy()
 @Component({
   selector: 'vex-gestion-tva',
@@ -35,7 +35,7 @@ import { Router } from '@angular/router';
 export class GestionTvaComponent implements OnInit, AfterViewInit {
 
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
-  
+
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
   selectedPrintOption: string = 'simple';
@@ -54,11 +54,19 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
   searchCtrl = new UntypedFormControl();
 
   labels = aioTableLabels;
+  addTvaForm: FormGroup;
 
+
+
+  @ViewChild('addTvaDialog') addTvaDialogTemplate!: TemplateRef<any>;
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router) {
+  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+    this.addTvaForm = this.fb.group({
+      taux_tva: [''],
+      id: [''],
+    });
   }
 
   get visibleColumns() {
@@ -66,11 +74,10 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    this.dataSource = new MatTableDataSource();
-    
-    this.searchCtrl.valueChanges.pipe(
-      untilDestroyed(this)
-    )
+
+
+
+
   }
 
   ngAfterViewInit() {
@@ -78,21 +85,13 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
     this.dataSource.sort = this.sort;
   }
 
-  openPrintDialog() {
-    this.dialogRef = this.dialog.open(this.printDialog);
-  }
+  deleteTva(): void { }
 
-  deleteTvas(): void {}
-  deleteTva(): void {}
-
-  updateTva(row): void {}
+  updateTva(row): void { }
 
   fermer() {
     this.router.navigate(['/menu']);
   }
-
-
-
   toggleColumnVisibility(column, event) {
     event.stopPropagation();
     event.stopImmediatePropagation();
@@ -117,7 +116,21 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
     return column.property;
   }
 
-  addTva(): void {
-    this.router.navigate(['pages/param-tva/add-tva']);
+  openAddTvaDialog(): void {
+    const dialogRef = this.dialog.open(this.addTvaDialogTemplate, {
+      width: '600px'
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+
+        console.log('Nouvelle TVA:', result);
+
+      }
+    });
+  }
+
+  onNoClick(): void {
+    this.dialog.closeAll();
   }
 }

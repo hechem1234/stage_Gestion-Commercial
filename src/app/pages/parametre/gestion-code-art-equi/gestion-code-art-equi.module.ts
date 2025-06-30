@@ -23,12 +23,12 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatSelectModule } from '@angular/material/select';
 import { MAT_DATE_FORMATS, MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { AddCodeArtEquiComponent } from './add-code-art-equi/add-code-art-equi.component';
+
 
 @NgModule({
   declarations: [
     GestionCodeArtEquiComponent,
-    AddCodeArtEquiComponent
+
   ],
   imports: [
     CommonModule,

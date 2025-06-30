@@ -13,6 +13,7 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { code_art_equi } from '../../../models/code_art_equi.model';
 import { Router } from '@angular/router';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @UntilDestroy()
 @Component({
@@ -33,8 +34,10 @@ import { Router } from '@angular/router';
   ]
 })
 export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
+
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
-  
+  @ViewChild('addCodeArtEquiDialog') addCodeArtEquiDialogTemplate!: TemplateRef<any>;
+
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
   selectedPrintOption: string = 'simple';
@@ -44,8 +47,8 @@ export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
     { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
     { label: 'ID', property: 'idcode_art_equi', type: 'text', visible: false, cssClasses: ['font-medium'] },
     { label: 'Référence Fournisseur', property: 'redf_frs', type: 'text', visible: true, cssClasses: ['text-secondary', 'font-medium'] },
-    { label: 'Code Fournisseur', property: 'code_fornisseur', type: 'text', visible: false },
-    { label: 'ID Article', property: 'id_article', type: 'text', visible: false }
+    { label: 'Code Fournisseur', property: 'code_fornisseur', type: 'text', visible: true },
+    { label: 'ID Article', property: 'id_article', type: 'text', visible: true }
   ];
 
   pageSize = 10;
@@ -53,13 +56,21 @@ export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
   dataSource: MatTableDataSource<code_art_equi> | null;
   selection = new SelectionModel<code_art_equi>(true, []);
   searchCtrl = new UntypedFormControl();
-
+  code_fournisseurs: string[] = [];
   labels = aioTableLabels;
+  addCodeArtEquiForm: FormGroup;
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router) {}
+  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+    this.addCodeArtEquiForm = this.fb.group({
+      idcode_art_equi: [''],
+      id_article: [''],
+      code_fornisseur: [''],
+      redf_frs: ['']
+    });
+  }
 
   get visibleColumns() {
     return this.columns.filter(column => column.visible).map(column => column.property);
@@ -67,10 +78,10 @@ export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.dataSource = new MatTableDataSource();
-    
+
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
-    ).subscribe(value => this.dataSource.filter = value);
+    ).subscribe(value => this.onFilterChange(value));
   }
 
   ngAfterViewInit() {
@@ -78,14 +89,19 @@ export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
     this.dataSource.sort = this.sort;
   }
 
-  openPrintDialog() {
-    this.dialogRef = this.dialog.open(this.printDialog);
+  onFilterChange(value: string) {
+    if (!this.dataSource) {
+      return;
+    }
+    value = value.trim();
+    value = value.toLowerCase();
+    this.dataSource.filter = value;
   }
 
-  deleteCodes(): void {}
-  deleteCode(): void {}
+  deleteCodes(): void { }
+  deleteCode(): void { }
 
-  updateCode(row): void {}
+  updateCode(row): void { }
 
   fermer() {
     this.router.navigate(['/menu']);
@@ -113,7 +129,19 @@ export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
     return column.property;
   }
 
-  addCode(): void {
-    this.router.navigate(['/pages/param-code-art-equi/add-code-art-equi']);
+  openAddCodeArtEquiDialog(): void {
+    const dialogRef = this.dialog.open(this.addCodeArtEquiDialogTemplate, {
+      width: '600px'
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Nouveau code article fournisseur:', result);
+      }
+    });
+  }
+
+  onNoClick(): void {
+    this.dialog.closeAll();
   }
 }

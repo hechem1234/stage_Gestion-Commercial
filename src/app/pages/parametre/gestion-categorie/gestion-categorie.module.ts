@@ -23,12 +23,12 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatSelectModule } from '@angular/material/select';
 import { MAT_DATE_FORMATS, MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { AddCategorieComponent } from './add-categorie/add-categorie.component';
+
 
 @NgModule({
   declarations: [
     GestionCategorieComponent,
-    AddCategorieComponent
+   
   ],
   imports: [
     CommonModule,

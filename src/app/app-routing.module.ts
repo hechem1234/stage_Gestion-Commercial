@@ -110,6 +110,9 @@ const routes: VexRoutes = [
           {path: 'param-famille-article',
             loadChildren: () => import('./pages/parametre/gestion-famille-article/gestion-famille-article.module').then(m => m.GestionFamilleArticleModule)
           },
+                    {path: 'param-grand-famille',
+            loadChildren: () => import('./pages/parametre/gestion-grand-famille/gestion-grand-famille.module').then(m => m.GestionGrandFamilleModule)
+          },
 
           
              {

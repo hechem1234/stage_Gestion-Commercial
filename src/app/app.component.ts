@@ -200,6 +200,13 @@ export class AppComponent implements OnInit {
               label: "Gestion Famille Article",
               route: "pages/param-famille-article/home",
               icon: "mat:group_work",
+            },
+            
+            {
+              type: "link",
+              label: "Gestion Grand Famille ",
+              route: "pages/param-grand-famille/home",
+              icon: "mat:group_work",
             }
 
 

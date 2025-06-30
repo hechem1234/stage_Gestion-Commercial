@@ -9,88 +9,66 @@
     [class.px-gutter]="layoutCtrl.value === 'fullwidth'" class="mt-[-20px]">
     <div class="flex">
       <div class="flex-auto w-full">
-          <div class="bg-app-bar px-6 h-16 border-b sticky left-0 flex items-center justify-between">
-           <div class="flex items-center gap-[5px]">
-               <button (click)="addCategorie()" mat-flat-button style="background-color: #0a1929; color: white;">
-                <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-                Ajouter
-              </button>
-              <button mat-flat-button style="background-color: #0a1929; color: white;">
-                <mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>
-                Imprimer
-              </button>
-              <button mat-flat-button (click)="fermer()" style="background-color: red; color: white;">
-                <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
-                Fermer
-              </button>
-            </div>
-
-            <div *ngIf="selection.hasValue()" class="mr-4 pr-4 border-r flex-none">
-              <button (click)="deleteCategories()" color="primary" mat-icon-button matTooltip="Delete selected"
-                type="button">
-                <mat-icon svgIcon="mat:delete"></mat-icon>
-              </button>
-            </div>
-
-            <span class="flex-1"></span>
-
-
+        <div class="bg-app-bar px-6 h-16 border-b sticky left-0 flex items-center justify-between">
+          <div class="flex items-center gap-[5px]">
+            <button (click)="openAddCategorieDialog()" mat-flat-button style="background-color: #0a1929; color: white;">
+              <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+              Ajouter
+            </button>
+            <button mat-flat-button style="background-color: #0a1929; color: white;">
+              <mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>
+              Imprimer
+            </button>
+            <button mat-flat-button (click)="fermer()" style="background-color: red; color: white;">
+              <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
+              Fermer
+            </button>
           </div>
+        </div>
 
-          <table @stagger [dataSource]="dataSource" class="w-full" mat-table matSort>
-            <!-- Checkbox Column -->
-            <ng-container matColumnDef="checkbox">
-              <th *matHeaderCellDef mat-header-cell>
-                <mat-checkbox (change)="$event ? masterToggle() : null"
-                  [checked]="selection.hasValue() && isAllSelected()"
-                  [indeterminate]="selection.hasValue() && !isAllSelected()" color="primary">
-                </mat-checkbox>
-              </th>
-              <td *matCellDef="let row" class="w-4" mat-cell>
-                <mat-checkbox (change)="$event ? selection.toggle(row) : null" (click)="$event.stopPropagation()"
-                  [checked]="selection.isSelected(row)" color="primary">
-                </mat-checkbox>
-              </td>
+        <table @stagger [dataSource]="dataSource" class="w-full" mat-table matSort>
+
+          <ng-container matColumnDef="checkbox">
+            <th *matHeaderCellDef mat-header-cell>
+              <mat-checkbox (change)="$event ? masterToggle() : null"
+                [checked]="selection.hasValue() && isAllSelected()"
+                [indeterminate]="selection.hasValue() && !isAllSelected()" color="primary">
+              </mat-checkbox>
+            </th>
+            <td *matCellDef="let row" class="w-4" mat-cell>
+              <mat-checkbox (change)="$event ? selection.toggle(row) : null" (click)="$event.stopPropagation()"
+                [checked]="selection.isSelected(row)" color="primary">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <ng-container *ngFor="let column of columns; trackBy: trackByProperty">
+            <ng-container *ngIf="column.type === 'text'" [matColumnDef]="column.property">
+              <th *matHeaderCellDef class="uppercase" mat-header-cell mat-sort-header> {{ column.label }}</th>
+              <td *matCellDef="let row" [ngClass]="column.cssClasses" mat-cell>{{ row[column.property] }}</td>
             </ng-container>
+          </ng-container>
 
-            <!-- Text Columns -->
-            <ng-container *ngFor="let column of columns; trackBy: trackByProperty">
-              <ng-container *ngIf="column.type === 'text'" [matColumnDef]="column.property">
-                <th *matHeaderCellDef class="uppercase" mat-header-cell mat-sort-header> {{ column.label }}</th>
-                <td *matCellDef="let row" [ngClass]="column.cssClasses" mat-cell>{{ row[column.property] }}</td>
-              </ng-container>
-            </ng-container>
+          <ng-container matColumnDef="actions">
+            <th *matHeaderCellDef mat-header-cell mat-sort-header></th>
+            <td *matCellDef="let row" class="w-10 text-secondary" mat-cell>
+              <button (click)="$event.stopPropagation()" [matMenuTriggerData]="{ categorie: row }"
+                [matMenuTriggerFor]="actionsMenu" mat-icon-button type="button">
+                <mat-icon svgIcon="mat:more_horiz"></mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-            <!-- Action Column -->
-            <ng-container matColumnDef="actions">
-              <th *matHeaderCellDef mat-header-cell mat-sort-header></th>
-              <td *matCellDef="let row" class="w-10 text-secondary" mat-cell>
-                <button (click)="$event.stopPropagation()" [matMenuTriggerData]="{ categorie: row }"
-                  [matMenuTriggerFor]="actionsMenu" mat-icon-button type="button">
-                  <mat-icon svgIcon="mat:more_horiz"></mat-icon>
-                </button>
-              </td>
-            </ng-container>
+          <tr *matHeaderRowDef="visibleColumns" mat-header-row></tr>
+          <tr (click)="updateCategorie(row)" *matRowDef="let row; columns: visibleColumns;" @fadeInUp
+            class="hover:bg-hover trans-ease-out cursor-pointer" mat-row></tr>
+        </table>
 
-            <tr *matHeaderRowDef="visibleColumns" mat-header-row></tr>
-            <tr (click)="updateCategorie(row)" *matRowDef="let row; columns: visibleColumns;" @fadeInUp
-              class="hover:bg-hover trans-ease-out cursor-pointer" mat-row></tr>
-          </table>
-
-          <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize"
-            class="sticky left-0"></mat-paginator>
+        <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize" class="sticky left-0"></mat-paginator>
       </div>
     </div>
   </vex-page-layout-content>
 </vex-page-layout>
-
-<mat-menu #columnFilterMenu="matMenu" xPosition="before" yPosition="below">
-  <button (click)="toggleColumnVisibility(column, $event)" *ngFor="let column of columns" class="mat-menu-item block">
-    <mat-checkbox (click)="$event.stopPropagation()" [(ngModel)]="column.visible" color="primary">
-      {{ column.label }}
-    </mat-checkbox>
-  </button>
-</mat-menu>
 
 <mat-menu #actionsMenu="matMenu" xPosition="before" yPosition="below">
   <ng-template let-categorie="categorie" matMenuContent>
@@ -105,15 +83,27 @@
   </ng-template>
 </mat-menu>
 
-<ng-template #printDialog>
-  <h2 mat-dialog-title>Choisissez une option d'impression</h2>
+<ng-template #addCategorieDialog>
+  <h2 mat-dialog-title>Ajouter une Catégorie</h2>
   <mat-dialog-content>
-    <mat-radio-group [(ngModel)]="selectedPrintOption">
-      <mat-radio-button value="list" color="primary">Liste Catégories</mat-radio-button><br>
-      <mat-radio-button value="Fiche" color="primary">Fiche Catégorie</mat-radio-button>
-    </mat-radio-group>
+    <form [formGroup]="addCategorieForm" class="article-form">
+      <div class="mat-tab-group-fixed-height">
+        <div class="flex flex-col gap-4 p-4">
+          <mat-form-field class="square-field">
+            <mat-label><mat-icon svgIcon="mat:category" class="mr-1"></mat-icon>Catégorie</mat-label>
+            <input matInput formControlName="categorie" class="square-input" />
+          </mat-form-field>
+
+          <mat-form-field class="square-field">
+            <mat-label><mat-icon svgIcon="mat:description" class="mr-1"></mat-icon>Désignation</mat-label>
+            <input matInput formControlName="designation" class="square-input" />
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
   </mat-dialog-content>
   <mat-dialog-actions align="end">
-
+    <button mat-button (click)="onNoClick()">Annuler</button>
+    <button mat-button [mat-dialog-close]="addCategorieForm.value" cdkFocusInitial color="primary">Ajouter</button>
   </mat-dialog-actions>
 </ng-template>

@@ -24,12 +24,11 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatSelectModule } from '@angular/material/select';
 import { MAT_DATE_FORMATS, MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { AddTvaComponent } from './add-tva/add-tva.component';
+
 
 @NgModule({
   declarations: [
     GestionTvaComponent,
-    AddTvaComponent
   ],
   imports: [
     CommonModule,

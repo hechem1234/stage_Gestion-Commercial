@@ -11,7 +11,9 @@ import { famille_article } from 'src/app/models/famille-article.model';
 export class AddFamilleArticleComponent {
   mainForm!: FormGroup;
   groupfamille: string[] = [];
-
+  fournisseurs: string[] = [];
+  articles: string[] = [];
+  familles: string[] = [];
   constructor(private fb: FormBuilder, private router: Router) {
     this.mainForm = this.fb.group({
       code_famille: [''],

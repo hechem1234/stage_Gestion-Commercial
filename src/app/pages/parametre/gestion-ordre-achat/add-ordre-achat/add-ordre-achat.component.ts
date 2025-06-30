@@ -9,6 +9,9 @@ import { ordre_achat } from 'src/app/models/ordre-achat.model';
 })
 export class AddOrdreAchatComponent {
   mainForm!: FormGroup;
+  fournisseurs: string[] = [];
+  articles: string[] = [];
+  familles: string[] = [];
 
   constructor(private fb: FormBuilder, private router: Router) {
     this.mainForm = this.fb.group({
