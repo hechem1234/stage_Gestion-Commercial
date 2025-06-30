@@ -110,11 +110,12 @@
             <input matInput formControlName="pub_web" class="square-input" />
           </mat-form-field>
 
-          <mat-form-field class="square-field">
-            <mat-label><mat-icon svgIcon="mat:date_range" class="mr-1"></mat-icon>Date Modification</mat-label>
-            <input matInput formControlName="date_modification" type="date" class="square-input" />
+          <mat-form-field>
+            <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Modification</mat-label>
+            <input matInput [matDatepicker]="debutVentePicker" formControlName="date_modification" />
+            <mat-datepicker-toggle matSuffix [for]="debutVentePicker"></mat-datepicker-toggle>
+            <mat-datepicker #debutVentePicker></mat-datepicker>
           </mat-form-field>
-
           <mat-form-field class="square-field">
             <mat-label><mat-icon svgIcon="mat:shopping_cart" class="mr-1"></mat-icon>Dernier Achat</mat-label>
             <input matInput formControlName="dernier_achat" class="square-input" />
