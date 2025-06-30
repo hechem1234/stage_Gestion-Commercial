@@ -5,20 +5,20 @@ import { VexRoutes } from '../@vex/interfaces/vex-route.interface';
 import { QuicklinkModule, QuicklinkStrategy } from 'ngx-quicklink';
 
 const routes: VexRoutes = [
+  // {
+  //   path: '',
+  //   loadChildren: () => import('./pages/pages/auth/login/login.module').then(m => m.LoginModule),
+  // },
+  // {
+  //   path: 'register',
+  //   loadChildren: () => import('./pages/pages/auth/register/register.module').then(m => m.RegisterModule),
+  // },
+  // {
+  //   path: 'forgot-password',
+  //   loadChildren: () => import('./pages/pages/auth/forgot-password/forgot-password.module').then(m => m.ForgotPasswordModule),
+  // },
   {
     path: '',
-    loadChildren: () => import('./pages/pages/auth/login/login.module').then(m => m.LoginModule),
-  },
-  {
-    path: 'register',
-    loadChildren: () => import('./pages/pages/auth/register/register.module').then(m => m.RegisterModule),
-  },
-  {
-    path: 'forgot-password',
-    loadChildren: () => import('./pages/pages/auth/forgot-password/forgot-password.module').then(m => m.ForgotPasswordModule),
-  },
-  {
-    path: 'menu',
     loadChildren: () => import('./menu/menu.module').then(m => m.MenuModule),
   },
   {
@@ -120,22 +120,22 @@ const routes: VexRoutes = [
             loadChildren: () => import('./pages/vente/devis/devis.module').then(m => m.DevisModule)
           },
          
-          {
-            path: 'error-404',
-            loadChildren: () => import('./pages/pages/errors/error-404/error-404.module').then(m => m.Error404Module)
-          },
-          {
-            path: 'error-500',
-            loadChildren: () => import('./pages/pages/errors/error-500/error-500.module').then(m => m.Error500Module)
-          }
+          // {
+          //   path: 'error-404',
+          //   loadChildren: () => import('./pages/pages/errors/error-404/error-404.module').then(m => m.Error404Module)
+          // },
+          // {
+          //   path: 'error-500',
+          //   loadChildren: () => import('./pages/pages/errors/error-500/error-500.module').then(m => m.Error500Module)
+          // }
         ]
       },
      
 
-      {
-        path: '**',
-        loadChildren: () => import('./pages/pages/errors/error-404/error-404.module').then(m => m.Error404Module)
-      }
+      // {
+      //   path: '**',
+      //   loadChildren: () => import('./pages/pages/errors/error-404/error-404.module').then(m => m.Error404Module)
+      // }
     ]
   }
 ];
