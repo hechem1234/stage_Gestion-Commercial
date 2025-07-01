@@ -151,66 +151,89 @@ export class AppComponent implements OnInit {
         {
           type: "subheading",
           label: "Gestion",
-          children: [
+          children:
 
-            {
-              type: "link",
-              label: "Gestion Article",
-              route: "pages/param-article/home",
-              icon: "mat:inventory_2",
-            },
-            {
-              type: "link",
-              label: "Gestion Client",
-              route: "pages/param-client/home",
-              icon: "mat:people",
-            },
-            {
-              type: "link",
-              label: "Gestion TVA",
-              route: "pages/param-tva/home",
-              icon: "mat:receipt_long",
-            },
-            {
-              type: "link",
-              label: "Gestion Catégorie",
-              route: "pages/param-categorie/home",
-              icon: "mat:category",
-            },
-            {
-              type: "link",
-              label: "Gestion Unité",
-              route: "pages/param-unite/home",
-              icon: "mat:straighten",
-            },
-            {
-              type: "link",
-              label: "Gestion Ordre Achat",
-              route: "pages/param-ordre-achat/home",
-              icon: "mat:shopping_cart",
-            },
-            {
-              type: "link",
-              label: "Gestion Code Article Equi",
-              route: "pages/param-code-art-equi/home",
-              icon: "mat:sync_alt",
-            },
-            {
-              type: "link",
-              label: "Gestion Famille Article",
-              route: "pages/param-famille-article/home",
-              icon: "mat:group_work",
-            },
-            
-            {
-              type: "link",
-              label: "Gestion Grand Famille ",
-              route: "pages/param-grand-famille/home",
-              icon: "mat:group_work",
-            }
+            [
+              {
+                type: "link",
+                label: "Gestion Article",
+                route: "pages/param-article/home",
+                icon: "mat:inventory_2",
+              },
+              {
+                type: "link",
+                label: "Gestion Client",
+                route: "pages/param-client/home",
+                icon: "mat:people_alt",
+              },
+              {
+                type: "link",
+                label: "Gestion TVA",
+                route: "pages/param-tva/home",
+                icon: "mat:receipt",
+              },
+              {
+                type: "link",
+                label: "Gestion Catégorie",
+                route: "pages/param-categorie/home",
+                icon: "mat:category",
+              },
+              {
+                type: "link",
+                label: "Gestion Unité",
+                route: "pages/param-unite/home",
+                icon: "mat:straighten",
+              },
+              {
+                type: "link",
+                label: "Gestion Ordre Achat",
+                route: "pages/param-ordre-achat/home",
+                icon: "mat:shopping_cart_checkout",
+              },
+              {
+                type: "link",
+                label: "Gestion Code Article Equi",
+                route: "pages/param-code-art-equi/home",
+                icon: "mat:sync_alt",
+              },
+              {
+                type: "link",
+                label: "Gestion Famille Article",
+                route: "pages/param-famille-article/home",
+                icon: "mat:folder_special",
+              },
+              {
+                type: "link",
+                label: "Gestion Grand Famille ",
+                route: "pages/param-grand-famille/home",
+                icon: "mat:folder",
+              },
+              {
+                type: "link",
+                label: "Gestion Ville ",
+                route: "pages/param-ville/home",
+                icon: "mat:location_city",
+              },
+              {
+                type: "link",
+                label: "Gestion Mode Reglement ",
+                route: "pages/param-mode-reglement/home",
+                icon: "mat:payments",
+              },
+              {
+                type: "link",
+                label: "Gestion Secteur ",
+                route: "pages/param-secteur/home",
+                icon: "mat:map",
+              },
+              {
+                type: "link",
+                label: "Gestion Fournisseur ",
+                route: "pages/param-fournisseur/home",
+                icon: "mat:local_shipping",
+              },
+            ]
 
-
-          ],
         },
       ]
 

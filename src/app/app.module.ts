@@ -11,6 +11,7 @@ import { CaisseModule } from './caisse/caisse.module';
 import { ContainedBarComponent } from '../@vex/components/contained-bar/contained-bar.component';
 
 
+
 @NgModule({
   declarations: [AppComponent, ContainedBarComponent ],
   imports: [

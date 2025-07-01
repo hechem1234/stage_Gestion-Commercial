@@ -14,6 +14,7 @@ this.designation=grand_famille.designation;
 this.photo=grand_famille.photo;
 this.pub_web=grand_famille.pub_web;
 this.dernier_achat=grand_famille.dernier_achat;
+
 }
 
 }

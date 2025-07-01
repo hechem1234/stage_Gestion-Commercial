@@ -53,7 +53,7 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
   selection = new SelectionModel<tva>(true, []);
   searchCtrl = new UntypedFormControl();
 
-  labels = aioTableLabels;
+ 
   addTvaForm: FormGroup;
 
 

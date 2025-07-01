@@ -75,8 +75,8 @@ const routes: VexRoutes = [
             path: 'aio-table',
             loadChildren: () => import('./pages/apps/aio-table/aio-table.module').then(m => m.AioTableModule),
           },
-         
-  
+
+
         ]
       },
       {
@@ -87,39 +87,60 @@ const routes: VexRoutes = [
             path: 'param-article',
             loadChildren: () => import('./pages/parametre/gestion-article/gestion-article.module').then(m => m.GestionArticleModule)
           },
-            {
+          {
             path: 'param-client',
             loadChildren: () => import('./pages/parametre/gestion-client/gestion-client.module').then(m => m.GestionClientModule)
           },
-           
-          { path: 'param-tva',
+
+          {
+            path: 'param-tva',
             loadChildren: () => import('./pages/parametre/gestion-tva/gestion-tva.module').then(m => m.GestionTvaModule)
           },
-           {path: 'param-categorie',
+          {
+            path: 'param-categorie',
             loadChildren: () => import('./pages/parametre/gestion-categorie/gestion-categorie.module').then(m => m.GestionCategorieModule)
           },
-             {path: 'param-unite',
+          {
+            path: 'param-unite',
             loadChildren: () => import('./pages/parametre/gestion-unite/gestion-unite.module').then(m => m.GestionUniteModule)
           },
-          {path: 'param-ordre-achat',
+          {
+            path: 'param-ordre-achat',
             loadChildren: () => import('./pages/parametre/gestion-ordre-achat/gestion-ordre-achat.module').then(m => m.GestionOrdreAchatModule)
           },
-          {path: 'param-code-art-equi',
+          {
+            path: 'param-code-art-equi',
             loadChildren: () => import('./pages/parametre/gestion-code-art-equi/gestion-code-art-equi.module').then(m => m.GestionCodeArtEquiModule)
           },
-          {path: 'param-famille-article',
+          {
+            path: 'param-famille-article',
             loadChildren: () => import('./pages/parametre/gestion-famille-article/gestion-famille-article.module').then(m => m.GestionFamilleArticleModule)
           },
-                    {path: 'param-grand-famille',
+          {
+            path: 'param-grand-famille',
             loadChildren: () => import('./pages/parametre/gestion-grand-famille/gestion-grand-famille.module').then(m => m.GestionGrandFamilleModule)
           },
-
-          
-             {
+          {
+            path: 'param-fournisseur',
+            loadChildren: () => import('./pages/parametre/gestion-fournisseur/gestion-fournisseur.module').then(m => m.GestionFournisseurModule)
+          },
+          {
+            path: 'param-ville',
+            loadChildren: () => import('./pages/parametre/gestion-ville/gestion-ville.module').then(m => m.GestionVilleModule)
+          },
+          {
+            path: 'param-secteur',
+            loadChildren: () => import('./pages/parametre/gestion-secteur/gestion-secteur.module').then(m => m.GestionSecteurModule)
+          },
+          {
+            path: 'param-mode-reglement',
+            loadChildren: () => import('./pages/parametre/gestion-mode-reglement/gestion-mode-reglement.module').then(m => m.GestionModeReglementModule)
+          },
+          {
             path: 'vente-devis',
             loadChildren: () => import('./pages/vente/devis/devis.module').then(m => m.DevisModule)
           },
-         
+
           {
             path: 'error-404',
             loadChildren: () => import('./pages/pages/errors/error-404/error-404.module').then(m => m.Error404Module)
@@ -130,7 +151,7 @@ const routes: VexRoutes = [
           }
         ]
       },
-     
+
 
       {
         path: '**',
@@ -141,12 +162,12 @@ const routes: VexRoutes = [
 ];
 
 @NgModule({
-    imports: [RouterModule.forRoot(routes, {
-        preloadingStrategy: QuicklinkStrategy,
-        scrollPositionRestoration: 'enabled',
-        anchorScrolling: 'enabled'
-    })],
-    exports: [RouterModule, QuicklinkModule]
+  imports: [RouterModule.forRoot(routes, {
+    preloadingStrategy: QuicklinkStrategy,
+    scrollPositionRestoration: 'enabled',
+    anchorScrolling: 'enabled'
+  })],
+  exports: [RouterModule, QuicklinkModule]
 })
 export class AppRoutingModule {
 }
