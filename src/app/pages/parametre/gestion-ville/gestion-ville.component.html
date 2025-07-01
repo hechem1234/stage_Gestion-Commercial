@@ -86,34 +86,50 @@
 </mat-menu>
 
 <ng-template #addVilleDialog>
-  <h2 mat-dialog-title>Ajouter une Ville</h2>
+  <div class="flex items-center" mat-dialog-title>
+    <h2 class="headline m-0 flex-auto">Ajouter une Ville</h2>
+    <button class="text-secondary" mat-dialog-close mat-icon-button type="button">
+      <mat-icon svgIcon="mat:close"></mat-icon>
+    </button>
+  </div>
+  <mat-divider class="text-border"></mat-divider>
+
   <mat-dialog-content>
     <form [formGroup]="addVilleForm" class="article-form">
       <div class="mat-tab-group-fixed-height">
-        <div class="flex flex-col gap-4 p-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
           <mat-form-field class="square-field">
-            <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>ID</mat-label>
+            <mat-label>
+              <mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>ID
+            </mat-label>
             <input matInput formControlName="id" class="square-input" />
           </mat-form-field>
 
           <mat-form-field class="square-field">
-            <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code</mat-label>
+            <mat-label>
+              <mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code
+            </mat-label>
             <input matInput formControlName="code" class="square-input" />
           </mat-form-field>
 
           <mat-form-field class="square-field">
-            <mat-label><mat-icon svgIcon="mat:local_offer" class="mr-1"></mat-icon>Désignation</mat-label>
+            <mat-label>
+              <mat-icon svgIcon="mat:local_offer" class="mr-1"></mat-icon>Désignation
+            </mat-label>
             <input matInput formControlName="designation" class="square-input" />
           </mat-form-field>
 
           <mat-form-field class="square-field">
-            <mat-label><mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>Nombre de copies d'impression</mat-label>
+            <mat-label>
+              <mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>Nombre de copies d'impression
+            </mat-label>
             <input type="number" matInput formControlName="nbcopie_impression" class="square-input" />
           </mat-form-field>
         </div>
       </div>
     </form>
   </mat-dialog-content>
+
   <mat-dialog-actions align="end">
     <button mat-button (click)="onNoClick()">Annuler</button>
     <button mat-button [mat-dialog-close]="addVilleForm.value" cdkFocusInitial color="primary">Ajouter</button>

@@ -85,45 +85,66 @@
 </mat-menu>
 
 <ng-template #addGrandFamilleDialog>
-  <h2 mat-dialog-title>Ajouter une Grande Famille</h2>
+  <div class="flex items-center" mat-dialog-title>
+    <h2 class="headline m-0 flex-auto">Ajouter une Grande Famille</h2>
+    <button class="text-secondary" mat-dialog-close mat-icon-button type="button">
+      <mat-icon svgIcon="mat:close"></mat-icon>
+    </button>
+  </div>
+  <mat-divider class="text-border"></mat-divider>
+
   <mat-dialog-content>
     <form [formGroup]="addGrandFamilleForm" class="article-form">
       <div class="mat-tab-group-fixed-height">
-        <div class="flex flex-col gap-4 p-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
           <mat-form-field class="square-field">
-            <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Famille</mat-label>
+            <mat-label>
+              <mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Famille
+            </mat-label>
             <input matInput formControlName="code_famille" class="square-input" />
           </mat-form-field>
 
           <mat-form-field class="square-field">
-            <mat-label><mat-icon svgIcon="mat:description" class="mr-1"></mat-icon>Désignation</mat-label>
+            <mat-label>
+              <mat-icon svgIcon="mat:description" class="mr-1"></mat-icon>Désignation
+            </mat-label>
             <input matInput formControlName="designation" class="square-input" />
           </mat-form-field>
 
           <mat-form-field class="square-field">
-            <mat-label><mat-icon svgIcon="mat:image" class="mr-1"></mat-icon>Photo</mat-label>
+            <mat-label>
+              <mat-icon svgIcon="mat:image" class="mr-1"></mat-icon>Photo
+            </mat-label>
             <input matInput formControlName="photo" class="square-input" />
           </mat-form-field>
 
           <mat-form-field class="square-field">
-            <mat-label><mat-icon svgIcon="mat:public" class="mr-1"></mat-icon>Pub Web</mat-label>
+            <mat-label>
+              <mat-icon svgIcon="mat:public" class="mr-1"></mat-icon>Pub Web
+            </mat-label>
             <input matInput formControlName="pub_web" class="square-input" />
           </mat-form-field>
 
           <mat-form-field>
-            <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Modification</mat-label>
+            <mat-label>
+              <mat-icon svgIcon="mat:date_range"></mat-icon>Date Modification
+            </mat-label>
             <input matInput [matDatepicker]="debutVentePicker" formControlName="date_modification" />
             <mat-datepicker-toggle matSuffix [for]="debutVentePicker"></mat-datepicker-toggle>
             <mat-datepicker #debutVentePicker></mat-datepicker>
           </mat-form-field>
+
           <mat-form-field class="square-field">
-            <mat-label><mat-icon svgIcon="mat:shopping_cart" class="mr-1"></mat-icon>Dernier Achat</mat-label>
+            <mat-label>
+              <mat-icon svgIcon="mat:shopping_cart" class="mr-1"></mat-icon>Dernier Achat
+            </mat-label>
             <input matInput formControlName="dernier_achat" class="square-input" />
           </mat-form-field>
         </div>
       </div>
     </form>
   </mat-dialog-content>
+
   <mat-dialog-actions align="end">
     <button mat-button (click)="onNoClick()">Annuler</button>
     <button mat-button [mat-dialog-close]="addGrandFamilleForm.value" cdkFocusInitial color="primary">Ajouter</button>
