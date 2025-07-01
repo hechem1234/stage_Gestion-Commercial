@@ -100,7 +100,7 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
   updateUnite(row): void {}
 
   fermer() {
-    this.router.navigate(['/menu']);
+    this.router.navigate(['']);
   }
 
   toggleColumnVisibility(column, event) {

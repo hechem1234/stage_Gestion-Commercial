@@ -200,7 +200,7 @@ columns: TableColumn<devis>[] = [
 
 updateCustomer(row):void{}
 
-  fermer(){this.router.navigate(['/menu'])}
+  fermer(){this.router.navigate([''])}
 
 
   onFilterChange(value: string) {

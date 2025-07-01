@@ -125,7 +125,7 @@ export class GestionArticleComponent implements OnInit, AfterViewInit {
 
 updateCustomer(row):void{}
 
-  fermer(){this.router.navigate(['/menu'])}
+  fermer(){this.router.navigate([''])}
 
 
   onFilterChange(value: string) {

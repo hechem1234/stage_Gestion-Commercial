@@ -90,7 +90,7 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
   updateTva(row): void { }
 
   fermer() {
-    this.router.navigate(['/menu']);
+    this.router.navigate(['']);
   }
   toggleColumnVisibility(column, event) {
     event.stopPropagation();

@@ -136,7 +136,7 @@ export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
   }
 
   fermer() {
-    this.router.navigate(['/menu']);
+    this.router.navigate(['']);
   }
 
   toggleColumnVisibility(column, event) {
