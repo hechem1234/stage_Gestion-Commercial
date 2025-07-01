@@ -88,7 +88,7 @@ export class GestionSecteurComponent implements OnInit, AfterViewInit {
   updateSecteur(row): void { }
 
   fermer() {
-    this.router.navigate(['/menu']);
+    this.router.navigate([' ']);
   }
 
   toggleColumnVisibility(column, event) {
