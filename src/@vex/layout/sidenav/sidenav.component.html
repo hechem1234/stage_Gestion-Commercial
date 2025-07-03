@@ -2,7 +2,7 @@
   [class.open]="collapsed && collapsedOpen$ | async" class="sidenav flex flex-col">
   <div class="vex-sidenav-toolbar__container">
     <div class="sidenav-toolbar flex-none flex items-center">
-      <img [src]="imageUrl$ | async" alt="Logo" class="w-6 select-none flex-none" />
+      <img [src]="imageUrl$ | async" alt="Logo" class="w-10 select-none flex-non" />
       <h2 class="vex-sidenav-toolbar__headline flex-auto">{{ title$ | async }}</h2>
       <button (click)="toggleCollapse()" *ngIf="showCollapsePin$ | async"
         class="-mr-4 leading-none flex-none hidden lg:block" mat-icon-button type="button">

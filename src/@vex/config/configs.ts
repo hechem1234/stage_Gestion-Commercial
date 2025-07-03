@@ -1,8 +1,8 @@
+import { colorVariables } from '../components/config-panel/color-variables';
 import { mergeDeep } from '../utils/merge-deep';
+import { ColorSchemeName } from './colorSchemeName';
 import { VexConfigName } from './config-name.model';
 import { VexConfig } from './vex-config.interface';
-import { ColorSchemeName } from './colorSchemeName';
-import { colorVariables } from '../components/config-panel/color-variables';
 
 const defaultConfig: VexConfig = {
   id: VexConfigName.apollo,
@@ -25,8 +25,8 @@ const defaultConfig: VexConfig = {
   layout: 'horizontal',
   boxed: false,
   sidenav: {
-    title: 'VEX',
-    imageUrl: 'assets/img/demo/logo.svg',
+    title: 'SPCOM',
+    imageUrl: 'assets/img/demo/logo.png',
     showCollapsePin: true,
     user: {
       visible: true
