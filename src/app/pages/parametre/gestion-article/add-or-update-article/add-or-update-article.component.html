@@ -14,7 +14,7 @@
       Enregister
     </button>
 
-    <button (click)="fermerAdd()" mat-flat-button
+    <button mat-raised-button (click)="fermerAdd()" 
       class="bg-[#0a1929]  rounded-md px-4 py-2 flex items-center gap-1 hover:bg-[#ff0000]">
       <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
       Annuler
@@ -28,8 +28,8 @@
     <mat-grid-tile colspan="1" style="background: rgb(255, 255, 255);">
       <div
         style=" display: flex; flex-direction: column; justify-content: start;   align-items: center;     padding: 50px; width: 100%;  height: 100%; ">
-        <div class="grid grid-cols-2 gap-1 ">
-          <mat-form-field appearance="outline" class="w-[190px] mb-2">
+        <div class="grid grid-cols-2 gap-1 m-5 " >
+          <mat-form-field appearance="outline" class="w-[150px] mb-2 m-5">
             <mat-label><mat-icon svgIcon="mat:category" class="mr-1"></mat-icon>Famille</mat-label>
             <mat-select formControlName="famille">
               <mat-option *ngFor="let option of familleOptions" [value]="option">{{ option }}</mat-option>
@@ -154,31 +154,185 @@
     <mat-grid-tile colspan="2" style="background: #ebebee;">
       <div
         style=" display: flex; flex-direction: column; justify-content: start;   align-items: center;     padding: 50px; width: 100%;  height: 100%; ">
-        <mat-chip-set>
-          <mat-chip
-            *ngFor="let chip of chips"
-            [ngClass]="selectedChip === chip.key ? 'chip-selected' : 'chip-default'"
+       
+          <div class="bg-white  px-6 h-16 -translate-y-3 "style="width: 1000px;">
+        <mat-chip-set style="transform: translate(200px,15px);">
+          <mat-chip *ngFor="let chip of chips" [ngClass]="selectedChip === chip.key ? 'chip-selected' : 'chip-default'"
             (click)="selectChip(chip.key)">
             {{ chip.label }}
           </mat-chip>
         </mat-chip-set>
+      </div>   
         <div *ngIf="selectedChip === 'tarification'">
           <mat-chip-set>
-            <mat-chip
-              [ngClass]="afficheprix ? 'chip-selected' : 'chip-default'"
+            <mat-chip [ngClass]="afficheprix ? 'chip-selected' : 'chip-default'"
               (click)="afficheprix = true; afficheremis = false">
               Prix
             </mat-chip>
-            <mat-chip
-              [ngClass]="afficheremis ? 'chip-selected' : 'chip-default'"
+            <mat-chip [ngClass]="afficheremis ? 'chip-selected' : 'chip-default'"
               (click)="afficheremis = true; afficheprix = false">
               Remise
             </mat-chip>
           </mat-chip-set>
           <div *ngIf="afficheprix">
-<a>test</a>>          </div>
+            <div class="grid grid-cols-3 gap-1 p-">
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:format_list_numbered" class="mr-1"></mat-icon>N° Ordre</mat-label>
+                <input type="number" matInput formControlName="N_ordre" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:attach_money" class="mr-1"></mat-icon>PA Devise</mat-label>
+                <input type="number" matInput formControlName="pa_devise" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:trending_up" class="mr-1"></mat-icon>Coefficient Achat</mat-label>
+                <input type="number" matInput formControlName="coef_achat" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:trending_down" class="mr-1"></mat-icon>Coefficient Vente</mat-label>
+                <input type="number" matInput formControlName="coef_vente" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:money" class="mr-1"></mat-icon>PA Unité</mat-label>
+                <input matInput formControlName="pa_unité" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:shopping_cart" class="mr-1"></mat-icon>Unité Achat</mat-label>
+                <mat-select formControlName="unité_achat">
+                  <mat-option value="pièce">Pièce</mat-option>
+                  <mat-option value="kg">Kg</mat-option>
+                  <mat-option value="litre">Litre</mat-option>
+                  <mat-option (click)="a()" style="background-color: #0a1929; color: white;" type="submit">
+                    <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                    Ajouter
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:calculate" class="mr-1"></mat-icon>Coefficient</mat-label>
+                <input type="number" matInput formControlName="coefficient" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:point_of_sale" class="mr-1"></mat-icon>PA Brut</mat-label>
+                <input type="number" matInput formControlName="pa_brut" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:percent" class="mr-1"></mat-icon>Rem1</mat-label>
+                <input type="number" matInput formControlName="rem1" />
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:percent" class="mr-1"></mat-icon>Rem2</mat-label>
+                <input type="number" matInput formControlName="rem2" />
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:description" class="mr-1"></mat-icon>DCons.</mat-label>
+                <input matInput formControlName="dcons" />
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:receipt" class="mr-1"></mat-icon>Fodec</mat-label>
+                <input matInput formControlName="fodec" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:money_off" class="mr-1"></mat-icon>PA Net HT</mat-label>
+                <input type="number" matInput formControlName="panetht" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:paid" class="mr-1"></mat-icon>PA Net TTC</mat-label>
+                <input type="number" matInput formControlName="panetttc" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:price_check" class="mr-1"></mat-icon>PAMP</mat-label>
+                <input matInput formControlName="pamp" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:calculate" class="mr-1"></mat-icon>Calculé sur</mat-label>
+                <mat-select formControlName="calc_sur">
+                  <mat-option value="HT">HT</mat-option>
+                  <mat-option value="TTC">TTC</mat-option>
+             <mat-option (click)="a()">
+                <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                Ajouter
+              </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:show_chart" class="mr-1"></mat-icon>Marge</mat-label>
+                <input type="number" matInput formControlName="marge" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:price_change" class="mr-1"></mat-icon>PV HT</mat-label>
+                <input type="number" matInput formControlName="pvhit" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:point_of_sale" class="mr-1"></mat-icon>PV TTC</mat-label>
+                <input type="number" matInput formControlName="pvttc" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:store" class="mr-1"></mat-icon>Prix Public</mat-label>
+                <input type="number" matInput formControlName="prix_public" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:trending_up" class="mr-1"></mat-icon>Marge Min</mat-label>
+                <input type="number" matInput formControlName="marge_min" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:arrow_upward" class="mr-1"></mat-icon>PV HT Min</mat-label>
+                <input type="number" matInput formControlName="pvht_min" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:arrow_upward" class="mr-1"></mat-icon>PV TTC Min</mat-label>
+                <input type="number" matInput formControlName="pvttc_min" />
+              </mat-form-field>
+            </div>
+          </div>
           <div *ngIf="afficheremis">
-            <!-- contenu remise ici -->
+            <div class="grid grid-cols-3 gap-1 ">
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:percent" class="mr-1"></mat-icon>Remise Vente</mat-label>
+                <input type="number" matInput formControlName="rem_vente" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:percent" class="mr-1"></mat-icon>Remise Max</mat-label>
+                <input type="number" matInput formControlName="rem_max" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:local_offer" class="mr-1"></mat-icon>Quantité Promo</mat-label>
+                <input type="number" matInput formControlName="qté_promo" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:discount" class="mr-1"></mat-icon>Remise Promo</mat-label>
+                <input type="number" matInput formControlName="rem_promo" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="w-[280px] mb-2">
+                <mat-label><mat-icon svgIcon="mat:sell" class="mr-1"></mat-icon>PV HT Promo</mat-label>
+                <input type="number" matInput formControlName="pvht_promo" />
+              </mat-form-field>
+            </div>
+
+
           </div>
         </div>
         <div *ngIf="selectedChip === 'generale'">
