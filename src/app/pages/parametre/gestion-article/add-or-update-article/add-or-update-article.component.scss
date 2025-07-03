@@ -1,0 +1,12 @@
+::ng-deep .mat-chip.chip-default {
+  background: #fff !important;
+  color: #888 !important;
+  border: 1.5px solid #091929 !important;
+  transition: background 0.2s, color 0.2s;
+}
+::ng-deep .mat-chip.chip-selected,
+::ng-deep .mat-chip.chip-default:hover {
+  background: #091929 !important;
+  color: #fff !important;
+  border: 1.5px solid #091929 !important;
+}

@@ -23,14 +23,22 @@ export class AddOrUpdateArticleComponent {
   affichetarfification = false;
   affichegenerale = false;
   affichedescription = false;
-  afficheordre_achat= false;
+  afficheordre_achat = false;
   afficheequivalence = false;
-  affichephoto= false;
-  afficheprix=false;
-  afficheremis=false;
-  
+  affichephoto = false;
+  afficheremis = false;
 
+  chips = [
+    { key: 'tarification', label: 'Tarification' },
+    { key: 'generale', label: 'Générale' },
+    { key: 'description', label: 'Description' },
+    { key: 'ordre_achat', label: 'Ordre Achat' },
+    { key: 'equivalence', label: 'Equivalence' },
+    { key: 'photo', label: 'Photo' }
+  ];
 
+  selectedChip = 'tarification';
+  afficheprix = true;
 
   constructor(private fb: FormBuilder, private router: Router) {
     this.mainForm = this.fb.group({
@@ -96,12 +104,8 @@ export class AddOrUpdateArticleComponent {
       point_bonus: [''],
       commision: [''],
     });
-
   }
-
   ngOnInit(): void { }
-
-
 
   fermerAdd(): void {
     this.router.navigate(['/pages/param-article/home']);
@@ -110,13 +114,12 @@ export class AddOrUpdateArticleComponent {
     this.showSummary = true;
   }
 
-
   confirmAdd() {
     const article = this.mainForm.value;
     console.log('Article à ajouter:', article);
     this.showSummary = false;
-   
   }
+
   onFileSelected(event: any): void {
     const files = event.target.files;
     if (files) {
@@ -137,15 +140,19 @@ export class AddOrUpdateArticleComponent {
     }
   }
 
-
   removeImage(index: number): void {
     this.images.splice(index, 1);
-
     if (this.images.length > 0 && !this.images.some(img => img.isMain)) {
       this.images[0].isMain = true;
     }
   }
-
 a(){}
+  selectChip(key: string) {
+    this.selectedChip = key;
+    if (key === 'tarification') {
+      this.afficheprix = true;
+      this.afficheremis = false;
+    }
+  }
 
 }
