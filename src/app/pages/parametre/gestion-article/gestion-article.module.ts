@@ -5,7 +5,7 @@ import { GestionArticleRoutingModule } from './gestion-article-routing.module';
 import { AddOrUpdateArticleComponent } from './add-or-update-article/add-or-update-article.component';
 import { GestionArticleComponent } from './gestion-article.component';
 
-
+import {MatChipsModule} from '@angular/material/chips';
 
 import { RouterLink } from '@angular/router';
 import { MatRadioModule } from '@angular/material/radio';
@@ -62,7 +62,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
     MatSelectModule,
     MatNativeDateModule, 
     MatDatepickerModule,
-    
+    MatChipsModule
     
     
     

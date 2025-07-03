@@ -102,7 +102,7 @@ export class GestionModeReglementComponent implements OnInit, AfterViewInit {
   }
 
   fermer() {
-    this.router.navigate([' ']);
+    this.router.navigate(['']);
   }
 
   toggleColumnVisibility(column, event) {

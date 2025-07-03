@@ -5,103 +5,95 @@
       Liste des Articles
     </div>
   </div>
-
-
   <vex-page-layout-content [class.container]="layoutCtrl.value === 'boxed'"
     [class.px-gutter]="layoutCtrl.value === 'fullwidth'" class="mt-[-20px]">
     <div class="flex">
       <div class="flex-auto w-full">
-          <div class="bg-app-bar px-6 h-16 border-b sticky left-0 flex items-center justify-between">
-           <div class="flex items-center gap-[5px]">
-            
-               <button (click)=" addarticle()" mat-flat-button style="background-color: #0a1929; color: white;">
-                <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-                Ajouter
-              </button>
-              <button mat-flat-button style="background-color: #0a1929; color: white;">
-                <mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>
-                Imprimer
-              </button>
-              <button mat-flat-button (click)="fermer()" style="background-color: red; color: white;">
-                <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
-                Fermer
-              </button>
-            </div>
-
-            <div *ngIf="selection.hasValue()" class="mr-4 pr-4 border-r flex-none">
-              <button (click)="deleteCustomers()" color="primary" mat-icon-button matTooltip="Delete selected"
-                type="button">
-                <mat-icon svgIcon="mat:delete"></mat-icon>
-              </button>
-
-              <button color="primary" mat-icon-button matTooltip="Another action" type="button">
-                <mat-icon svgIcon="mat:folder"></mat-icon>
-              </button>
-            </div>
-
-
-
-            <span class="flex-1"></span>
-
-            <button [matMenuTriggerFor]="columnFilterMenu" class="ml-4 flex-none" mat-icon-button
-              matTooltip="Filter Columns" type="button">
-              <mat-icon svgIcon="mat:filter_list"></mat-icon>
+        <div class="bg-app-bar px-6 h-16 border-b sticky left-0 flex items-center justify-between">
+          <div class="flex space-x-2">
+            <button (click)="addarticle()" mat-flat-button style="background-color: #0a1929; color: white;"
+              class=" text-white rounded-md px-4 py-2 flex items-center gap-1">
+              <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+              Ajouter
             </button>
 
-
+            <button mat-flat-button style="background-color: #0a1929; color: white;"
+              class="  rounded-md px-4 py-2 flex items-center gap-1">
+              <mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>
+              Imprimer
+            </button>
+            <button (click)="fermer()" mat-flat-button
+              class="bg-[#0a1929]  rounded-md px-4 py-2 flex items-center gap-1 hover:bg-[#ff0000]">
+              <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
+              Fermer
+            </button>
           </div>
 
-          <table @stagger [dataSource]="dataSource" class="w-full" mat-table matSort>
+          <div *ngIf="selection.hasValue()" class="mr-4 pr-4 border-r flex-none">
+            <button (click)="deleteCustomers()" color="primary" mat-icon-button matTooltip="Delete selected"
+              type="button">
+              <mat-icon svgIcon="mat:delete"></mat-icon>
+            </button>
 
-            <!--- Note that these columns can be defined in any order.
-              The actual rendered columns are set as a property on the row definition" -->
+            <button color="primary" mat-icon-button matTooltip="Another action" type="button">
+              <mat-icon svgIcon="mat:folder"></mat-icon>
+            </button>
+          </div>
 
-            <!-- Checkbox Column -->
-            <ng-container matColumnDef="checkbox">
-              <th *matHeaderCellDef mat-header-cell>
-                <mat-checkbox (change)="$event ? masterToggle() : null"
-                  [checked]="selection.hasValue() && isAllSelected()"
-                  [indeterminate]="selection.hasValue() && !isAllSelected()" color="primary">
-                </mat-checkbox>
-              </th>
-              <td *matCellDef="let row" class="w-4" mat-cell>
-                <mat-checkbox (change)="$event ? selection.toggle(row) : null" (click)="$event.stopPropagation()"
-                  [checked]="selection.isSelected(row)" color="primary">
-                </mat-checkbox>
-              </td>
+
+
+          <span class="flex-1"></span>
+
+          <button [matMenuTriggerFor]="columnFilterMenu" class="ml-4 flex-none" mat-icon-button
+            matTooltip="Filter Columns" type="button">
+            <mat-icon svgIcon="mat:filter_list"></mat-icon>
+          </button>
+
+
+        </div>
+
+        <table @stagger [dataSource]="dataSource" class="w-full" mat-table matSort>
+          <ng-container matColumnDef="checkbox">
+            <th *matHeaderCellDef mat-header-cell>
+              <mat-checkbox (change)="$event ? masterToggle() : null"
+                [checked]="selection.hasValue() && isAllSelected()"
+                [indeterminate]="selection.hasValue() && !isAllSelected()" color="primary">
+              </mat-checkbox>
+            </th>
+            <td *matCellDef="let row" class="w-4" mat-cell>
+              <mat-checkbox (change)="$event ? selection.toggle(row) : null" (click)="$event.stopPropagation()"
+                [checked]="selection.isSelected(row)" color="primary">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+          <ng-container *ngFor="let column of columns; trackBy: trackByProperty">
+            <ng-container *ngIf="column.type === 'text'" [matColumnDef]="column.property">
+              <th *matHeaderCellDef class="uppercase" mat-header-cell mat-sort-header> {{ column.label }}</th>
+              <td *matCellDef="let row" [ngClass]="column.cssClasses" mat-cell>{{ row[column.property] }}</td>
             </ng-container>
-
-
-            <!-- Text Columns -->
-            <ng-container *ngFor="let column of columns; trackBy: trackByProperty">
-              <ng-container *ngIf="column.type === 'text'" [matColumnDef]="column.property">
-                <th *matHeaderCellDef class="uppercase" mat-header-cell mat-sort-header> {{ column.label }}</th>
-                <td *matCellDef="let row" [ngClass]="column.cssClasses" mat-cell>{{ row[column.property] }}</td>
-              </ng-container>
-            </ng-container>
+          </ng-container>
 
 
 
 
-            <!-- Action Column -->
-            <ng-container matColumnDef="actions">
-              <th *matHeaderCellDef mat-header-cell mat-sort-header></th>
-              <td *matCellDef="let row" class="w-10 text-secondary" mat-cell>
-                <button (click)="$event.stopPropagation()" [matMenuTriggerData]="{ customer: row }"
-                  [matMenuTriggerFor]="actionsMenu" mat-icon-button type="button">
-                  <mat-icon svgIcon="mat:more_horiz"></mat-icon>
-                </button>
-              </td>
-            </ng-container>
+          <!-- Action Column -->
+          <ng-container matColumnDef="actions">
+            <th *matHeaderCellDef mat-header-cell mat-sort-header></th>
+            <td *matCellDef="let row" class="w-10 text-secondary" mat-cell>
+              <button (click)="$event.stopPropagation()" [matMenuTriggerData]="{ customer: row }"
+                [matMenuTriggerFor]="actionsMenu" mat-icon-button type="button">
+                <mat-icon svgIcon="mat:more_horiz"></mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-            <tr *matHeaderRowDef="visibleColumns" mat-header-row></tr>
-            <tr (click)="updateCustomer(row)" *matRowDef="let row; columns: visibleColumns;" @fadeInUp
-              class="hover:bg-hover trans-ease-out cursor-pointer" mat-row></tr>
-          </table>
+          <tr *matHeaderRowDef="visibleColumns" mat-header-row></tr>
+          <tr (click)="updateCustomer(row)" *matRowDef="let row; columns: visibleColumns;" @fadeInUp
+            class="hover:bg-hover trans-ease-out cursor-pointer" mat-row></tr>
+        </table>
 
-          <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize"
-            class="sticky left-0"></mat-paginator>
-        
+        <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize" class="sticky left-0"></mat-paginator>
+
       </div>
     </div>
   </vex-page-layout-content>

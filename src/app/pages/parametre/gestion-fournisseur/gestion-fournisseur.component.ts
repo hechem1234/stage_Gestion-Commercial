@@ -166,7 +166,7 @@ export class GestionFournisseurComponent implements OnInit, AfterViewInit {
   }
 
   fermer() {
-    this.router.navigate([' ']);
+    this.router.navigate(['']);
   }
 
   toggleColumnVisibility(column, event) {

@@ -92,7 +92,7 @@ export class GestionVilleComponent implements OnInit, AfterViewInit {
   updateVille(row): void { }
 
   fermer() {
-    this.router.navigate([' ']);
+    this.router.navigate(['']);
   }
 
   toggleColumnVisibility(column, event) {

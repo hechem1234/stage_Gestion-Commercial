@@ -20,6 +20,18 @@ export class AddOrUpdateArticleComponent {
   uniteOptions: string[] = ['test', 'test'];
   cabFabricantOptions: string[] = ['test', , 'test'];
   showSummary = false;
+  affichetarfification = false;
+  affichegenerale = false;
+  affichedescription = false;
+  afficheordre_achat= false;
+  afficheequivalence = false;
+  affichephoto= false;
+  afficheprix=false;
+  afficheremis=false;
+  
+
+
+
   constructor(private fb: FormBuilder, private router: Router) {
     this.mainForm = this.fb.group({
       famille: [''],
@@ -98,12 +110,12 @@ export class AddOrUpdateArticleComponent {
     this.showSummary = true;
   }
 
-  // Ajoutez cette nouvelle méthode :
+
   confirmAdd() {
     const article = this.mainForm.value;
     console.log('Article à ajouter:', article);
     this.showSummary = false;
-    // Ici vous pouvez ajouter la logique pour enregistrer l'article
+   
   }
   onFileSelected(event: any): void {
     const files = event.target.files;
@@ -134,6 +146,6 @@ export class AddOrUpdateArticleComponent {
     }
   }
 
-
+a(){}
 
 }
