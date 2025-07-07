@@ -146,7 +146,7 @@ export class AddOrUpdateArticleComponent {
       this.images[0].isMain = true;
     }
   }
-a(){}
+add(){}
   selectChip(key: string) {
     this.selectedChip = key;
     if (key === 'tarification') {

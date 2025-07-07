@@ -4,35 +4,38 @@
   </div>
 </div>
 
-<div class="bg-app-bar px-6 h-16 border-b sticky top-0 left-0 flex items-center justify-between z-10">
+<div class="bg-[#f7f8fa] px-6 h-16 border-b sticky top-0 left-0 flex items-center justify-between z-10">
 
 
 
   <div class="actions flex items-center justify-end gap-2">
-    <button mat-raised-button (click)="save()" class=" text-white rounded-md px-4 py-2 flex items-center gap-1">
-      <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-      Enregister
+    <button mat-raised-button (click)="save()" class=" text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+      <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>Enregister
     </button>
 
     <button mat-raised-button (click)="fermerAdd()"
-      class="bg-[#0a1929]  rounded-md px-4 py-2 flex items-center gap-1 hover:bg-[#ff0000]">
-      <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
-      Annuler
+      class="bg-[#0a1929]  rounded-md w-[130px] px-4 py-2 flex items-center gap-1 hover:bg-[#ff0000]">
+      <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>Annuler
     </button>
   </div>
 </div>
 
 <form [formGroup]="mainForm" class="article-form">
-  <mat-grid-list cols="5" rowHeight="1:2">
+  <mat-grid-list cols="5" rowHeight="21:50">
 
-    <mat-grid-tile colspan="2" style="background: rgb(255, 255, 255);">
+    <mat-grid-tile colspan="2" style="background: #edf1f4;">
 
       <div class="grid grid-cols-2 gap-2 w-full mx-[10px]">
+                <mat-form-field appearance="outline" class="w-full mx-[0px]">
+          <mat-label><mat-icon svgIcon="mat:description" class="mr-1"></mat-icon>Désignation</mat-label>
+          <input matInput formControlName="désignation" />
+        </mat-form-field>
+
         <mat-form-field appearance="outline" class="w-full mx-[0px]">
           <mat-label><mat-icon svgIcon="mat:category" class="mr-1"></mat-icon>Famille</mat-label>
           <mat-select formControlName="famille">
             <mat-option *ngFor="let option of familleOptions" [value]="option">{{ option }}</mat-option>
-            <mat-option (click)="a()">
+            <mat-option (click)="add()">
               <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
               Ajouter
             </mat-option>
@@ -48,7 +51,7 @@
           <mat-label><mat-icon svgIcon="mat:factory" class="mr-1"></mat-icon>Fabriquant</mat-label>
           <mat-select formControlName="fabriquant">
             <mat-option *ngFor="let option of fabricantOptions" [value]="option">{{ option }}</mat-option>
-            <mat-option (click)="a()">
+            <mat-option (click)="add()">
               <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
               Ajouter
             </mat-option>
@@ -59,7 +62,7 @@
           <mat-label><mat-icon svgIcon="mat:branding_watermark" class="mr-1"></mat-icon>Marque</mat-label>
           <mat-select formControlName="marque">
             <mat-option *ngFor="let option of marqueOptions" [value]="option">{{ option }}</mat-option>
-            <mat-option (click)="a()">
+            <mat-option (click)="add()">
               <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
               Ajouter
             </mat-option>
@@ -70,7 +73,7 @@
           <mat-label><mat-icon svgIcon="mat:style" class="mr-1"></mat-icon>Type</mat-label>
           <mat-select formControlName="type">
             <mat-option *ngFor="let option of typeOptions" [value]="option">{{ option }}</mat-option>
-            <mat-option (click)="a()">
+            <mat-option (click)="add()">
               <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
               Ajouter
             </mat-option>
@@ -81,7 +84,7 @@
           <mat-label><mat-icon svgIcon="mat:category" class="mr-1"></mat-icon>Catégorie</mat-label>
           <mat-select formControlName="catégorie">
             <mat-option *ngFor="let option of categorieOptions" [value]="option">{{ option }}</mat-option>
-            <mat-option (click)="a()">
+            <mat-option (click)="add()">
               <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
               Ajouter
             </mat-option>
@@ -97,7 +100,7 @@
           <mat-label><mat-icon svgIcon="mat:assignment" class="mr-1"></mat-icon>Réf. Fournisseur</mat-label>
           <mat-select formControlName="ref_frs">
             <mat-option *ngFor="let option of refFrsOptions" [value]="option">{{ option }}</mat-option>
-            <mat-option (click)="a()">
+            <mat-option (click)="add()">
               <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
               Ajouter
             </mat-option>
@@ -108,7 +111,7 @@
           <mat-label><mat-icon svgIcon="mat:tag" class="mr-1"></mat-icon>CàB Fabriquant</mat-label>
           <mat-select formControlName="càb_fabriquant">
             <mat-option *ngFor="let option of cabFabricantOptions" [value]="option">{{ option }}</mat-option>
-            <mat-option (click)="a()">
+            <mat-option (click)="add()">
               <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
               Ajouter
             </mat-option>
@@ -124,7 +127,7 @@
           <mat-label><mat-icon svgIcon="mat:local_offer" class="mr-1"></mat-icon>TVA</mat-label>
           <mat-select formControlName="tva">
             <mat-option *ngFor="let option of tvaOptions" [value]="option">{{ option }}</mat-option>
-            <mat-option (click)="a()">
+            <mat-option (click)="add()">
               <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
               Ajouter
             </mat-option>
@@ -136,10 +139,6 @@
           <input matInput formControlName="casier" />
         </mat-form-field>
 
-        <mat-form-field appearance="outline" class="w-full mx-[0px]">
-          <mat-label><mat-icon svgIcon="mat:description" class="mr-1"></mat-icon>Désignation</mat-label>
-          <input matInput formControlName="désignation" />
-        </mat-form-field>
 
         <mat-form-field appearance="outline" class="w-full mx-[0px]">
           <mat-label><mat-icon svgIcon="mat:receipt" class="mr-1"></mat-icon>Code douane</mat-label>
@@ -149,13 +148,11 @@
       </div>
     </mat-grid-tile>
 
-    <mat-grid-tile colspan="3" style="background: #ebebee;">
-   
-      <div class="w-full" 
-        style=" display: flex; flex-direction: column;    ">
-
-        <div class="bg-white  px-6 h-16 -translate-y-3 ">
-          <mat-chip-set style="transform: translate(200px,15px);">
+    <mat-grid-tile colspan="3" style="background: #f7f8fa; ">
+      <div class="w-full h-full flex flex-col p-4 " style="transform: translate(-16px,-16px);">
+ 
+        <div class="w-full  bg-[#edf1f4] p-4 ">
+          <mat-chip-set class=" text-center">
             <mat-chip *ngFor="let chip of chips"
               [ngClass]="selectedChip === chip.key ? 'chip-selected' : 'chip-default'" (click)="selectChip(chip.key)">
               {{ chip.label }}
@@ -164,19 +161,11 @@
         </div>
         <div class="w-full h-full mx-[30px]" style=" display: flex; flex-direction: column; ">
         <div *ngIf="selectedChip === 'tarification'">
-          <mat-chip-set>
-            <mat-chip [ngClass]="afficheprix ? 'chip-selected' : 'chip-default'"
-              (click)="afficheprix = true; afficheremis = false">
-              Prix
-            </mat-chip>
-            <mat-chip [ngClass]="afficheremis ? 'chip-selected' : 'chip-default'"
-              (click)="afficheremis = true; afficheprix = false">
-              Remise
-            </mat-chip>
-          </mat-chip-set>
-          <div *ngIf="afficheprix">
-            <div class="grid grid-cols-3 gap-1 w-full mx-[30px]">
-              <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+          <mat-tab-group class="mx-[-16px]">
+            <mat-tab label="Prix">
+               <br>
+            <div class="grid grid-cols-3 gap-1 w-full ">
+              <mat-form-field appearance="outline"  class="w-full mx-[0px]">
                 <mat-label><mat-icon svgIcon="mat:format_list_numbered" class="mr-1"></mat-icon>N° Ordre</mat-label>
                 <input type="number" matInput formControlName="N_ordre" />
               </mat-form-field>
@@ -207,7 +196,7 @@
                   <mat-option value="pièce">Pièce</mat-option>
                   <mat-option value="kg">Kg</mat-option>
                   <mat-option value="litre">Litre</mat-option>
-                  <mat-option (click)="a()" style="background-color: #0a1929; color: white;" type="submit">
+                  <mat-option (click)="add()" style="background-color: #0a1929; color: white;" type="submit">
                     <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
                     Ajouter
                   </mat-option>
@@ -261,7 +250,7 @@
                 <mat-select formControlName="calc_sur">
                   <mat-option value="HT">HT</mat-option>
                   <mat-option value="TTC">TTC</mat-option>
-                  <mat-option (click)="a()">
+                  <mat-option (click)="add()">
                     <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
                     Ajouter
                   </mat-option>
@@ -303,9 +292,13 @@
                 <input type="number" matInput formControlName="pvttc_min" />
               </mat-form-field>
             </div>
-          </div>
-          <div *ngIf="afficheremis">
-            <div class="grid grid-cols-3 gap-1 w-full mx-[10px]">              <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+          
+            </mat-tab>
+            <mat-tab label="Remis">
+              <br>
+                      
+            <div class="grid grid-cols-3 gap-1 w-full ">          
+                 <mat-form-field appearance="outline"  class="w-full mx-[0px]">
                 <mat-label><mat-icon svgIcon="mat:percent" class="mr-1"></mat-icon>Remise Vente</mat-label>
                 <input type="number" matInput formControlName="rem_vente" />
               </mat-form-field>
@@ -332,104 +325,107 @@
             </div>
 
 
-          </div>
+         
+        
+            </mat-tab>
+          </mat-tab-group>
+         
         </div>
-        <div *ngIf="selectedChip === 'generale'">
-          <div class="grid grid-cols-3 gap-1 w-full mx-[10px]">
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+        <div *ngIf="selectedChip === 'generale'"><br>
+          <div class="grid grid-cols-3 gap-1 w-full mx-[-15px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:inventory" class="mr-1"></mat-icon>Quantité en Stock</mat-label>
               <input type="number" matInput formControlName="qté_stock">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:list_alt" class="mr-1"></mat-icon>Inventaire</mat-label>
               <input matInput formControlName="inventaire">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:compare_arrows" class="mr-1"></mat-icon>Reliquat</mat-label>
               <input matInput formControlName="reliquat">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:hourglass_empty" class="mr-1"></mat-icon>En Cours</mat-label>
               <input matInput formControlName="encours">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:star" class="mr-1"></mat-icon>Point Bonus</mat-label>
               <input matInput formControlName="point_bonus">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:monetization_on" class="mr-1"></mat-icon>Commission</mat-label>
               <input type="number" matInput formControlName="commision">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:straighten" class="mr-1"></mat-icon>Unité</mat-label>
               <mat-select formControlName="unité">
                 <mat-option *ngFor="let option of uniteOptions" [value]="option">{{ option }}</mat-option>
-                <mat-option (click)="a()">
+                <mat-option (click)="add()">
                   <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
                   Ajouter
                 </mat-option>
               </mat-select>
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:storage" class="mr-1"></mat-icon>Qté Stock Max</mat-label>
               <input type="number" matInput formControlName="qté_stock_max">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:storage" class="mr-1"></mat-icon>Qté Stock Min</mat-label>
               <input type="number" matInput formControlName="qté_stock_min">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:inventory_2" class="mr-1"></mat-icon>Qté Emballage Vente</mat-label>
               <input type="number" matInput formControlName="qté_embalage_vente">
             </mat-form-field>
-
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:inventory_2" class="mr-1"></mat-icon>Qté Emballage Achat</mat-label>
               <input type="number" matInput formControlName="qté_embalage_achat">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:attach_money" class="mr-1"></mat-icon>Complément de Prix</mat-label>
               <input type="number" matInput formControlName="complément_de_prix">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:package" class="mr-1"></mat-icon>Colisage</mat-label>
               <input matInput formControlName="colisage">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:apps" class="mr-1"></mat-icon>Unité par Colis</mat-label>
               <input matInput formControlName="unité_par_colis">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:fitness_center" class="mr-1"></mat-icon>Poids Unitaire</mat-label>
               <input type="number" matInput formControlName="poids_unitaire">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:event" class="mr-1"></mat-icon>Date Péremption</mat-label>
               <input matInput [matDatepicker]="picker" formControlName="date_péromption">
               <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
               <mat-datepicker #picker></mat-datepicker>
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:location_on" class="mr-1"></mat-icon>Rayon</mat-label>
               <input type="number" matInput formControlName="rayon">
             </mat-form-field>
 
-            <mat-form-field appearance="outline"  class="w-full mx-[10px]">
+            <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:layers" class="mr-1"></mat-icon>Étage</mat-label>
               <input type="number" matInput formControlName="etage">
             </mat-form-field>
@@ -448,7 +444,7 @@
         <div *ngIf="selectedChip === 'equivalence'">
         </div>
         <div *ngIf="selectedChip === 'photo'">
-          <div class="mb-6 border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+          <div class="mb-6 border-2 border-dashed border-gray-300 rounded-lg p-4 text-center mx-[60px]">
 
             <input type="file" #fileInput multiple accept="image/*" (change)="onFileSelected($event)"
               style="display: none;">
@@ -480,7 +476,7 @@
 
         </div>
         <div *ngIf="selectedChip === 'prix'">
-          <div class="grid grid-cols-3 gap-1 w-full mx-[10px]">
+          <div class="grid grid-cols-3 gap-1 w-full mx-[-25px]">
             <mat-form-field appearance="outline"  class="w-full mx-[0px]">
               <mat-label><mat-icon svgIcon="mat:format_list_numbered" class="mr-1"></mat-icon>N° Ordre</mat-label>
               <input type="number" matInput formControlName="N_ordre" />
@@ -512,7 +508,7 @@
                 <mat-option value="pièce">Pièce</mat-option>
                 <mat-option value="kg">Kg</mat-option>
                 <mat-option value="litre">Litre</mat-option>
-                <mat-option (click)="a()">
+                <mat-option (click)="add()">
                   <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
                   Ajouter
                 </mat-option>
@@ -566,7 +562,7 @@
               <mat-select formControlName="calc_sur">
                 <mat-option value="HT">HT</mat-option>
                 <mat-option value="TTC">TTC</mat-option>
-                <mat-option (click)="a()">
+                <mat-option (click)="add()">
                   <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
                   Ajouter
                 </mat-option>
@@ -661,7 +657,7 @@
         <div class="section border-2 border-[#091929] rounded-[8px] p-[15px] mb-[30px] relative bg-white">
           <div
             class="section-title mb-[10px] text-[14px] font-bold text-white bg-[#091929] text-left py-[8px] px-[12px] rounded-tl-[8px] rounded-tr-[8px] absolute top-[-14px] left-[10px]">
-            Informations de Base
+            Informations  Générales
           </div>
           <br>
 

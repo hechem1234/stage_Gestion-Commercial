@@ -20,6 +20,15 @@ export class AddOrUpdateClientComponent {
   banques: string[] = ['test1', 'test2'];
   depots: string[] = ['test1', 'test2'];
   ribComptes: string[] = ['test1', 'test2'];
+    chips = [
+    { key: 'complément', label: 'Complément' },
+    { key: 'contacts', label: 'Contacts' },
+    { key: 'juridique', label: 'Juridique' },
+    { key: 'remis', label: 'Remis & Tarif' },
+    { key: 'observation', label: 'Observation' }
+  ];
+
+  selectedChip = 'complément';
 
   constructor(private fb: FormBuilder, private router: Router) {
     this.mainForm = this.fb.group({
@@ -77,6 +86,7 @@ export class AddOrUpdateClientComponent {
     const client = this.mainForm.value;
 
   }
+  add(){}
   save() {
     this.showSummary = true;
   }
@@ -84,6 +94,9 @@ export class AddOrUpdateClientComponent {
     const client = this.mainForm.value;
     console.log('Client à ajouter:', client);
     this.showSummary = false;
+  }
+   selectChip(key: string) {
+    this.selectedChip = key;
   }
 }
 
