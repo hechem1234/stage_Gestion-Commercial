@@ -1,20 +1,20 @@
-::ng-deep .mat-chip.chip-default {
-  background: #fff !important;
-  color: #888 !important;
+::ng-deep .mat-mdc-standard-chip {
+  background-color: #fff !important;
   border: 1.5px solid #091929 !important;
-  transition: background 0.2s, color 0.2s;
+  transition: background-color 0.2s ease;
 }
-::ng-deep .mat-chip.chip-selected,
-::ng-deep .mat-chip.chip-default:hover {
-  background: #091929 !important;
+
+::ng-deep .mat-mdc-standard-chip:hover {
+  background-color: #081624 !important;
   color: #fff !important;
-  border: 1.5px solid #091929 !important;
+  border-color: #091929 !important;
 }
-// mat-form-field{
-//     width: 190px;
-//     margin-bottom: 10px;
-// }
-// mat-select{
-//     width: 190px;
-//     margin-bottom: 10px;
-// }
+
+::ng-deep .mat-mdc-standard-chip .mdc-evolution-chip__action {
+  color: #888 !important;
+}
+
+::ng-deep .mat-mdc-standard-chip:hover .mdc-evolution-chip__action {
+  color: #fff !important;
+}
+
