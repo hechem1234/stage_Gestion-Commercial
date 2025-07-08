@@ -28,3 +28,23 @@
   // --color-warn: yellow;
   // --color-warn-contrast: black;
 }
+
+// Pour tous les mat-form-field outline
+.mat-form-field-appearance-outline .mat-form-field-outline,
+.mat-form-field-appearance-outline .mat-form-field-outline-start,
+.mat-form-field-appearance-outline .mat-form-field-outline-end,
+.mat-form-field-appearance-outline .mat-form-field-outline-gap {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-flex {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.mat-form-field-appearance-outline .mat-input-element {
+  border-radius: 12px !important;
+  background: white;
+}
+
