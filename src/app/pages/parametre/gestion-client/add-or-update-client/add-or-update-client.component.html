@@ -1,642 +1,44 @@
-<!--<div class="-mt-16 w-full flex flex-col items-center justify-center space-y-0">
-    <div class="w-full bg-[#0a1929] text-white text-xl font-semibold flex items-center justify-center h-14 px-8">
-      Ajouter un Client
-    </div>
-</div>
-
-<div class="bg-app-bar px-6 h-16 border-b sticky top-0 left-0 flex items-center justify-between z-10">
-    <div class="flex items-center gap-[5px]">
-
-    </div>
-    
-    <div class="text-lg font-semibold text-[#0a1929]">
-        Information Personnelle
-    </div>
-    
-    <div class="actions flex items-center justify-end gap-2">
-        <button mat-button type="button" (click)="fermerAdd()">Annuler</button>
-        <button mat-raised-button style="background-color: #0a1929; color: white;" type="submit" (click)="save()">Ajouter</button>
-    </div>
-</div>
-
-<form [formGroup]="mainForm" class="devis-form">  
-    <div class="mat-tab-group-fixed-height">
-      <div class="grid grid-cols-12 gap-4 p-4">
-        <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code</mat-label>
-          <input matInput formControlName="code" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:badge" class="mr-1"></mat-icon>Nom</mat-label>
-          <input matInput formControlName="nom" />
-        </mat-form-field>
-      
- <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:family_restroom" class="mr-1"></mat-icon>Famille</mat-label>
-          <mat-select formControlName="famile">
-            <mat-option *ngFor="let option of familles" [value]="option">{{ option }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-    <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:category" class="mr-1"></mat-icon>Type</mat-label>
-          <mat-select formControlName="type">
-            <mat-option *ngFor="let option of types" [value]="option">{{ option }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-   <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:class" class="mr-1"></mat-icon>Catégorie</mat-label>
-          <input matInput formControlName="catégorie" />
-        </mat-form-field>
-       
-   <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:location_city" class="mr-1"></mat-icon>Secteur</mat-label>
-          <input matInput formControlName="secteur" />
-        </mat-form-field>
-
-        <mat-form-field class="col-span-6 md:col-span-2">
-          <mat-label><mat-icon svgIcon="mat:markunread_mailbox" class="mr-1"></mat-icon>CP</mat-label>
-          <input matInput formControlName="cp" />
-        </mat-form-field>
-
-        <mat-form-field class="col-span-6 md:col-span-3">
-          <mat-label><mat-icon svgIcon="mat:location_on" class="mr-1"></mat-icon>Ville</mat-label>
-          <input matInput formControlName="ville" />
-        </mat-form-field>
-
-        <mat-form-field class="col-span-6 md:col-span-2">
-          <mat-label><mat-icon svgIcon="mat:map" class="mr-1"></mat-icon>Zone</mat-label>
-          <input matInput formControlName="zone" />
-        </mat-form-field>
-
-       <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:home" class="mr-1"></mat-icon>Adresse</mat-label>
-          <input matInput formControlName="adresse" />
-        </mat-form-field>
-              
-      <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:phone" class="mr-1"></mat-icon>Téléphone 1</mat-label>
-          <input matInput formControlName="tél1" />
-        </mat-form-field>
-
-      <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:email" class="mr-1"></mat-icon>Email 1</mat-label>
-          <input matInput formControlName="email1" />
-        </mat-form-field>
-
-      <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:smartphone" class="mr-1"></mat-icon>GSM 1</mat-label>
-          <input matInput formControlName="GSM1" />
-        </mat-form-field>
-      
-       <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:phone" class="mr-1"></mat-icon>Téléphone 2</mat-label>
-          <input matInput formControlName="tél2" />
-        </mat-form-field>
-
-       <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:email" class="mr-1"></mat-icon>Email 2</mat-label>
-          <input matInput formControlName="email2" />
-        </mat-form-field>
-
-      <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:smartphone" class="mr-1"></mat-icon>GSM 2</mat-label>
-          <input matInput formControlName="GSM2" />
-        </mat-form-field>
-    
-       <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:fax" class="mr-1"></mat-icon>FAX</mat-label>
-          <input matInput formControlName="fax" />
-        </mat-form-field>
-
-      <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:person" class="mr-1"></mat-icon>Resp.</mat-label>
-          <input matInput formControlName="Resp" />
-        </mat-form-field>
-
-      <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:contact_mail" class="mr-1"></mat-icon>À contacter</mat-label>
-          <input matInput formControlName="à_contacter" />
-        </mat-form-field>
-
-       <mat-form-field appearance="outline"> >
-          <mat-label><mat-icon svgIcon="mat:assignment_ind" class="mr-1"></mat-icon>MF</mat-label>
-          <input matInput formControlName="Mf" />
-        </mat-form-field>
-      </div>
-          
-      <mat-tab-group class="mat-tab-group-fixed-height">
-        <mat-tab label="complément">
-          <div class="grid grid-cols-3 gap-4 p-4">
-            <mat-form-field appearance="outline">
-              <mat-label>Dépôt</mat-label>
-              <mat-select formControlName="depot">
-                <mat-option *ngFor="let d of depots" [value]="d">{{ d }}</mat-option>
-              </mat-select>
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Représentant</mat-label>
-              <input matInput formControlName="représentant">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Expédition</mat-label>
-              <input matInput formControlName="expedition">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>RIB compte</mat-label>
-              <mat-select formControlName="rib_compte">
-                <mat-option *ngFor="let rib of ribComptes" [value]="rib">{{ rib }}</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-        </mat-tab>
-
-        <mat-tab label="Contacts"> <br> </mat-tab>
-
-        <mat-tab label="Juridique"> 
-          <div class="grid grid-cols-3 gap-4 p-4">
-            <mat-form-field appearance="outline">
-              <mat-label>Date de fin</mat-label>
-              <input matInput [matDatepicker]="picker" formControlName="date_fin">
-              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-              <mat-datepicker #picker></mat-datepicker>
-            </mat-form-field>
-         
-            <mat-form-field appearance="outline">
-              <mat-label>Autorisation N°</mat-label>
-              <input matInput formControlName="autorisation_N">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>B.C.N</mat-label>
-              <input matInput formControlName="BCN">
-            </mat-form-field>
-          </div>
-        </mat-tab>
-
-        <mat-tab label="Remis & Tarif"> 
-          <div class="grid grid-cols-3 gap-4 p-4">
-            <mat-form-field appearance="outline">
-              <mat-label>Tarif</mat-label>
-              <mat-select formControlName="tarif">
-                <mat-option *ngFor="let t of tarifs" [value]="t">{{ t }}</mat-option>
-              </mat-select>
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Mod.Reg</mat-label>
-              <mat-select formControlName="mod_reg">
-                <mat-option *ngFor="let m of modesReglement" [value]="m">{{ m }}</mat-option>
-              </mat-select>
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>NB Jours</mat-label>
-              <input type="number" matInput formControlName="nb_jour">
-            </mat-form-field>
-                  
-            <mat-form-field appearance="outline">
-              <mat-label>Remise</mat-label>
-              <input type="number" matInput formControlName="remis">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Banque</mat-label>
-              <mat-select formControlName="banque">
-                <mat-option *ngFor="let b of banques" [value]="b">{{ b }}</mat-option>
-              </mat-select>
-            </mat-form-field>
-
-            <mat-form-field class="col-span-2">
-              <mat-label>RIB</mat-label>
-              <input matInput formControlName="rib">
-            </mat-form-field>
-                  
-            <mat-form-field appearance="outline">
-              <mat-label>Majoration</mat-label>
-              <input type="number" matInput formControlName="majoration">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Ville</mat-label>
-              <input matInput formControlName="ville_r">
-            </mat-form-field>
-
-            <mat-form-field class="col-span-2">
-              <mat-label>Adresse</mat-label>
-              <input matInput formControlName="adresse_r">
-            </mat-form-field>
-                  
-            <mat-form-field appearance="outline">
-              <mat-label>Plafond Crédit</mat-label>
-              <input type="number" matInput formControlName="plaf_crédit">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Marge</mat-label>
-              <input type="number" matInput formControlName="marge">
-            </mat-form-field>
-          </div>
-        </mat-tab>
-              
-        <mat-tab label="Observation">         
-          <mat-form-field appearance="outline"> class="w-full p-4">
-            <mat-label>Observation</mat-label>
-            <textarea matInput formControlName="observation" rows="5" placeholder="Saisir les remarques ou commentaires..."></textarea>
-          </mat-form-field>
-        </mat-tab>
-      </mat-tab-group>
-    </div>
-
-    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" *ngIf="showSummary">
-      <div class="bg-white rounded-lg p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto">
-        <div class="flex justify-between items-center mb-4">
-          <h2 class="text-xl font-bold">Résumé des informations client</h2>
-          <button mat-icon-button (click)="showSummary = false">
-            <mat-icon>x</mat-icon>
-          </button>
-        </div>
-        
-        <div class="section-container">
-          <div id="clientDataSheet" class="container">
-            <div class="header text-center bg-[#091929] text-white p-[10px] text-[18px] font-bold rounded-t-[8px]">
-              Fiche Client
-            </div>
-            <br>
-
-            <div class="section border-2 border-[#091929] rounded-[8px] p-[15px] mb-[30px] relative bg-white">
-              <div class="section-title mb-[10px] text-[14px] font-bold text-white bg-[#091929] text-left py-[8px] px-[12px] rounded-tl-[8px] rounded-tr-[8px] absolute top-[-14px] left-[10px]">
-                Informations Générales
-              </div>
-              <br>
-
-              <div class="grid grid-cols-2 gap-4">
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Code:</label>
-                  <p>{{mainForm.get('code')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Nom:</label>
-                  <p>{{mainForm.get('nom')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Famille:</label>
-                  <p>{{mainForm.get('famile')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Type:</label>
-                  <p>{{mainForm.get('type')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Catégorie:</label>
-                  <p>{{mainForm.get('catégorie')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Secteur:</label>
-                  <p>{{mainForm.get('secteur')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Code Postal:</label>
-                  <p>{{mainForm.get('cp')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Ville:</label>
-                  <p>{{mainForm.get('ville')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Zone:</label>
-                  <p>{{mainForm.get('zone')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Adresse:</label>
-                  <p>{{mainForm.get('adresse')?.value || 'Non renseigné'}}</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="section border-2 border-[#091929] rounded-[8px] p-[15px] mb-[30px] relative bg-white">
-              <div class="section-title mb-[10px] text-[14px] font-bold text-white bg-[#091929] text-left py-[8px] px-[12px] rounded-tl-[8px] rounded-tr-[8px] absolute top-[-14px] left-[10px]">
-                Contacts
-              </div>
-              <br>
-
-              <div class="grid grid-cols-2 gap-4">
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Téléphone 1:</label>
-                  <p>{{mainForm.get('tél1')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Email 1:</label>
-                  <p>{{mainForm.get('email1')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">GSM 1:</label>
-                  <p>{{mainForm.get('GSM1')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Téléphone 2:</label>
-                  <p>{{mainForm.get('tél2')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Email 2:</label>
-                  <p>{{mainForm.get('email2')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">GSM 2:</label>
-                  <p>{{mainForm.get('GSM2')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">FAX:</label>
-                  <p>{{mainForm.get('fax')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Responsable:</label>
-                  <p>{{mainForm.get('Resp')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">À contacter:</label>
-                  <p>{{mainForm.get('à_contacter')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">MF:</label>
-                  <p>{{mainForm.get('Mf')?.value || 'Non renseigné'}}</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="section border-2 border-[#091929] rounded-[8px] p-[15px] mb-[30px] relative bg-white">
-              <div class="section-title mb-[10px] text-[14px] font-bold text-white bg-[#091929] text-left py-[8px] px-[12px] rounded-tl-[8px] rounded-tr-[8px] absolute top-[-14px] left-[10px]">
-                Informations Complémentaires
-              </div>
-              <br>
-
-              <div class="grid grid-cols-2 gap-4">
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Dépôt:</label>
-                  <p>{{mainForm.get('depot')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Représentant:</label>
-                  <p>{{mainForm.get('représentant')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Expédition:</label>
-                  <p>{{mainForm.get('expedition')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">RIB compte:</label>
-                  <p>{{mainForm.get('rib_compte')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Date de fin:</label>
-                  <p>{{mainForm.get('date_fin')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Autorisation N°:</label>
-                  <p>{{mainForm.get('autorisation_N')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">B.C.N:</label>
-                  <p>{{mainForm.get('BCN')?.value || 'Non renseigné'}}</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="section border-2 border-[#091929] rounded-[8px] p-[15px] mb-[30px] relative bg-white">
-              <div class="section-title mb-[10px] text-[14px] font-bold text-white bg-[#091929] text-left py-[8px] px-[12px] rounded-tl-[8px] rounded-tr-[8px] absolute top-[-14px] left-[10px]">
-                Remis & Tarif
-              </div>
-              <br>
-
-              <div class="grid grid-cols-2 gap-4">
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Tarif:</label>
-                  <p>{{mainForm.get('tarif')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Mod.Reg:</label>
-                  <p>{{mainForm.get('mod_reg')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">NB Jours:</label>
-                  <p>{{mainForm.get('nb_jour')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Remise:</label>
-                  <p>{{mainForm.get('remis')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Banque:</label>
-                  <p>{{mainForm.get('banque')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">RIB:</label>
-                  <p>{{mainForm.get('rib')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Majoration:</label>
-                  <p>{{mainForm.get('majoration')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Ville (Remis):</label>
-                  <p>{{mainForm.get('ville_r')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Adresse (Remis):</label>
-                  <p>{{mainForm.get('adresse_r')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Plafond Crédit:</label>
-                  <p>{{mainForm.get('plaf_crédit')?.value || 'Non renseigné'}}</p>
-                </div>
-                <div class="input-field">
-                  <label class="input-label text-[12px] font-bold text-[#091929]">Marge:</label>
-                  <p>{{mainForm.get('marge')?.value || 'Non renseigné'}}</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="section border-2 border-[#091929] rounded-[8px] p-[15px] mb-[30px] relative bg-white">
-              <div class="section-title mb-[10px] text-[14px] font-bold text-white bg-[#091929] text-left py-[8px] px-[12px] rounded-tl-[8px] rounded-tr-[8px] absolute top-[-14px] left-[10px]">
-                Observations
-              </div>
-              <br>
-              <div class="input-field">
-                <p>{{mainForm.get('observation')?.value || 'Aucune observation'}}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex justify-end gap-4 mt-6">
-          <button mat-button (click)="showSummary = false">Annuler</button>
-          <button mat-raised-button color="primary" (click)="confirmAdd()">Confirmer</button>
-        </div>
-      </div>
-    </div>
-  -->
 <div class="-mt-16 w-full flex flex-col items-center justify-center space-y-0">
   <div class="w-full bg-[#0a1929] text-white text-xl font-semibold flex items-center justify-center h-14 px-8">
     Ajouter un Client
   </div>
 </div>
 
-<div class="bg-[#f2f9ff] px-6 h-16 border-b sticky top-0 left-0 flex items-center justify-between z-10">
+<div style="background-color: #edf1f4;padding: 10px;">
+  <div class="bg-[#f7f8fa] px-6 h-16 border-b sticky top-0 left-0 flex items-center justify-between z-10 div_round p-4">
+    <div class="actions flex items-center justify-end gap-2">
+      <button mat-raised-button (click)="save()"
+        class="bg-[#edf1f4] text-white rounded-lg shadow-none hover:bg-[#edf1f4] hover:text-white transition-colors duration-200 text-white rounded-md w-[130px] px-4 py-2 flex items-center gap-1">
+        <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>Enregister
+      </button>
 
-
-
-  <div class="actions flex items-center justify-end gap-2">
-    <button mat-raised-button (click)="save()"
-      class=" text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
-      <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>Enregister
-    </button>
-
-    <button mat-raised-button (click)="fermerAdd()"
-      class="bg-[#0a1929]  rounded-md w-[130px] px-4 py-2 flex items-center gap-1 hover:bg-[#ff0000]">
-      <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>Annuler
-    </button>
+      <button mat-raised-button (click)="fermerAdd()"
+        class="bg-[#091929] text-white rounded-lg shadow-none hover:bg-[#ff0000] hover:text-white transition-colors duration-200 text-white rounded-md w-[130px] px-4 py-2 flex items-center gap-1">
+        <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>Annuler
+      </button>
+    </div>
   </div>
-</div>
-<form [formGroup]="mainForm" class="article-form">
-  <mat-grid-list cols="5" rowHeight="21:50">
 
-    <mat-grid-tile colspan="2" style="background: #edf1f4;">
+  <form [formGroup]="mainForm" class="article-form">
+    <div class="bg-[#edf1f4] p-4">
+      <mat-grid-list cols="5" rowHeight="19:50">
 
-      <div class="grid grid-cols-2 gap-2 w-full mx-[10px]">
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code</mat-label>
-          <input matInput formControlName="code" />
-        </mat-form-field>
+        <mat-grid-tile colspan="2" style="background: #f7f8fa;">
+          <div class="grid grid-cols-2 gap-2 w-full p-2">
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code</mat-label>
+              <input matInput formControlName="code" />
+            </mat-form-field>
 
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:badge" class="mr-1"></mat-icon>Nom</mat-label>
-          <input matInput formControlName="nom" />
-        </mat-form-field>
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:badge" class="mr-1"></mat-icon>Nom</mat-label>
+              <input matInput formControlName="nom" />
+            </mat-form-field>
 
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:family_restroom" class="mr-1"></mat-icon>Famille</mat-label>
-          <mat-select formControlName="famile">
-            <mat-option *ngFor="let option of familles" [value]="option">{{ option }}</mat-option>
-            <mat-option (click)="add()">
-              <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-              Ajouter
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:category" class="mr-1"></mat-icon>Type</mat-label>
-          <mat-select formControlName="type">
-            <mat-option *ngFor="let option of types" [value]="option">{{ option }}</mat-option>
-            <mat-option (click)="add()">
-              <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-              Ajouter
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:class" class="mr-1"></mat-icon>Catégorie</mat-label>
-          <input matInput formControlName="catégorie" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:location_city" class="mr-1"></mat-icon>Secteur</mat-label>
-          <input matInput formControlName="secteur" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:markunread_mailbox" class="mr-1"></mat-icon>CP</mat-label>
-          <input matInput formControlName="cp" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:location_on" class="mr-1"></mat-icon>Ville</mat-label>
-          <input matInput formControlName="ville" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:map" class="mr-1"></mat-icon>Zone</mat-label>
-          <input matInput formControlName="zone" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:home" class="mr-1"></mat-icon>Adresse</mat-label>
-          <input matInput formControlName="adresse" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:phone" class="mr-1"></mat-icon>Téléphone 1</mat-label>
-          <input matInput formControlName="tél1" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:email" class="mr-1"></mat-icon>Email 1</mat-label>
-          <input matInput formControlName="email1" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:smartphone" class="mr-1"></mat-icon>GSM 1</mat-label>
-          <input matInput formControlName="GSM1" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:phone" class="mr-1"></mat-icon>Téléphone 2</mat-label>
-          <input matInput formControlName="tél2" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:email" class="mr-1"></mat-icon>Email 2</mat-label>
-          <input matInput formControlName="email2" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:smartphone" class="mr-1"></mat-icon>GSM 2</mat-label>
-          <input matInput formControlName="GSM2" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:fax" class="mr-1"></mat-icon>FAX</mat-label>
-          <input matInput formControlName="fax" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:person" class="mr-1"></mat-icon>Resp.</mat-label>
-          <input matInput formControlName="Resp" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:contact_mail" class="mr-1"></mat-icon>À contacter</mat-label>
-          <input matInput formControlName="à_contacter" />
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label><mat-icon svgIcon="mat:assignment_ind" class="mr-1"></mat-icon>MF</mat-label>
-          <input matInput formControlName="Mf" />
-        </mat-form-field>
-      </div>
-    </mat-grid-tile>
-    <mat-grid-tile colspan="3" style="background: #f2f9ff; ">
-      <div class="w-full h-full flex flex-col p-4 ">
-        <div class="w-full  bg-[#edf1f4] p-4 " style="transform: translate(-16px,-16px);">
-          <mat-chip-set class=" text-center">
-            <mat-chip *ngFor="let chip of chips"
-              [ngClass]="selectedChip === chip.key ? 'chip-selected' : 'chip-default'" (click)="selectChip(chip.key)">
-              {{ chip.label }}
-            </mat-chip>
-          </mat-chip-set>
-        </div>
-        <div *ngIf="selectedChip === 'complément'">
-          <div class="grid grid-cols-3 gap-1 w-full ">
-            <mat-form-field appearance="outline">
-              <mat-label>Dépôt</mat-label>
-              <mat-select formControlName="depot">
-                <mat-option *ngFor="let d of depots" [value]="d">{{ d }}</mat-option>
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:family_restroom" class="mr-1"></mat-icon>Famille</mat-label>
+              <mat-select formControlName="famile">
+                <mat-option *ngFor="let option of familles" [value]="option">{{ option }}</mat-option>
                 <mat-option (click)="add()">
                   <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
                   Ajouter
@@ -644,136 +46,259 @@
               </mat-select>
             </mat-form-field>
 
-            <mat-form-field appearance="outline">
-              <mat-label>Représentant</mat-label>
-              <input matInput formControlName="représentant">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Expédition</mat-label>
-              <input matInput formControlName="expedition">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>RIB compte</mat-label>
-              <mat-select formControlName="rib_compte">
-                <mat-option *ngFor="let rib of ribComptes" [value]="rib">{{ rib }}</mat-option>
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:category" class="mr-1"></mat-icon>Type</mat-label>
+              <mat-select formControlName="type">
+                <mat-option *ngFor="let option of types" [value]="option">{{ option }}</mat-option>
                 <mat-option (click)="add()">
                   <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
                   Ajouter
                 </mat-option>
               </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:class" class="mr-1"></mat-icon>Catégorie</mat-label>
+              <input matInput formControlName="catégorie" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:location_city" class="mr-1"></mat-icon>Secteur</mat-label>
+              <input matInput formControlName="secteur" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:markunread_mailbox" class="mr-1"></mat-icon>CP</mat-label>
+              <input matInput formControlName="cp" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:location_on" class="mr-1"></mat-icon>Ville</mat-label>
+              <input matInput formControlName="ville" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:map" class="mr-1"></mat-icon>Zone</mat-label>
+              <input matInput formControlName="zone" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:home" class="mr-1"></mat-icon>Adresse</mat-label>
+              <input matInput formControlName="adresse" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:phone" class="mr-1"></mat-icon>Téléphone 1</mat-label>
+              <input matInput formControlName="tél1" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:email" class="mr-1"></mat-icon>Email 1</mat-label>
+              <input matInput formControlName="email1" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:smartphone" class="mr-1"></mat-icon>GSM 1</mat-label>
+              <input matInput formControlName="GSM1" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:phone" class="mr-1"></mat-icon>Téléphone 2</mat-label>
+              <input matInput formControlName="tél2" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:email" class="mr-1"></mat-icon>Email 2</mat-label>
+              <input matInput formControlName="email2" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:smartphone" class="mr-1"></mat-icon>GSM 2</mat-label>
+              <input matInput formControlName="GSM2" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:fax" class="mr-1"></mat-icon>FAX</mat-label>
+              <input matInput formControlName="fax" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:person" class="mr-1"></mat-icon>Resp.</mat-label>
+              <input matInput formControlName="Resp" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:contact_mail" class="mr-1"></mat-icon>À contacter</mat-label>
+              <input matInput formControlName="à_contacter" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label><mat-icon svgIcon="mat:assignment_ind" class="mr-1"></mat-icon>MF</mat-label>
+              <input matInput formControlName="Mf" />
             </mat-form-field>
           </div>
-        </div>
-        <div *ngIf="selectedChip === 'contacts'"></div>
-        <div *ngIf="selectedChip === 'juridique'">
-          <div class="grid grid-cols-3 gap-1 w-full ">
-            <mat-form-field appearance="outline">
-              <mat-label>Date de fin</mat-label>
-              <input matInput [matDatepicker]="picker" formControlName="date_fin">
-              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-              <mat-datepicker #picker></mat-datepicker>
-            </mat-form-field>
+        </mat-grid-tile>
 
-            <mat-form-field appearance="outline">
-              <mat-label>Autorisation N°</mat-label>
-              <input matInput formControlName="autorisation_N">
-            </mat-form-field>
+        <mat-grid-tile colspan="3" class="ml-10" style="background: #edf1f4;">
+          <div class="w-full h-full flex flex-col">
+            <div class="w-full bg-[#f7f8fa] p-4 div_round" style="width:95%">
+              <mat-chip-set class="text-center">
+                <mat-chip *ngFor="let chip of chips"
+                  [ngClass]="selectedChip === chip.key ? 'chip-selected' : 'chip-default'"
+                  (click)="selectChip(chip.key)">
+                  {{ chip.label }}
+                </mat-chip>
+              </mat-chip-set>
+            </div>
+            <br>
+            <div class="w-full bg-[#f7f8fa] p-4 div_round" style="width:95%">
+              <div class="w-full h-full" style="display: flex; flex-direction: column;">
+                <div *ngIf="selectedChip === 'complément'">
+                  <div class="grid grid-cols-3 gap-1 w-full">
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:store" class="mr-1"></mat-icon>Dépôt</mat-label>
+                      <mat-select formControlName="depot">
+                        <mat-option *ngFor="let d of depots" [value]="d">{{ d }}</mat-option>
+                        <mat-option (click)="add()">
+                          <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                          Ajouter
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
 
-            <mat-form-field appearance="outline">
-              <mat-label>B.C.N</mat-label>
-              <input matInput formControlName="BCN">
-            </mat-form-field>
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:person_pin" class="mr-1"></mat-icon>Représentant</mat-label>
+                      <input matInput formControlName="représentant">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:local_shipping" class="mr-1"></mat-icon>Expédition</mat-label>
+                      <input matInput formControlName="expedition">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:account_balance" class="mr-1"></mat-icon>RIB compte</mat-label>
+                      <mat-select formControlName="rib_compte">
+                        <mat-option *ngFor="let rib of ribComptes" [value]="rib">{{ rib }}</mat-option>
+                        <mat-option (click)="add()">
+                          <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                          Ajouter
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div *ngIf="selectedChip === 'contacts'"></div>
+                <div *ngIf="selectedChip === 'juridique'">
+                  <div class="grid grid-cols-3 gap-1 w-full">
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:event" class="mr-1"></mat-icon>Date de fin</mat-label>
+                      <input matInput [matDatepicker]="picker" formControlName="date_fin">
+                      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                      <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:assignment" class="mr-1"></mat-icon>Autorisation N°</mat-label>
+                      <input matInput formControlName="autorisation_N">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:receipt" class="mr-1"></mat-icon>B.C.N</mat-label>
+                      <input matInput formControlName="BCN">
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div *ngIf="selectedChip === 'remis'">
+                  <div class="grid grid-cols-3 gap-1 w-full">
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:attach_money" class="mr-1"></mat-icon>Tarif</mat-label>
+                      <mat-select formControlName="tarif">
+                        <mat-option *ngFor="let t of tarifs" [value]="t">{{ t }}</mat-option>
+                        <mat-option (click)="add()">
+                          <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                          Ajouter
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:payment" class="mr-1"></mat-icon>Mod.Reg</mat-label>
+                      <mat-select formControlName="mod_reg">
+                        <mat-option *ngFor="let m of modesReglement" [value]="m">{{ m }}</mat-option>
+                        <mat-option (click)="add()">
+                          <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                          Ajouter
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:calendar_today" class="mr-1"></mat-icon>NB Jours</mat-label>
+                      <input type="number" matInput formControlName="nb_jour">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:percent" class="mr-1"></mat-icon>Remise</mat-label>
+                      <input type="number" matInput formControlName="remis">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:account_balance" class="mr-1"></mat-icon>Banque</mat-label>
+                      <mat-select formControlName="banque">
+                        <mat-option *ngFor="let b of banques" [value]="b">{{ b }}</mat-option>
+                        <mat-option (click)="add()">
+                          <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                          Ajouter
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:credit_card" class="mr-1"></mat-icon>RIB</mat-label>
+                      <input matInput formControlName="rib">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:trending_up" class="mr-1"></mat-icon>Majoration</mat-label>
+                      <input type="number" matInput formControlName="majoration">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:location_city" class="mr-1"></mat-icon>Ville</mat-label>
+                      <input matInput formControlName="ville_r">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:home" class="mr-1"></mat-icon>Adresse</mat-label>
+                      <input matInput formControlName="adresse_r">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:credit_score" class="mr-1"></mat-icon>Plafond Crédit</mat-label>
+                      <input type="number" matInput formControlName="plaf_crédit">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                      <mat-label><mat-icon svgIcon="mat:show_chart" class="mr-1"></mat-icon>Marge</mat-label>
+                      <input type="number" matInput formControlName="marge">
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div *ngIf="selectedChip === 'observation'">
+                  <mat-form-field appearance="outline" class="w-[800px] p-10">
+                    <mat-label><mat-icon svgIcon="mat:description" class="mr-1"></mat-icon>Observation</mat-label>
+                    <textarea matInput formControlName="observation" rows="5"
+                      placeholder="Saisir les remarques ou commentaires..."></textarea>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div *ngIf="selectedChip === 'remis'">
-          <div class="grid grid-cols-3 gap-1 w-full ">
-            <mat-form-field appearance="outline">
-              <mat-label>Tarif</mat-label>
-              <mat-select formControlName="tarif">
-                <mat-option *ngFor="let t of tarifs" [value]="t">{{ t }}</mat-option>
-                <mat-option (click)="add()">
-                  <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-                  Ajouter
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Mod.Reg</mat-label>
-              <mat-select formControlName="mod_reg">
-                <mat-option *ngFor="let m of modesReglement" [value]="m">{{ m }}</mat-option>
-                <mat-option (click)="add()">
-                  <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-                  Ajouter
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>NB Jours</mat-label>
-              <input type="number" matInput formControlName="nb_jour">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Remise</mat-label>
-              <input type="number" matInput formControlName="remis">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Banque</mat-label>
-              <mat-select formControlName="banque">
-                <mat-option *ngFor="let b of banques" [value]="b">{{ b }}</mat-option>
-                <mat-option (click)="add()">
-                  <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-                  Ajouter
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>RIB</mat-label>
-              <input matInput formControlName="rib">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Majoration</mat-label>
-              <input type="number" matInput formControlName="majoration">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Ville</mat-label>
-              <input matInput formControlName="ville_r">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Adresse</mat-label>
-              <input matInput formControlName="adresse_r">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Plafond Crédit</mat-label>
-              <input type="number" matInput formControlName="plaf_crédit">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline">
-              <mat-label>Marge</mat-label>
-              <input type="number" matInput formControlName="marge">
-            </mat-form-field>
-          </div>
-        </div>
-        <div *ngIf="selectedChip === 'observation'">
-          <mat-form-field appearance="outline" class="w-[800px] ">
-            <mat-label>Observation</mat-label>
-            <textarea matInput formControlName="observation" rows="5"
-              placeholder="Saisir les remarques ou commentaires..."></textarea>
-          </mat-form-field>
-        </div>
-      </div>
-    </mat-grid-tile>
-  </mat-grid-list>
-</form>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
+  </form>
 <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" *ngIf="showSummary">
   <div class="bg-white rounded-lg p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-4">
