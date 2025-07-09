@@ -1,198 +1,214 @@
 <div class="-mt-16 w-full flex flex-col items-center justify-center space-y-0">
-    <div class="w-full bg-[#0a1929] text-white text-xl font-semibold flex items-center justify-center h-14 px-8">
-        Ajouter une Famille d'Article
-    </div>
+  <div class="w-full bg-[#0a1929] text-white text-xl font-semibold flex items-center justify-center h-14 px-8">
+    Ajouter une Famille d'Article
+  </div>
 </div>
 
-<div class="bg-app-bar px-6 h-16 border-b sticky top-0 left-0 flex items-center justify-between z-10">
-    <div class="flex items-center gap-[5px]">
-
-    </div>
-
-    <div class="text-lg font-semibold text-[#0a1929]">
-        Informations de la Famille d'Article
-    </div>
+<div style="background-color: #edf1f4;padding: 10px;">
+  <div
+    class="bg-[#f7f8fa] px-6 h-16 border-b sticky top-0 left-0 flex items-center justify-between z-10 div_round p-4 ">
 
     <div class="actions flex items-center justify-end gap-2">
-        <button mat-button type="button" (click)="fermerAdd()">Annuler</button>
-        <button mat-raised-button style="background-color: #0a1929; color: white;" type="submit" (click)="save()">
-            <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-            Ajouter
-        </button>
-    </div>
-</div>
 
-<form [formGroup]="mainForm" class="article-form">
-  <div class="flex flex-col gap-4 p-4">
+      <button mat-raised-button (click)="save()"
+        class="!bg-[#005282] text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+        <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>Enregister
+      </button>
 
-    <!-- Ligne 1 -->
-    <div class="grid grid-cols-2 gap-4">
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:code"></mat-icon>ID</mat-label>
-        <input matInput formControlName="id" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:description"></mat-icon>Désignation</mat-label>
-        <input matInput formControlName="designation" />
-      </mat-form-field>
-    </div>
-
-    <!-- Ligne 2 -->
-    <div >
-<div class="grid grid-cols-4 gap-4">
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:business" class="mr-1"></mat-icon>Code Fournisseur</mat-label>
-        <mat-select formControlName="code_fournisseur">
-          <mat-option *ngFor="let option of fournisseurs" [value]="option">{{ option }}</mat-option>
-        </mat-select>
-      </mat-form-field>
-      <mat-form-field >
-        <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Article</mat-label>
-        <mat-select formControlName="cod_art">
-          <mat-option *ngFor="let option of articles" [value]="option">{{ option }}</mat-option>
-        </mat-select>
-      </mat-form-field>
-      <mat-form-field >
-        <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Famille</mat-label>
-        <mat-select formControlName="code_famille">
-          <mat-option *ngFor="let option of familles" [value]="option">{{ option }}</mat-option>
-        </mat-select>
-      </mat-form-field>
-      <mat-form-field >
-        <mat-label><mat-icon svgIcon="mat:category" class="mr-1"></mat-icon>Code Groupe Famille</mat-label>
-        <mat-select formControlName="code_gfamile">
-          <mat-option *ngFor="let option of groupfamille" [value]="option">{{ option }}</mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
-
-    </div>
-
-    <!-- Ligne 3 -->
-    <div class="grid grid-cols-4 gap-4">
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:trending_up"></mat-icon>Marge</mat-label>
-        <input type="number" matInput formControlName="marge" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:trending_up"></mat-icon>Marge Minimale</mat-label>
-        <input type="number" matInput formControlName="marge_min" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:percent"></mat-icon>Taux TVA</mat-label>
-        <input type="number" matInput formControlName="taux_tva" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:percent"></mat-icon>Taux Remise</mat-label>
-        <input type="number" matInput formControlName="taux_remis" />
-      </mat-form-field>
-    </div>
-
-    <!-- Ligne 4 -->
-    <div class="grid grid-cols-4 gap-4">
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:format_list_numbered"></mat-icon>Numéro d'Ordre</mat-label>
-        <input type="number" matInput formControlName="num_ordre" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:format_list_numbered"></mat-icon>Ordre</mat-label>
-        <input matInput formControlName="ordre" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:local_offer"></mat-icon>PF</mat-label>
-        <input matInput formControlName="pf" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:local_offer"></mat-icon>MP</mat-label>
-        <input matInput formControlName="mp" />
-      </mat-form-field>
-    </div>
-
-    <!-- Ligne 5 -->
-    <div class="grid grid-cols-4 gap-4">
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Modification</mat-label>
-        <input matInput [matDatepicker]="modifPicker" formControlName="date_modification" />
-        <mat-datepicker-toggle matSuffix [for]="modifPicker"></mat-datepicker-toggle>
-        <mat-datepicker #modifPicker></mat-datepicker>
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Création</mat-label>
-        <input matInput [matDatepicker]="creationPicker" formControlName="date_creation" />
-        <mat-datepicker-toggle matSuffix [for]="creationPicker"></mat-datepicker-toggle>
-        <mat-datepicker #creationPicker></mat-datepicker>
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Début Stats Vente</mat-label>
-        <input matInput [matDatepicker]="debutVentePicker" formControlName="date_debut_stat_vente" />
-        <mat-datepicker-toggle matSuffix [for]="debutVentePicker"></mat-datepicker-toggle>
-        <mat-datepicker #debutVentePicker></mat-datepicker>
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Fin Stats Vente</mat-label>
-        <input matInput [matDatepicker]="finVentePicker" formControlName="date_fin_stat_vente" />
-        <mat-datepicker-toggle matSuffix [for]="finVentePicker"></mat-datepicker-toggle>
-        <mat-datepicker #finVentePicker></mat-datepicker>
-      </mat-form-field>
-    </div>
-
-    <!-- Ligne 6 -->
-    <div class="grid grid-cols-3 gap-4">
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:visibility"></mat-icon>Affichage Équivalence</mat-label>
-        <input type="number" matInput formControlName="aff_equi" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:visibility"></mat-icon>Affichage Valeur Stock</mat-label>
-        <input type="number" matInput formControlName="aff_valeur_stock" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:shopping_cart"></mat-icon>Dernier Achat</mat-label>
-        <input matInput formControlName="dernier_achat" />
-      </mat-form-field>
-    </div>
-
-    <!-- Ligne 7 -->
-    <div class="grid grid-cols-2 gap-4">
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:check_circle"></mat-icon>Avec FODEC</mat-label>
-        <mat-select formControlName="avec_fodec">
-          <mat-option value="Oui">Oui</mat-option>
-          <mat-option value="Non">Non</mat-option>
-        </mat-select>
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:public"></mat-icon>Publication Web</mat-label>
-        <input matInput formControlName="pub_web" />
-      </mat-form-field>
-    </div>
-
-    <!-- Ligne 8 -->
-    <div class="grid grid-cols-2 gap-4">
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:format_list_numbered"></mat-icon>Nb Jours Qte Min</mat-label>
-        <input type="number" matInput formControlName="nb_jours_qte_min" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:format_list_numbered"></mat-icon>Nb Jours Qte Max</mat-label>
-        <input type="number" matInput formControlName="nb_jours_qte_max" />
-      </mat-form-field>
-    </div>
-
-    <!-- Ligne 9 -->
-    <div class="grid grid-cols-3 gap-4">
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:layers"></mat-icon>Étage</mat-label>
-        <input type="number" matInput formControlName="etage" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:view_quilt"></mat-icon>Rayon</mat-label>
-        <input type="number" matInput formControlName="rayon" />
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label><mat-icon svgIcon="mat:view_compact"></mat-icon>Casier</mat-label>
-        <input type="number" matInput formControlName="casier" />
-      </mat-form-field>
+      <button mat-raised-button (click)="fermerAdd()"
+        class="!bg-[#005282] text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+        <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>Annuler
+      </button>
     </div>
   </div>
-</form>
+
+  <form [formGroup]="mainForm" class="flex flex-col gap-4 p-8">
+
+
+    <div class="bg-[#f7f8fa] div_round p-10">
+      <div class="grid grid-cols-2 gap-4">
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:code"></mat-icon>ID</mat-label>
+          <input matInput formControlName="id" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:description"></mat-icon>Désignation</mat-label>
+          <input matInput formControlName="designation" />
+        </mat-form-field>
+      </div>
+
+      <div>
+        <div class="grid grid-cols-4 gap-4">
+          <mat-form-field appearance="outline" class="w-full ">
+            <mat-label><mat-icon svgIcon="mat:business" class="mr-1"></mat-icon>Code Fournisseur</mat-label>
+            <mat-select formControlName="code_fournisseur">
+              <mat-option *ngFor="let option of fournisseurs" [value]="option">{{ option }}</mat-option>
+              <mat-option (click)="add()">
+                <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                Ajouter
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="w-full ">
+            <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Article</mat-label>
+            <mat-select formControlName="cod_art">
+              <mat-option *ngFor="let option of articles" [value]="option">{{ option }}</mat-option>
+              <mat-option (click)="add()">
+                <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                Ajouter
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="w-full ">
+            <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Famille</mat-label>
+            <mat-select formControlName="code_famille">
+              <mat-option *ngFor="let option of familles" [value]="option">{{ option }}</mat-option>
+              <mat-option (click)="add()">
+                <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                Ajouter
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="w-full ">
+            <mat-label><mat-icon svgIcon="mat:category" class="mr-1"></mat-icon>Code Groupe Famille</mat-label>
+            <mat-select formControlName="code_gfamile">
+              <mat-option *ngFor="let option of groupfamille" [value]="option">{{ option }}</mat-option>
+              <mat-option (click)="add()">
+                <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                Ajouter
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+      </div>
+
+
+      <div class="grid grid-cols-4 gap-4">
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:trending_up"></mat-icon>Marge</mat-label>
+          <input type="number" matInput formControlName="marge" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:trending_up"></mat-icon>Marge Minimale</mat-label>
+          <input type="number" matInput formControlName="marge_min" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:percent"></mat-icon>Taux TVA</mat-label>
+          <input type="number" matInput formControlName="taux_tva" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:percent"></mat-icon>Taux Remise</mat-label>
+          <input type="number" matInput formControlName="taux_remis" />
+        </mat-form-field>
+      </div>
+
+
+      <div class="grid grid-cols-4 gap-4">
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:format_list_numbered"></mat-icon>Numéro d'Ordre</mat-label>
+          <input type="number" matInput formControlName="num_ordre" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:format_list_numbered"></mat-icon>Ordre</mat-label>
+          <input matInput formControlName="ordre" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:local_offer"></mat-icon>PF</mat-label>
+          <input matInput formControlName="pf" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:local_offer"></mat-icon>MP</mat-label>
+          <input matInput formControlName="mp" />
+        </mat-form-field>
+      </div>
+
+
+      <div class="grid grid-cols-4 gap-4">
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Modification</mat-label>
+          <input matInput [matDatepicker]="modifPicker" formControlName="date_modification" />
+          <mat-datepicker-toggle matSuffix [for]="modifPicker"></mat-datepicker-toggle>
+          <mat-datepicker #modifPicker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Création</mat-label>
+          <input matInput [matDatepicker]="creationPicker" formControlName="date_creation" />
+          <mat-datepicker-toggle matSuffix [for]="creationPicker"></mat-datepicker-toggle>
+          <mat-datepicker #creationPicker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Début Stats Vente</mat-label>
+          <input matInput [matDatepicker]="debutVentePicker" formControlName="date_debut_stat_vente" />
+          <mat-datepicker-toggle matSuffix [for]="debutVentePicker"></mat-datepicker-toggle>
+          <mat-datepicker #debutVentePicker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Fin Stats Vente</mat-label>
+          <input matInput [matDatepicker]="finVentePicker" formControlName="date_fin_stat_vente" />
+          <mat-datepicker-toggle matSuffix [for]="finVentePicker"></mat-datepicker-toggle>
+          <mat-datepicker #finVentePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4">
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:visibility"></mat-icon>Affichage Équivalence</mat-label>
+          <input type="number" matInput formControlName="aff_equi" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:visibility"></mat-icon>Affichage Valeur Stock</mat-label>
+          <input type="number" matInput formControlName="aff_valeur_stock" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:shopping_cart"></mat-icon>Dernier Achat</mat-label>
+          <input matInput formControlName="dernier_achat" />
+        </mat-form-field>
+      </div>
+
+
+      <div class="grid grid-cols-2 gap-4">
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:check_circle"></mat-icon>Avec FODEC</mat-label>
+          <mat-select formControlName="avec_fodec">
+            <mat-option value="Oui">Oui</mat-option>
+            <mat-option value="Non">Non</mat-option>
+            <mat-option (click)="add()">
+              <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+              Ajouter
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:public"></mat-icon>Publication Web</mat-label>
+          <input matInput formControlName="pub_web" />
+        </mat-form-field>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:format_list_numbered"></mat-icon>Nb Jours Qte Min</mat-label>
+          <input type="number" matInput formControlName="nb_jours_qte_min" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:format_list_numbered"></mat-icon>Nb Jours Qte Max</mat-label>
+          <input type="number" matInput formControlName="nb_jours_qte_max" />
+        </mat-form-field>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4">
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:layers"></mat-icon>Étage</mat-label>
+          <input type="number" matInput formControlName="etage" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:view_quilt"></mat-icon>Rayon</mat-label>
+          <input type="number" matInput formControlName="rayon" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full ">
+          <mat-label><mat-icon svgIcon="mat:view_compact"></mat-icon>Casier</mat-label>
+          <input type="number" matInput formControlName="casier" />
+        </mat-form-field>
+      </div>
+    </div>
+  </form>

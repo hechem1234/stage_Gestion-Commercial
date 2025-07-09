@@ -7,51 +7,49 @@
 
     <vex-page-layout-content [class.container]="layoutCtrl.value === 'boxed'"
         [class.px-gutter]="layoutCtrl.value === 'fullwidth'" class="mt-[-20px]">
-        <div class="flex">
-            <div class="flex-auto w-full">
-                <div class="bg-app-bar px-6 h-16 border-b sticky left-0 flex items-center justify-between">
-                    <div class="flex items-center gap-[5px]">
-                        <button (click)="addFamilleArticle()" mat-flat-button
-                            style="background-color: #0a1929; color: white;">
-                            <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-                            Ajouter
-                        </button>
-                        <button mat-flat-button (click)="openPrintDialog()"
-                            style="background-color: #0a1929; color: white;">
-                            <mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>
-                            Imprimer
-                        </button>
-                        <button mat-flat-button (click)="fermer()" style="background-color: red; color: white;">
-                            <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
-                            Fermer
-                        </button>
-                    </div>
 
-                    <div *ngIf="selection.hasValue()" class="mr-4 pr-4 border-r flex-none">
-                        <button (click)="deleteFamillesArticle()" color="primary" mat-icon-button
-                            matTooltip="Delete selected" type="button">
-                            <mat-icon svgIcon="mat:delete"></mat-icon>
-                        </button>
-                    </div>
+        <div class="bg-[#f7f8fa] p-4 div_round">
 
-                    <span class="flex-1"></span>
+            <div class="bg-[#f7f8fa] px-6 h-16 border-b sticky left-0 flex items-center justify-between div_round">
+                <div class="flex space-x-2">
+                    <button (click)="addFamilleArticle()" mat-flat-button
+                        class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
 
-                    <button [matMenuTriggerFor]="columnFilterMenu" class="ml-4 flex-none" mat-icon-button
-                        matTooltip="Filter Columns" type="button">
-                        <mat-icon svgIcon="mat:filter_list"></mat-icon>
+                        <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                        Ajouter
+                    </button>
+
+                    <button mat-flat-button
+                        class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+
+                        <mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>
+                        Imprimer
+                    </button>
+
+                    <button (click)="fermer()" mat-flat-button
+                        class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+                        <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
+                        Fermer
                     </button>
                 </div>
 
-                <table @stagger [dataSource]="dataSource" class="w-full" mat-table matSort>
+                <button [matMenuTriggerFor]="columnFilterMenu" class="ml-4 flex-none" mat-icon-button
+                    matTooltip="Filter Columns" type="button" style="color: #005282;">
+                    <mat-icon svgIcon="mat:filter_list"></mat-icon>
+                </button>
+            </div>
+
+            <div class="overflow-auto">
+                <table @stagger [dataSource]="dataSource" class="w-full div_round bg-[#005282]" mat-table matSort>
 
                     <ng-container matColumnDef="checkbox">
-                        <th *matHeaderCellDef mat-header-cell>
+                        <th mat-header-cell *matHeaderCellDef>
                             <mat-checkbox (change)="$event ? masterToggle() : null"
                                 [checked]="selection.hasValue() && isAllSelected()"
                                 [indeterminate]="selection.hasValue() && !isAllSelected()" color="primary">
                             </mat-checkbox>
                         </th>
-                        <td *matCellDef="let row" class="w-4" mat-cell>
+                        <td mat-cell *matCellDef="let row" class="w-4">
                             <mat-checkbox (change)="$event ? selection.toggle(row) : null"
                                 (click)="$event.stopPropagation()" [checked]="selection.isSelected(row)"
                                 color="primary">
@@ -59,39 +57,34 @@
                         </td>
                     </ng-container>
 
-                    <!-- Text Columns -->
                     <ng-container *ngFor="let column of columns; trackBy: trackByProperty">
                         <ng-container *ngIf="column.type === 'text'" [matColumnDef]="column.property">
-                            <th *matHeaderCellDef class="uppercase" mat-header-cell mat-sort-header> {{ column.label }}
+                            <th mat-header-cell *matHeaderCellDef class="uppercase mat-sort-header"> {{ column.label }}
                             </th>
-                            <td *matCellDef="let row" [ngClass]="column.cssClasses" mat-cell>{{ row[column.property] }}
+                            <td mat-cell *matCellDef="let row" [ngClass]="column.cssClasses">{{ row[column.property] }}
                             </td>
                         </ng-container>
                     </ng-container>
 
-                    <!-- Action Column -->
                     <ng-container matColumnDef="actions">
-                        <th *matHeaderCellDef mat-header-cell mat-sort-header></th>
-                        <td *matCellDef="let row" class="w-10 text-secondary" mat-cell>
-                            <button (click)="$event.stopPropagation()" [matMenuTriggerData]="{ familleArticle: row }"
-                                [matMenuTriggerFor]="actionsMenu" mat-icon-button type="button">
-                                <mat-icon svgIcon="mat:more_horiz"></mat-icon>
-                            </button>
+                        <th mat-header-cell *matHeaderCellDef></th>
+                        <td mat-cell *matCellDef="let row" class="text-secondary w-10">
+
                         </td>
                     </ng-container>
 
-                    <tr *matHeaderRowDef="visibleColumns" mat-header-row></tr>
-                    <tr (click)="updateFamilleArticle(row)" *matRowDef="let row; columns: visibleColumns;" @fadeInUp
-                        class="hover:bg-hover trans-ease-out cursor-pointer" mat-row></tr>
+                    <tr mat-header-row *matHeaderRowDef="visibleColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: visibleColumns;" (click)="updateFamilleArticle(row)"
+                        class="hover:bg-hover trans-ease-out cursor-pointer" @fadeInUp>
+                    </tr>
                 </table>
-
-                <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize"
-                    class="sticky left-0"></mat-paginator>
             </div>
+
+            <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize"
+                class="sticky left-0"></mat-paginator>
         </div>
     </vex-page-layout-content>
 </vex-page-layout>
-
 <mat-menu #columnFilterMenu="matMenu" xPosition="before" yPosition="below">
     <button (click)="toggleColumnVisibility(column, $event)" *ngFor="let column of columns" class="mat-menu-item block">
         <mat-checkbox (click)="$event.stopPropagation()" [(ngModel)]="column.visible" color="primary">
@@ -99,7 +92,6 @@
         </mat-checkbox>
     </button>
 </mat-menu>
-
 <mat-menu #actionsMenu="matMenu" xPosition="before" yPosition="below">
     <ng-template let-familleArticle="familleArticle" matMenuContent>
         <button (click)="updateFamilleArticle(familleArticle)" mat-menu-item>

@@ -1,0 +1,53 @@
+// ::ng-deep .mat-mdc-standard-chip {
+//   background-color: #fff !important;
+//   border: 1.5px solid #091929 !important;
+//   transition: background-color 0.2s ease;
+// }
+
+// ::ng-deep .mat-mdc-standard-chip:hover {
+//   background-color: #081624 !important;
+//   color: #fff !important;
+//   border-color: #091929 !important;
+// }
+
+// ::ng-deep .mat-mdc-standard-chip .mdc-evolution-chip__action {
+//   color: #888 !important;
+// }
+
+
+
+::ng-deep .mat-mdc-standard-chip:hover .mdc-evolution-chip__action {
+  color: #fff !important;
+}
+
+mat-grid-tile{
+
+ border-radius: 40px;
+
+}
+.div_round{
+  border-radius: 40px;
+
+}
+.chip-selected {
+  background-color: #0a1929 !important;
+  color: white !important;
+  border: 1.5px solid #0a1929 !important;
+}
+
+.chip-default {
+  background-color: white !important;
+  border: 1.5px solid #091929 !important;
+}
+
+.chip-default:hover {
+  background-color: #f0f0f0 !important;
+  color: #0a1929 !important;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
+  border-radius: 102px !important;
+  overflow: hidden;
+}
+
+

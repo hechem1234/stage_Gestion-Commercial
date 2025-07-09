@@ -7,48 +7,50 @@
 
   <vex-page-layout-content [class.container]="layoutCtrl.value === 'boxed'"
     [class.px-gutter]="layoutCtrl.value === 'fullwidth'" class="mt-[-20px]">
-    
+
     <div class="bg-[#f7f8fa] p-4 div_round">
 
-      <div class="bg-[#0a1929] px-6 h-16 border-b sticky left-0 flex items-center justify-between div_round">
+      <div class="bg-[#f7f8fa] px-6 h-16 border-b sticky left-0 flex items-center justify-between div_round">
         <div class="flex space-x-2">
-          <button (click)="addarticle()" mat-flat-button style="background-color: #0a1929; color: white;"
-            class="rounded-md px-4 py-2 flex items-center gap-1">
+          <button (click)="addarticle()" mat-flat-button
+            class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+
             <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
             Ajouter
           </button>
 
-          <button mat-flat-button style="background-color: #0a1929; color: white;"
-            class="rounded-md px-4 py-2 flex items-center gap-1">
+          <button mat-flat-button
+            class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+
             <mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>
             Imprimer
           </button>
 
           <button (click)="fermer()" mat-flat-button
-            class="bg-[#0a1929] rounded-md px-4 py-2 flex items-center gap-1 hover:bg-[#ff0000]">
+            class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
             <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
             Fermer
           </button>
         </div>
 
-        <button [matMenuTriggerFor]="columnFilterMenu" class="ml-4 flex-none" mat-icon-button matTooltip="Filter Columns" type="button" style="color: #edf1f4;">
-          <mat-icon svgIcon="mat:filter_list" ></mat-icon>
+        <button [matMenuTriggerFor]="columnFilterMenu" class="ml-4 flex-none" mat-icon-button
+          matTooltip="Filter Columns" type="button" style="color: #005282;">
+          <mat-icon svgIcon="mat:filter_list"></mat-icon>
         </button>
       </div>
 
       <div class="overflow-auto">
-        <table @stagger [dataSource]="dataSource" class="w-full div_round" mat-table matSort>
+        <table @stagger [dataSource]="dataSource" class="w-full div_round bg-[#005282] test-white" mat-table matSort>
 
           <ng-container matColumnDef="checkbox">
-            <th mat-header-cell *matHeaderCellDef>
+            <th mat-header-cell *matHeaderCellDef >
               <mat-checkbox (change)="$event ? masterToggle() : null"
                 [checked]="selection.hasValue() && isAllSelected()"
                 [indeterminate]="selection.hasValue() && !isAllSelected()" color="primary">
               </mat-checkbox>
             </th>
             <td mat-cell *matCellDef="let row" class="w-4">
-              <mat-checkbox (change)="$event ? selection.toggle(row) : null"
-                (click)="$event.stopPropagation()"
+              <mat-checkbox (change)="$event ? selection.toggle(row) : null" (click)="$event.stopPropagation()"
                 [checked]="selection.isSelected(row)" color="primary">
               </mat-checkbox>
             </td>
@@ -56,7 +58,7 @@
 
           <ng-container *ngFor="let column of columns; trackBy: trackByProperty">
             <ng-container *ngIf="column.type === 'text'" [matColumnDef]="column.property">
-              <th mat-header-cell *matHeaderCellDef class="uppercase mat-sort-header"> {{ column.label }}</th>
+              <th mat-header-cell *matHeaderCellDef class="uppercase mat-sort-header text-white"> {{ column.label }}</th>
               <td mat-cell *matCellDef="let row" [ngClass]="column.cssClasses">{{ row[column.property] }}</td>
             </ng-container>
           </ng-container>
@@ -70,7 +72,7 @@
 
           <tr mat-header-row *matHeaderRowDef="visibleColumns"></tr>
           <tr mat-row *matRowDef="let row; columns: visibleColumns;" (click)="updateCustomer(row)"
-              class="hover:bg-hover trans-ease-out cursor-pointer" @fadeInUp>
+            class="hover:bg-hover trans-ease-out cursor-pointer" @fadeInUp>
           </tr>
         </table>
       </div>

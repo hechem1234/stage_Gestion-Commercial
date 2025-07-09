@@ -87,7 +87,7 @@ export class AddFournisseurComponent {
   fermerAdd(): void {
     this.router.navigate(['/pages/param-fournisseur/home']);
   }
-
+add(){}
   save() {
     const fournisseur = this.mainForm.value;
     console.log('Fournisseur à ajouter:', fournisseur);

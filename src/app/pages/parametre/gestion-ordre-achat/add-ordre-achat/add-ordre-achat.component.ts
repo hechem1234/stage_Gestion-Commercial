@@ -47,7 +47,7 @@ export class AddOrdreAchatComponent {
   fermerAdd(): void {
     this.router.navigate(['/pages/param-ordre-achat/home']);
   }
-
+add(){}
   save() {
     const ordreAchat = this.mainForm.value as ordre_achat;
     console.log('Ordre d\'achat à ajouter:', ordreAchat);

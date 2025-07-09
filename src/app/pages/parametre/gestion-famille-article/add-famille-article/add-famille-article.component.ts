@@ -54,7 +54,7 @@ export class AddFamilleArticleComponent {
   fermerAdd(): void {
     this.router.navigate(['/pages/param-famille-article/home']);
   }
-
+add(){};
   save() {
     const familleArticle = this.mainForm.value as famille_article;
     console.log('Famille d\'article à ajouter:', familleArticle);

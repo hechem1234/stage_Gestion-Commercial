@@ -40,20 +40,7 @@ import { Router } from '@angular/router';
 export class GestionClientComponent implements OnInit, AfterViewInit {
 
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
-  filterFields = [
-    { label: 'id_client', name: 'id_client' },
-    { label: 'nom_article', name: 'nom_article' },
-    { label: 'prenom', name: 'prenom' },
-    { label: 'age', name: 'age' },
-    { label: 'Secteur', name: 'secteur' },
-    { label: 'devis', name: 'devis' },
-    { label: 'Ville', name: 'ville' },
-    { label: 'email', name: 'email' },
-    { label: 'numero_telephone', name: 'numero_telephone' },
-    { label: 'adresse', name: 'adresse' },
-    { label: 'fax', name: 'fax' },
-  ];
-  
+
 
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
@@ -62,23 +49,51 @@ export class GestionClientComponent implements OnInit, AfterViewInit {
 
   
   @Input()
-  columns: TableColumn<Client>[] = [
+  columns: TableColumn<Client>[] = 
+[
     { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
     
-    { label: 'Id_client', property: 'id_client', type: 'text', visible: false, cssClasses: ['font-medium'] },
-    { label: 'nom', property: 'nom', type: 'text', visible: true },
-    { label: 'prenom', property: 'prenom', type: 'text', visible: true },
-    
-    { label: 'age', property: 'age', type: 'text', visible: true, cssClasses: ['text-secondary', 'font-medium'] },
-    { label: 'secteur', property: 'secteur', type: 'text', visible: false, cssClasses: ['text-secondary', 'font-medium'] },
-    { label: 'devis', property: 'devis', type: 'text', visible: false, cssClasses: ['text-secondary', 'font-medium'] },
-    { label: 'ville', property: 'ville', type: 'text', visible: false, cssClasses: ['text-secondary', 'font-medium'] },
-    { label: 'email', property: 'email', type: 'text', visible: false, cssClasses: ['text-secondary', 'font-medium'] },
-    { label: 'numero_telephone', property: 'numero_telephone', type: 'text', visible: false, cssClasses: ['text-secondary', 'font-medium'] },
-    { label: 'adresse', property: 'adresse', type: 'text', visible: false, cssClasses: ['text-secondary', 'font-medium'] },
-    { label: 'fax', property: 'fax', type: 'text', visible: false, cssClasses: ['text-secondary', 'font-medium'] },
-
-  ];
+    { label: 'Code', property: 'code', type: 'text', visible: true, cssClasses: ['font-medium'] },
+    { label: 'Nom', property: 'nom', type: 'text', visible: true },
+    { label: 'MF', property: 'Mf', type: 'text', visible: true },
+    { label: 'Famille', property: 'famile', type: 'text', visible: false },
+    { label: 'Dépôt', property: 'depot', type: 'text', visible: false },
+    { label: 'Zone', property: 'zone', type: 'text', visible: false },
+    { label: 'Type', property: 'type', type: 'text', visible: false },
+    { label: 'Catégorie', property: 'catégorie', type: 'text', visible: false },
+    { label: 'Téléphone 1', property: 'tél1', type: 'text', visible: false },
+    { label: 'Téléphone 2', property: 'tél2', type: 'text', visible: false },
+    { label: 'Email 1', property: 'email1', type: 'text', visible: false },
+    { label: 'Email 2', property: 'email2', type: 'text', visible: false },
+    { label: 'Fax', property: 'fax', type: 'text', visible: false },
+    { label: 'Adresse', property: 'adresse', type: 'text', visible: false },
+    { label: 'Secteur', property: 'secteur', type: 'text', visible: false },
+    { label: 'Code postal', property: 'cp', type: 'text', visible: false },
+    { label: 'Ville', property: 'ville', type: 'text', visible: false },
+    { label: 'GSM 1', property: 'GSM1', type: 'text', visible: false },
+    { label: 'GSM 2', property: 'GSM2', type: 'text', visible: false },
+    { label: 'Responsable', property: 'Resp', type: 'text', visible: false },
+    { label: 'À contacter', property: 'à_contacter', type: 'text', visible: false },
+    { label: 'Dépot', property: 'dépot', type: 'text', visible: false },
+    { label: 'Représentant', property: 'représentant', type: 'text', visible: false },
+    { label: 'Expédition', property: 'expedition', type: 'text', visible: false },
+    { label: 'RIB Compte', property: 'rib_compte', type: 'text', visible: false },
+    { label: 'Autorisation N°', property: 'autorisation_N', type: 'text', visible: false },
+    { label: 'Date fin', property: 'date_fin', type: 'text', visible: false },
+    { label: 'BCN', property: 'BCN', type: 'text', visible: false },
+    { label: 'Tarif', property: 'tarif', type: 'text', visible: false },
+    { label: 'Remise', property: 'remis', type: 'text', visible: false },
+    { label: 'Majoration', property: 'majoration', type: 'text', visible: false },
+    { label: 'Plafond crédit', property: 'plaf_crédit', type: 'text', visible: false },
+    { label: 'Marge', property: 'marge', type: 'text', visible: false },
+    { label: 'Mode règlement', property: 'mod_reg', type: 'text', visible: false },
+    { label: 'Banque', property: 'banque', type: 'text', visible: false },
+    { label: 'RIB', property: 'rib', type: 'text', visible: false },
+    { label: 'Ville R', property: 'ville_r', type: 'text', visible: false },
+    { label: 'Adresse R', property: 'adresse_r', type: 'text', visible: false },
+    { label: 'Nb jours', property: 'nb_jour', type: 'text', visible: false },
+    { label: 'Observation', property: 'observation', type: 'text', visible: false }
+];
   pageSize = 10;
   pageSizeOptions: number[] = [5, 10, 20, 50];
   dataSource: MatTableDataSource<Client> | null;
