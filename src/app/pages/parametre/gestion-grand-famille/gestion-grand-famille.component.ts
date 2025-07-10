@@ -46,10 +46,10 @@ export class GestionGrandFamilleComponent  implements OnInit, AfterViewInit{
     { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
     { label: 'Code Famille', property: 'code_famille', type: 'text', visible: true, cssClasses: ['font-medium'] },
     { label: 'Désignation', property: 'designation', type: 'text', visible: true, cssClasses: ['text-secondary', 'font-medium'] },
-    { label: 'Photo', property: 'photo', type: 'text', visible: true },
-    { label: 'Pub Web', property: 'pub_web', type: 'text', visible: true },
-    { label: 'Date Modification', property: 'date_modification', type: 'text', visible: true },
-    { label: 'Dernier Achat', property: 'dernier_achat', type: 'text', visible: true }
+    { label: 'Photo', property: 'photo', type: 'text', visible: false },
+    { label: 'Pub Web', property: 'pub_web', type: 'text', visible:true},
+    { label: 'Date Modification', property: 'date_modification', type: 'text', visible: false},
+    { label: 'Dernier Achat', property: 'dernier_achat', type: 'text', visible: false }
   ];
 
   pageSize = 10;

@@ -7,7 +7,7 @@ export interface ColorVariable {
 export const colorVariables: Record<string, ColorVariable> = {
   blue: {
     light: 'rgba(99, 102, 241, .1)',
-    default: 'rgb(99, 102, 241)',
+    default: '#005282',
     contrast: 'rgb(255, 255, 255)'
   },
   gray: {
@@ -17,7 +17,7 @@ export const colorVariables: Record<string, ColorVariable> = {
   },
   red: {
     light: 'rgba(244, 67, 54, 0.1)',
-    default: 'rgb(244, 67, 54)',
+    default: '#c75f2c',
     contrast: 'rgb(255, 255, 255)',
   },
   orange: {

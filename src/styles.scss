@@ -48,3 +48,16 @@
   background: white;
 }
 
+.mat-mdc-checkbox.mat-primary
+
+ {
+ 
+    --mdc-checkbox-unselected-hover-icon-color: #f0e5e5;
+    --mdc-checkbox-unselected-icon-color: white;
+    --mdc-checkbox-unselected-pressed-icon-color: white;
+    --mdc-checkbox-unselected-focus-icon-color: #f2ecec;
+    --mdc-checkbox-unselected-hover-icon-color: #f7f1f1;
+    --mdc-checkbox-unselected-focus-state-layer-color: white;
+    --mdc-checkbox-unselected-hover-state-layer-color: white;
+    --mdc-checkbox-unselected-pressed-state-layer-color: white;
+}

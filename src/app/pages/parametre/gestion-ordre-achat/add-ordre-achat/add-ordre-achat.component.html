@@ -7,14 +7,19 @@
 <div style="background-color: #edf1f4;padding: 10px;">
   <div class="bg-[#f7f8fa] px-6 h-16 border-b sticky top-0 left-0 flex items-center justify-between z-10 div_round p-4 ">
 
-    <div class="actions flex items-center justify-end gap-2">
-     
-      <button mat-raised-button (click)="save()" class="!bg-[#005282] text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">  <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>Enregister
+<div class="actions flex items-center justify-end gap-2">
+      <button mat-raised-button (click)="save()"
+        class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+        <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>Enregister
       </button>
 
-      <button mat-raised-button (click)="fermerAdd()" class="!bg-[#005282] text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">   <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>Annuler
-      </button> 
-      </div>
+      <button mat-raised-button (click)="fermerAdd()"
+        class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+
+
+        <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>Annuler
+      </button>
+    </div>
 </div>
 
 <form [formGroup]="mainForm" class="flex flex-col gap-4 p-4">

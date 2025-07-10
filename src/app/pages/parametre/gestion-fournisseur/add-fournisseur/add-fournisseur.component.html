@@ -1,30 +1,29 @@
+
 <div class="-mt-16 w-full flex flex-col items-center justify-center space-y-0">
   <div class="w-full bg-[#0a1929] text-white text-xl font-semibold flex items-center justify-center h-14 px-8">
     Ajouter un Fournisseur
   </div>
 </div>
 
-<div style="background-color: #edf1f4;padding: 10px;">
-  <div
-    class="bg-[#f7f8fa] px-6 h-16 border-b sticky top-0 left-0 flex items-center justify-between z-10 div_round p-4 ">
-
-    <div class="actions flex items-center justify-end gap-2">
-
+  <div class="bg-[#f7f8fa] px-6 h-16 border-b sticky left-0 flex items-center justify-between div_round mx-[10px] mt-2">
+    <div class="flex space-x-2">
       <button mat-raised-button (click)="save()"
-        class="!bg-[#005282] text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+        class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
         <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>Enregister
       </button>
 
       <button mat-raised-button (click)="fermerAdd()"
-        class="!bg-[#005282] text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+        class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
+
+
         <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>Annuler
       </button>
     </div>
   </div>
 
-  <form [formGroup]="mainForm" class="flex flex-col gap-4 p-8">
-    <div class="bg-[#f7f8fa] div_round p-10">
-      <div class="grid grid-cols-12 gap-2 ">
+  <form [formGroup]="mainForm" class="">
+    <div class="bg-[#f7f8fa] div_round m-5 mt-5"><br>
+      <div class="grid grid-cols-12 gap-2 mx-5 mt-5 ">
 
         <mat-form-field appearance="outline" class="col-span-12 md:col-span-3">
           <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Fournisseur</mat-label>
@@ -150,7 +149,7 @@
         </mat-form-field>
       </div>
 
-      <div class="grid grid-cols-3 gap-2">
+      <div class="grid grid-cols-3 gap-y-2 mx-5">
         <mat-form-field appearance="outline" class="col-span-1">
           <mat-label>Banque</mat-label>
           <input matInput formControlName="banque" />
@@ -165,7 +164,7 @@
         </mat-form-field>
       </div>
 
-      <div class="grid grid-cols-3 gap-2">
+      <div class="grid grid-cols-3 gap-2 mx-5">
         <mat-form-field appearance="outline" class="col-span-1">
           <mat-label>Plafond Crédit</mat-label>
           <input matInput formControlName="plafon_credit" type="number" />
@@ -227,3 +226,4 @@
       </div>
     </div>
   </form>
+   

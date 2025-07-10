@@ -43,25 +43,25 @@ export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
   @Input()
   columns: TableColumn<famille_article>[] = [
     { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
-    { label: 'Code Famille', property: 'code_famille', type: 'text', visible: true, cssClasses: ['font-medium'] },
+    { label: 'Code Famille', property: 'code_famille', type: 'text', visible: false, cssClasses: ['font-medium'] },
     { label: 'Désignation', property: 'designation', type: 'text', visible: true },
     { label: 'ID', property: 'id', type: 'text', visible: false },
-    { label: 'Marge', property: 'marge', type: 'text', visible: true },
-    { label: 'Avec FODEC', property: 'avec_fodec', type: 'text', visible: true },
+    { label: 'Marge', property: 'marge', type: 'text', visible: false },
+    { label: 'Avec FODEC', property: 'avec_fodec', type: 'text', visible:false },
     { label: 'Taux TVA', property: 'taux_tva', type: 'text', visible: true },
     { label: 'Ordre', property: 'ordre', type: 'text', visible: true },
-    { label: 'Code Fournisseur', property: 'code_fournisseur', type: 'text', visible: true },
+    { label: 'Code Fournisseur', property: 'code_fournisseur', type: 'text', visible: false },
     { label: 'Aff. Equi', property: 'aff_equi', type: 'text', visible: false },
     { label: 'Code Article', property: 'cod_art', type: 'text', visible: false },
     { label: 'MP', property: 'mp', type: 'text', visible: false },
     { label: 'PF', property: 'pf', type: 'text', visible: false },
     { label: 'Code GFamille', property: 'code_gfamile', type: 'text', visible: false },
     { label: 'Pub Web', property: 'pub_web', type: 'text', visible: false },
-    { label: 'Marge Min', property: 'marge_min', type: 'text', visible: true },
+    { label: 'Marge Min', property: 'marge_min', type: 'text', visible: false },
     { label: 'Num Ordre', property: 'num_ordre', type: 'text', visible: false },
     { label: 'Date Modification', property: 'date_modification', type: 'text', visible: false },
-    { label: 'Date Création', property: 'date_creation', type: 'text', visible: true },
-    { label: 'Taux Remise', property: 'taux_remis', type: 'text', visible: true },
+    { label: 'Date Création', property: 'date_creation', type: 'text', visible: false},
+    { label: 'Taux Remise', property: 'taux_remis', type: 'text', visible: false },
     { label: 'Date Début Stat Vente', property: 'date_debut_stat_vente', type: 'text', visible: false },
     { label: 'Date Fin Stat Vente', property: 'date_fin_stat_vente', type: 'text', visible: false },
     { label: 'Nb Jours Qte Min', property: 'nb_jours_qte_min', type: 'text', visible: false },
@@ -71,7 +71,7 @@ export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
     { label: 'Etage', property: 'etage', type: 'text', visible: false },
     { label: 'Rayon', property: 'rayon', type: 'text', visible: false },
     { label: 'Casier', property: 'casier', type: 'text', visible: false },
-    { label: 'Actions', property: 'actions', type: 'button', visible: true }
+    { label: 'Actions', property: 'actions', type: 'button', visible: false}
   ];
 
   pageSize = 10;

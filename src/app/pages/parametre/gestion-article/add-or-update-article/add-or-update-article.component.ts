@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-
+import { UntypedFormControl } from '@angular/forms';
 @Component({
   selector: 'vex-add-or-update-article',
   templateUrl: './add-or-update-article.component.html',
@@ -113,7 +113,7 @@ export class AddOrUpdateArticleComponent {
   save() {
     this.showSummary = true;
   }
-
+ layoutCtrl = new UntypedFormControl('fullwidth');
   confirmAdd() {
     const article = this.mainForm.value;
     console.log('Article à ajouter:', article);

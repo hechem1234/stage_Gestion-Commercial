@@ -43,16 +43,16 @@ export class GestionFournisseurComponent implements OnInit, AfterViewInit {
   @Input()
   columns: TableColumn<fournisseur>[] = [
     { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
-    { label: 'Code Fournisseur', property: 'code_fournisseur', type: 'text', visible: true, cssClasses: ['font-medium'] },
-    { label: 'Raison Sociale', property: 'raison_sociale', type: 'text', visible: true },
-    { label: 'Adresse', property: 'adresse', type: 'text', visible: true },
-    { label: 'Code Postal', property: 'code_postale', type: 'text', visible: true },
-    { label: 'Téléphone 1', property: 'tel1', type: 'text', visible: true },
+    { label: 'Code Fournisseur', property: 'code_fournisseur', type: 'text', visible: false, cssClasses: ['font-medium'] },
+    { label: 'Raison Sociale', property: 'raison_sociale', type: 'text', visible:false },
+    { label: 'Adresse', property: 'adresse', type: 'text', visible: false },
+    { label: 'Code Postal', property: 'code_postale', type: 'text', visible: false },
+    { label: 'Téléphone 1', property: 'tel1', type: 'text', visible: false},
     { label: 'Email', property: 'email', type: 'text', visible: true },
     { label: 'Fax', property: 'fax', type: 'text', visible: false },
     { label: 'Bloqué', property: 'bloque', type: 'text', visible: false },
     { label: 'Plafond Crédit', property: 'plafon_credit', type: 'text', visible: false },
-    { label: 'Famille', property: 'famille', type: 'text', visible: false },
+    { label: 'Famille', property: 'famille', type: 'text', visible: true },
     { label: 'CIF', property: 'cif', type: 'text', visible: false },
     { label: 'Assujetti', property: 'assujeti', type: 'text', visible: false },
     { label: 'Timbre', property: 'timbre', type: 'text', visible: false },
@@ -62,13 +62,13 @@ export class GestionFournisseurComponent implements OnInit, AfterViewInit {
     { label: 'GSM 1', property: 'gsm1', type: 'text', visible: false },
     { label: 'Téléphone 2', property: 'tel2', type: 'text', visible: false },
     { label: 'GSM 2', property: 'gsm2', type: 'text', visible: false },
-    { label: 'Solde', property: 'sold', type: 'text', visible: true },
+    { label: 'Solde', property: 'sold', type: 'text', visible: false },
     { label: 'Taux Remise', property: 'taux_remise', type: 'text', visible: false },
     { label: 'Responsable', property: 'responsable', type: 'text', visible: false },
     { label: 'Logo Client', property: 'loGOCLIENt', type: 'text', visible: false },
     { label: 'Nb Jours', property: 'nbjours', type: 'text', visible: false },
     { label: 'Avance', property: 'avance', type: 'text', visible: false },
-    { label: 'Pays', property: 'pays', type: 'text', visible: true },
+    { label: 'Pays', property: 'pays', type: 'text', visible: false },
     { label: 'Chiffre Affaire', property: 'chif_affair', type: 'text', visible: false },
     { label: 'Observations', property: 'obser_cl', type: 'text', visible: false },
     { label: 'Zone', property: 'zone', type: 'text', visible: false },
@@ -98,10 +98,10 @@ export class GestionFournisseurComponent implements OnInit, AfterViewInit {
     { label: 'Remise Vente', property: 'remise_vente', type: 'text', visible: false },
     { label: 'Type Tiers', property: 'type_tiers', type: 'text', visible: false },
     { label: 'Pas de Suivi Reliquat', property: 'pas_de_suivi_reliquat', type: 'text', visible: false },
-    { label: 'Date Création', property: 'date_creation', type: 'text', visible: true },
+    { label: 'Date Création', property: 'date_creation', type: 'text', visible: false },
     { label: 'Mode Calcul PV', property: 'mode_calcul_prix_vente', type: 'text', visible: false },
     { label: 'Calcul PV Sur', property: 'calcul_prix_vente_sur', type: 'text', visible: false },
-    { label: 'Actions', property: 'actions', type: 'button', visible: true }
+    { label: 'Actions', property: 'actions', type: 'button', visible: false }
   ];
 
   pageSize = 10;

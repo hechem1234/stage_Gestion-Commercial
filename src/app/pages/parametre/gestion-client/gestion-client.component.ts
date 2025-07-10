@@ -53,10 +53,10 @@ export class GestionClientComponent implements OnInit, AfterViewInit {
 [
     { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
     
-    { label: 'Code', property: 'code', type: 'text', visible: true, cssClasses: ['font-medium'] },
+    { label: 'Code', property: 'code', type: 'text', visible: false, cssClasses: ['font-medium'] },
     { label: 'Nom', property: 'nom', type: 'text', visible: true },
     { label: 'MF', property: 'Mf', type: 'text', visible: true },
-    { label: 'Famille', property: 'famile', type: 'text', visible: false },
+    { label: 'Famille', property: 'famile', type: 'text', visible: true },
     { label: 'Dépôt', property: 'depot', type: 'text', visible: false },
     { label: 'Zone', property: 'zone', type: 'text', visible: false },
     { label: 'Type', property: 'type', type: 'text', visible: false },

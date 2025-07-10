@@ -50,8 +50,8 @@ export class GestionArticleComponent implements OnInit, AfterViewInit {
 columns: TableColumn<article>[] = [
   { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
 
-  { label: 'Famille', property: 'famille', type: 'text', visible: false },
-  { label: 'Référence', property: 'réference', type: 'text', visible: true, cssClasses: ['font-medium'] },
+  { label: 'Famille', property: 'famille', type: 'text', visible: true },
+  { label: 'Référence', property: 'réference', type: 'text', visible: false, cssClasses: ['font-medium'] },
   { label: 'Type', property: 'type', type: 'text', visible: false },
   { label: 'Marque', property: 'marque', type: 'text', visible: false },
   { label: 'Désignation', property: 'désignation', type: 'text', visible: true },
@@ -61,7 +61,7 @@ columns: TableColumn<article>[] = [
   { label: 'Fournisseur', property: 'fournisseur', type: 'text', visible: false },
   { label: 'Réf fournisseur', property: 'ref_frs', type: 'text', visible: false },
   { label: 'Casier', property: 'casier', type: 'text', visible: false },
-  { label: 'Unité', property: 'unité', type: 'text', visible: true },
+  { label: 'Unité', property: 'unité', type: 'text', visible: false},
   { label: 'Code douane', property: 'code_douane', type: 'text', visible: false },
   { label: 'CAB fabriquant', property: 'càb_fabriquant', type: 'text', visible: false },
   { label: 'CAB interne', property: 'càb_interne', type: 'text', visible: false },
@@ -86,7 +86,7 @@ columns: TableColumn<article>[] = [
   { label: 'Marge', property: 'marge', type: 'text', visible: false },
   { label: 'PV HT', property: 'pvhit', type: 'text', visible: false },
   { label: 'PV TTC', property: 'pvttc', type: 'text', visible: false },
-  { label: 'Prix public', property: 'prix_public', type: 'text', visible: true },
+  { label: 'Prix public', property: 'prix_public', type: 'text', visible: false },
   { label: 'Marge min', property: 'marge_min', type: 'text', visible: false },
   { label: 'PV HT min', property: 'pvht_min', type: 'text', visible: false },
   { label: 'PV TTC min', property: 'pvttc_min', type: 'text', visible: false },
@@ -109,7 +109,7 @@ columns: TableColumn<article>[] = [
   { label: 'Rayon', property: 'rayon', type: 'text', visible: false },
   { label: 'Étage', property: 'etage', type: 'text', visible: false },
   { label: 'Description', property: 'description', type: 'text', visible: false },
-  { label: 'Qté stock', property: 'qté_stock', type: 'text', visible: true },
+  { label: 'Qté stock', property: 'qté_stock', type: 'text', visible: false },
   { label: 'Inventaire', property: 'inventaire', type: 'text', visible: false },
   { label: 'Reliquat', property: 'reliquat', type: 'text', visible: false },
   { label: 'Encours', property: 'encours', type: 'text', visible: false },
@@ -171,7 +171,7 @@ columns: TableColumn<article>[] = [
  deleteCustomers():void{}
  deleteCustomer():void{}
 
-updateCustomer(row):void{}
+updatearticle(row):void{}
 
   fermer(){this.router.navigate([''])}
 
