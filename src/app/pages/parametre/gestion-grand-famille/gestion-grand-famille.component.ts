@@ -11,15 +11,20 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatFormFieldDefaultOptions } from '@ang
 import { stagger40ms } from '../../../../@vex/animations/stagger.animation';
 import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { grand_famille } from 'src/app/models/grand-famille.model';
+import { grand_famille } from '../../../models/grand-famille.model';
 import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { TitleService } from 'src/@vex/services/title.services';
+
 @UntilDestroy()
 @Component({
   selector: 'vex-gestion-grand-famille',
   templateUrl: './gestion-grand-famille.component.html',
   styleUrls: ['./gestion-grand-famille.component.scss'],
-    animations: [
+  animations: [
     fadeInUp400ms,
     stagger40ms
   ],
@@ -32,14 +37,12 @@ import { FormBuilder, FormGroup } from '@angular/forms';
     }
   ]
 })
+export class GestionGrandFamilleComponent implements OnInit, AfterViewInit {
 
-export class GestionGrandFamilleComponent  implements OnInit, AfterViewInit{
-  @ViewChild('printDialog') printDialog!: TemplateRef<any>;
   @ViewChild('addGrandFamilleDialog') addGrandFamilleDialogTemplate!: TemplateRef<any>;
 
   layoutCtrl = new UntypedFormControl('fullwidth');
-  dialogRef: any;
-  selectedPrintOption: string = 'simple';
+  isDesktop$: Observable<boolean>;
 
   @Input()
   columns: TableColumn<grand_famille>[] = [
@@ -47,8 +50,8 @@ export class GestionGrandFamilleComponent  implements OnInit, AfterViewInit{
     { label: 'Code Famille', property: 'code_famille', type: 'text', visible: true, cssClasses: ['font-medium'] },
     { label: 'Désignation', property: 'designation', type: 'text', visible: true, cssClasses: ['text-secondary', 'font-medium'] },
     { label: 'Photo', property: 'photo', type: 'text', visible: false },
-    { label: 'Pub Web', property: 'pub_web', type: 'text', visible:true},
-    { label: 'Date Modification', property: 'date_modification', type: 'text', visible: false},
+    { label: 'Pub Web', property: 'pub_web', type: 'text', visible: true },
+    { label: 'Date Modification', property: 'date_modification', type: 'text', visible: false },
     { label: 'Dernier Achat', property: 'dernier_achat', type: 'text', visible: false }
   ];
 
@@ -63,7 +66,19 @@ export class GestionGrandFamilleComponent  implements OnInit, AfterViewInit{
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+  constructor(
+    private dialog: MatDialog,
+    private router: Router,
+    private fb: FormBuilder,
+    private titleService: TitleService,
+    private breakpointObserver: BreakpointObserver
+  ) {
+    this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
+      .pipe(
+        map(result => !result.matches),
+        shareReplay()
+      );
+
     this.addGrandFamilleForm = this.fb.group({
       code_famille: [''],
       designation: [''],
@@ -80,7 +95,7 @@ export class GestionGrandFamilleComponent  implements OnInit, AfterViewInit{
 
   ngOnInit() {
     this.dataSource = new MatTableDataSource();
-
+    this.titleService.setTitle('Liste des Grandes Familles');
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
     ).subscribe(value => this.onFilterChange(value));
@@ -117,7 +132,7 @@ export class GestionGrandFamilleComponent  implements OnInit, AfterViewInit{
 
   isAllSelected() {
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
+    const numRows = this.dataSource?.data.length || 0;
     return numSelected === numRows;
   }
 
@@ -139,6 +154,12 @@ export class GestionGrandFamilleComponent  implements OnInit, AfterViewInit{
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         console.log('Nouvelle grande famille:', result);
+        const newGrandFamille = new grand_famille(result);
+        if (this.dataSource) {
+          const data = this.dataSource.data;
+          data.push(newGrandFamille);
+          this.dataSource.data = data;
+        }
       }
     });
   }
@@ -147,4 +168,3 @@ export class GestionGrandFamilleComponent  implements OnInit, AfterViewInit{
     this.dialog.closeAll();
   }
 }
-

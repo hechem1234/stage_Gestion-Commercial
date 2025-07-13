@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { famille_article } from 'src/app/models/famille-article.model';
-
+import { TitleService } from 'src/@vex/services/title.services';
 @Component({
   selector: 'vex-add-famille-article',
   templateUrl: './add-famille-article.component.html',
@@ -14,7 +14,7 @@ export class AddFamilleArticleComponent {
   fournisseurs: string[] = [];
   articles: string[] = [];
   familles: string[] = [];
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(private fb: FormBuilder, private router: Router,private titleService: TitleService) {
     this.mainForm = this.fb.group({
       code_famille: [''],
       designation: [''],
@@ -48,7 +48,7 @@ export class AddFamilleArticleComponent {
   }
 
   ngOnInit(): void {
-
+this.titleService.setTitle('Ajouter Famille Article');
   }
 
   fermerAdd(): void {

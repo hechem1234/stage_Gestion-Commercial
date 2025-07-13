@@ -27,6 +27,7 @@ import { MAT_DATE_FORMATS, MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatCardModule } from '@angular/material/card';
 @NgModule({
   declarations: [
     GestionClientComponent,
@@ -60,7 +61,8 @@ import { MatChipsModule } from '@angular/material/chips';
     MatSelectModule,
     MatNativeDateModule, 
     MatDatepickerModule,
-     MatChipsModule
+     MatChipsModule,
+     MatCardModule
     
     
     

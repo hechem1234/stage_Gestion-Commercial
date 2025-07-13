@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UntypedFormControl } from '@angular/forms';
+import { TitleService } from 'src/@vex/services/title.services';
 @Component({
   selector: 'vex-add-or-update-article',
   templateUrl: './add-or-update-article.component.html',
@@ -40,7 +41,7 @@ export class AddOrUpdateArticleComponent {
   selectedChip = 'tarification';
   afficheprix = true;
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(private fb: FormBuilder, private router: Router,private titleService: TitleService) {
     this.mainForm = this.fb.group({
       famille: [''],
       réference: [''],
@@ -105,7 +106,9 @@ export class AddOrUpdateArticleComponent {
       commision: [''],
     });
   }
-  ngOnInit(): void { }
+  ngOnInit(): void {
+     this.titleService.setTitle('Ajouter Article');
+   }
 
   fermerAdd(): void {
     this.router.navigate(['/pages/param-article/home']);

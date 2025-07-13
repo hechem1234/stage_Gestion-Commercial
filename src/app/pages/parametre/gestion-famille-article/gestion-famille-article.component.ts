@@ -1,10 +1,13 @@
 import { AfterViewInit, Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Observable, of, ReplaySubject } from 'rxjs';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatDialog } from '@angular/material/dialog';
 import { TableColumn } from '../../../../@vex/interfaces/table-column.interface';
-import { aioTableLabels } from '../../../../static-data/aio-table-data';
+import { aioTableData, aioTableLabels } from '../../../../static-data/aio-table-data';
 import { SelectionModel } from '@angular/cdk/collections';
 import { fadeInUp400ms } from '../../../../@vex/animations/fade-in-up.animation';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatFormFieldDefaultOptions } from '@angular/material/form-field';
@@ -13,6 +16,7 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { famille_article } from 'src/app/models/famille-article.model';
 import { Router } from '@angular/router';
+import { TitleService } from 'src/@vex/services/title.services';
 
 @UntilDestroy()
 @Component({
@@ -33,12 +37,12 @@ import { Router } from '@angular/router';
   ]
 })
 export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
-
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
   
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
   selectedPrintOption: string = 'list';
+  isDesktop$: Observable<boolean>;
 
   @Input()
   columns: TableColumn<famille_article>[] = [
@@ -85,16 +89,30 @@ export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router) {
+  constructor(
+    private dialog: MatDialog,
+    private router: Router,
+    private breakpointObserver: BreakpointObserver,
+    private titleService: TitleService
+  ) {
+    this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
+      .pipe(
+        map(result => !result.matches),
+        shareReplay()
+      );
   }
 
   get visibleColumns() {
     return this.columns.filter(column => column.visible).map(column => column.property);
   }
 
+  getData() {
+    return of(aioTableData.map(famille => new famille_article(famille)));
+  }
+
   ngOnInit() {
     this.dataSource = new MatTableDataSource();
-    
+    this.titleService.setTitle('Liste Famille Article');
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
     ).subscribe(value => this.onFilterChange(value));
@@ -120,7 +138,6 @@ export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
 
   print(option: string) {
     console.log("Option d'impression sélectionnée :", option);
-    // Implémentez la logique d'impression ici
   }
 
   deleteFamillesArticle(): void {

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ordre_achat } from 'src/app/models/ordre-achat.model';
+import { TitleService } from 'src/@vex/services/title.services';
 @Component({
   selector: 'vex-add-ordre-achat',
   templateUrl: './add-ordre-achat.component.html',
@@ -13,7 +14,7 @@ export class AddOrdreAchatComponent {
   articles: string[] = [];
   familles: string[] = [];
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(private fb: FormBuilder, private router: Router,private titleService: TitleService) {
     this.mainForm = this.fb.group({
       idordre_achat: [''],
       num_order: [''],
@@ -42,6 +43,7 @@ export class AddOrdreAchatComponent {
   }
 
   ngOnInit(): void {
+     this.titleService.setTitle('Ajouter Ordre Achat');
   }
 
   fermerAdd(): void {

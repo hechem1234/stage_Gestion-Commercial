@@ -13,7 +13,11 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { mode_reglement } from '../../../models/mode_reglement.model';
 import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { TitleService } from 'src/@vex/services/title.services';
 
 @UntilDestroy()
 @Component({
@@ -35,14 +39,12 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 })
 export class GestionModeReglementComponent implements OnInit, AfterViewInit {
 
-  @ViewChild('printDialog') printDialog!: TemplateRef<any>;
   @ViewChild('addModeReglementDialog') addModeReglementDialogTemplate!: TemplateRef<any>;
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   layoutCtrl = new UntypedFormControl('fullwidth');
-  dialogRef: any;
-  selectedPrintOption: string = 'simple';
+  isDesktop$: Observable<boolean>;
 
   @Input()
   columns: TableColumn<mode_reglement>[] = [
@@ -63,10 +65,22 @@ export class GestionModeReglementComponent implements OnInit, AfterViewInit {
   dataSource: MatTableDataSource<mode_reglement>;
   selection = new SelectionModel<mode_reglement>(true, []);
   searchCtrl = new UntypedFormControl();
-
+  labels = aioTableLabels;
   addModeReglementForm: FormGroup;
 
-  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+  constructor(
+    private dialog: MatDialog,
+    private router: Router,
+    private fb: FormBuilder,
+    private titleService: TitleService,
+    private breakpointObserver: BreakpointObserver
+  ) {
+    this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
+      .pipe(
+        map(result => !result.matches),
+        shareReplay()
+      );
+
     this.addModeReglementForm = this.fb.group({
       code_reg: [''],
       designation: [''],
@@ -85,8 +99,11 @@ export class GestionModeReglementComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-  
-    
+    this.dataSource = new MatTableDataSource();
+    this.titleService.setTitle('Liste des Modes de Règlement');
+    this.searchCtrl.valueChanges.pipe(
+      untilDestroyed(this)
+    ).subscribe(value => this.onFilterChange(value));
   }
 
   ngAfterViewInit() {
@@ -94,12 +111,18 @@ export class GestionModeReglementComponent implements OnInit, AfterViewInit {
     this.dataSource.sort = this.sort;
   }
 
-  deleteModeReglement(row): void {
+  onFilterChange(value: string) {
+    if (!this.dataSource) {
+      return;
+    }
+    value = value.trim();
+    value = value.toLowerCase();
+    this.dataSource.filter = value;
   }
 
-  updateModeReglement(row): void {
+  deleteModeReglement(row): void { }
 
-  }
+  updateModeReglement(row): void { }
 
   fermer() {
     this.router.navigate(['']);
@@ -113,7 +136,7 @@ export class GestionModeReglementComponent implements OnInit, AfterViewInit {
 
   isAllSelected() {
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
+    const numRows = this.dataSource?.data.length || 0;
     return numSelected === numRows;
   }
 
@@ -134,8 +157,13 @@ export class GestionModeReglementComponent implements OnInit, AfterViewInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-  
-        console.log('Nouveau mode de règlement:',result );
+        console.log('Nouveau mode de règlement:', result);
+        const newModeReglement = new mode_reglement(result);
+        if (this.dataSource) {
+          const data = this.dataSource.data;
+          data.push(newModeReglement);
+          this.dataSource.data = data;
+        }
       }
     });
   }

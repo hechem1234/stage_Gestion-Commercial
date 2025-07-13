@@ -24,6 +24,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MAT_DATE_FORMATS, MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatSortModule } from '@angular/material/sort';
+import { MatCardModule } from '@angular/material/card';
 
 @NgModule({
   declarations: [
@@ -58,6 +59,7 @@ import { MatSortModule } from '@angular/material/sort';
     MatSelectModule,
     MatNativeDateModule,
     MatDatepickerModule,
+    MatCardModule
   ]
 })
 export class GestionModeReglementModule { }

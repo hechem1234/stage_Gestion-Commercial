@@ -13,8 +13,12 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Categorie } from '../../../models/categorie.model';
 import { Router } from '@angular/router';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Observable, of, ReplaySubject } from 'rxjs';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
 
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { TitleService } from 'src/@vex/services/title.services';
 @UntilDestroy()
 @Component({
   selector: 'vex-gestion-categorie',
@@ -54,14 +58,17 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
   dataSource: MatTableDataSource<Categorie> | null;
   selection = new SelectionModel<Categorie>(true, []);
   searchCtrl = new UntypedFormControl();
-
+isDesktop$: Observable<boolean>;
   labels = aioTableLabels;
   addCategorieForm: FormGroup;
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder,private titleService: TitleService,private breakpointObserver: BreakpointObserver) {
+          this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet]) .pipe(
+      map(result => !result.matches),
+      shareReplay());
     this.addCategorieForm = this.fb.group({
       categorie: [''],
       designation: ['']
@@ -74,7 +81,7 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.dataSource = new MatTableDataSource();
-    
+    this.titleService.setTitle('Liste Catégorie');
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
     ).subscribe(value => this.onFilterChange(value));

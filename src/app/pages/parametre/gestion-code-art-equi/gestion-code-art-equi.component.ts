@@ -13,7 +13,11 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { code_art_equi } from '../../../models/code_art_equi.model';
 import { Router } from '@angular/router';
+import { Observable, of, ReplaySubject } from 'rxjs';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { TitleService } from 'src/@vex/services/title.services';
 
 @UntilDestroy()
 @Component({
@@ -35,12 +39,11 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 })
 export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
 
-  @ViewChild('printDialog') printDialog!: TemplateRef<any>;
   @ViewChild('addCodeArtEquiDialog') addCodeArtEquiDialogTemplate!: TemplateRef<any>;
 
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
-  selectedPrintOption: string = 'simple';
+  isDesktop$: Observable<boolean>;
 
   @Input()
   columns: TableColumn<code_art_equi>[] = [
@@ -63,7 +66,18 @@ export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+  constructor(
+    private dialog: MatDialog, 
+    private router: Router, 
+    private fb: FormBuilder,
+    private titleService: TitleService,
+    private breakpointObserver: BreakpointObserver
+  ) {
+    this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet]).pipe(
+      map(result => !result.matches),
+      shareReplay()
+    );
+    
     this.addCodeArtEquiForm = this.fb.group({
       idcode_art_equi: [''],
       id_article: [''],
@@ -78,7 +92,7 @@ export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.dataSource = new MatTableDataSource();
-
+    this.titleService.setTitle('Liste Code Article Equi');
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
     ).subscribe(value => this.onFilterChange(value));
@@ -98,10 +112,10 @@ export class GestionCodeArtEquiComponent implements OnInit, AfterViewInit {
     this.dataSource.filter = value;
   }
 
-  deleteCodes(): void { }
-  deleteCode(): void { }
+  deleteCodes(): void {}
+  deleteCode(): void {}
 
-  updateCode(row): void { }
+  updateCode(row): void {}
 
   fermer() {
     this.router.navigate(['']);

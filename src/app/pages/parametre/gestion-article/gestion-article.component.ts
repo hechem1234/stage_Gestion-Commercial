@@ -1,6 +1,8 @@
 import { AfterViewInit, Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Observable, of, ReplaySubject } from 'rxjs';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 
+import { map, shareReplay } from 'rxjs/operators';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -15,7 +17,7 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { article } from '../../../models/article.model';
 import { Router } from '@angular/router';
-
+import { TitleService } from 'src/@vex/services/title.services'; 
 
 @UntilDestroy()
 @Component({
@@ -116,19 +118,25 @@ columns: TableColumn<article>[] = [
   { label: 'Point bonus', property: 'point_bonus', type: 'text', visible: false },
   { label: 'Commission', property: 'commision', type: 'text', visible: false }
 ];
-
+isDesktop$: Observable<boolean>;
   pageSize = 10;
   pageSizeOptions: number[] = [5, 10, 20, 50];
   dataSource: MatTableDataSource<article> | null;
   selection = new SelectionModel<article>(true, []);
   searchCtrl = new UntypedFormControl();
+isMobile: boolean = false;
 
-  labels = aioTableLabels;
+ 
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog,private router:Router) {
+  constructor(private dialog: MatDialog,private router:Router,private breakpointObserver: BreakpointObserver,private titleService: TitleService) {
+      this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
+    .pipe(
+      map(result => !result.matches),
+      shareReplay()
+    );
   }
 
   get visibleColumns() {
@@ -144,7 +152,7 @@ columns: TableColumn<article>[] = [
   
     this.dataSource = new MatTableDataSource();
 
-    
+    this.titleService.setTitle('Liste Article');
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
     ).subscribe(value => this.onFilterChange(value));
@@ -156,7 +164,7 @@ columns: TableColumn<article>[] = [
   }
   onPrintOptionChange(value: string) {
     if (value === 'listClients') {
-      // Logique pour imprimer la liste des clients
+     
       console.log('Impression : Liste clients');
     }
   }
@@ -166,7 +174,7 @@ columns: TableColumn<article>[] = [
 
   print(option: string) {
     console.log("Option sélectionnée :", option);
-    // Ajoute ici le traitement selon l'option choisie
+
   }
  deleteCustomers():void{}
  deleteCustomer():void{}

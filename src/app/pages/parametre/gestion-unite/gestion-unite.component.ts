@@ -13,7 +13,11 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Unite } from '../../../models/unite.model';
 import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { TitleService } from 'src/@vex/services/title.services';
 
 @UntilDestroy()
 @Component({
@@ -35,12 +39,10 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 })
 export class GestionUniteComponent implements OnInit, AfterViewInit {
 
-  @ViewChild('printDialog') printDialog!: TemplateRef<any>;
   @ViewChild('addUniteDialog') addUniteDialogTemplate!: TemplateRef<any>;
 
   layoutCtrl = new UntypedFormControl('fullwidth');
-  dialogRef: any;
-  selectedPrintOption: string = 'simple';
+  isDesktop$: Observable<boolean>;
 
   @Input()
   columns: TableColumn<Unite>[] = [
@@ -54,14 +56,25 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
   dataSource: MatTableDataSource<Unite> | null;
   selection = new SelectionModel<Unite>(true, []);
   searchCtrl = new UntypedFormControl();
-
   labels = aioTableLabels;
   addUniteForm: FormGroup;
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+  constructor(
+    private dialog: MatDialog,
+    private router: Router,
+    private fb: FormBuilder,
+    private titleService: TitleService,
+    private breakpointObserver: BreakpointObserver
+  ) {
+    this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
+      .pipe(
+        map(result => !result.matches),
+        shareReplay()
+      );
+
     this.addUniteForm = this.fb.group({
       id: [''],
       unite: ['']
@@ -74,7 +87,7 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.dataSource = new MatTableDataSource();
-    
+    this.titleService.setTitle('Liste des unités');
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
     ).subscribe(value => this.onFilterChange(value));
@@ -94,10 +107,9 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
     this.dataSource.filter = value;
   }
 
-  deleteUnites(): void {}
-  deleteUnite(): void {}
+  deleteUnites(): void { }
 
-  updateUnite(row): void {}
+  updateUnite(row): void { }
 
   fermer() {
     this.router.navigate(['']);
@@ -111,7 +123,7 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
 
   isAllSelected() {
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
+    const numRows = this.dataSource?.data.length || 0;
     return numSelected === numRows;
   }
 
@@ -133,6 +145,12 @@ export class GestionUniteComponent implements OnInit, AfterViewInit {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         console.log('Nouvelle unité:', result);
+        const newUnite = new Unite(result);
+        if (this.dataSource) {
+          const data = this.dataSource.data;
+          data.push(newUnite);
+          this.dataSource.data = data;
+        }
       }
     });
   }

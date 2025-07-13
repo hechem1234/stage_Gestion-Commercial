@@ -13,7 +13,12 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { tva } from '../../../models/tva.model';
 import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { TitleService } from 'src/@vex/services/title.services';
+
 @UntilDestroy()
 @Component({
   selector: 'vex-gestion-tva',
@@ -34,11 +39,10 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 })
 export class GestionTvaComponent implements OnInit, AfterViewInit {
 
-  @ViewChild('printDialog') printDialog!: TemplateRef<any>;
+  @ViewChild('addTvaDialog') addTvaDialogTemplate!: TemplateRef<any>;
 
   layoutCtrl = new UntypedFormControl('fullwidth');
-  dialogRef: any;
-  selectedPrintOption: string = 'simple';
+  isDesktop$: Observable<boolean>;
 
   @Input()
   columns: TableColumn<tva>[] = [
@@ -52,20 +56,28 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
   dataSource: MatTableDataSource<tva> | null;
   selection = new SelectionModel<tva>(true, []);
   searchCtrl = new UntypedFormControl();
-
- 
+  labels = aioTableLabels;
   addTvaForm: FormGroup;
 
-
-
-  @ViewChild('addTvaDialog') addTvaDialogTemplate!: TemplateRef<any>;
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+  constructor(
+    private dialog: MatDialog,
+    private router: Router,
+    private fb: FormBuilder,
+    private titleService: TitleService,
+    private breakpointObserver: BreakpointObserver
+  ) {
+    this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
+      .pipe(
+        map(result => !result.matches),
+        shareReplay()
+      );
+
     this.addTvaForm = this.fb.group({
-      taux_tva: [''],
       id: [''],
+      taux_tva: ['']
     });
   }
 
@@ -74,15 +86,25 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-
-
-
-
+    this.dataSource = new MatTableDataSource();
+    this.titleService.setTitle('Liste des TVA');
+    this.searchCtrl.valueChanges.pipe(
+      untilDestroyed(this)
+    ).subscribe(value => this.onFilterChange(value));
   }
 
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
+  }
+
+  onFilterChange(value: string) {
+    if (!this.dataSource) {
+      return;
+    }
+    value = value.trim();
+    value = value.toLowerCase();
+    this.dataSource.filter = value;
   }
 
   deleteTva(): void { }
@@ -92,6 +114,7 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
   fermer() {
     this.router.navigate(['']);
   }
+
   toggleColumnVisibility(column, event) {
     event.stopPropagation();
     event.stopImmediatePropagation();
@@ -100,11 +123,9 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
 
   isAllSelected() {
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
+    const numRows = this.dataSource?.data.length || 0;
     return numSelected === numRows;
   }
-
-
 
   masterToggle() {
     this.isAllSelected() ?
@@ -123,9 +144,13 @@ export class GestionTvaComponent implements OnInit, AfterViewInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-
         console.log('Nouvelle TVA:', result);
-
+        const newTva = new tva(result);
+        if (this.dataSource) {
+          const data = this.dataSource.data;
+          data.push(newTva);
+          this.dataSource.data = data;
+        }
       }
     });
   }

@@ -61,3 +61,17 @@
     --mdc-checkbox-unselected-hover-state-layer-color: white;
     --mdc-checkbox-unselected-pressed-state-layer-color: white;
 }
+
+.mat-mdc-form-field-subscript-wrapper:empty {
+  display: none !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+
+.mat-mdc-form-field-bottom-align {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  height: 0 !important;
+}

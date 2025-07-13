@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UntypedFormControl } from '@angular/forms';
+import { TitleService } from 'src/@vex/services/title.services';
 @Component({
   selector: 'vex-add-fournisseur',
   templateUrl: './add-fournisseur.component.html',
@@ -18,7 +19,7 @@ layoutCtrl = new UntypedFormControl('fullwidth');
   villes: string[] = [];
   modesCalculPrix: string[] = [];
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(private fb: FormBuilder, private router: Router,private titleService: TitleService) {
     this.mainForm = this.fb.group({
       code_fournisseur: [''],
       raison_sociale: [''],
@@ -82,6 +83,7 @@ layoutCtrl = new UntypedFormControl('fullwidth');
   }
 
   ngOnInit() {
+    this.titleService.setTitle('Ajouter Fournisseur');
   }
 
   fermerAdd(): void {

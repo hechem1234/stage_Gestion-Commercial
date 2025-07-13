@@ -1,13 +1,13 @@
-import { AfterViewInit, Component,Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
-
+import { AfterViewInit, Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { Observable, of, ReplaySubject } from 'rxjs';
-
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatDialog } from '@angular/material/dialog';
 import { TableColumn } from '../../../../@vex/interfaces/table-column.interface';
-import {  aioTableLabels } from '../../../../static-data/aio-table-data';
+import { aioTableData, aioTableLabels } from '../../../../static-data/aio-table-data';
 import { SelectionModel } from '@angular/cdk/collections';
 import { fadeInUp400ms } from '../../../../@vex/animations/fade-in-up.animation';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatFormFieldDefaultOptions } from '@angular/material/form-field';
@@ -16,8 +16,7 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Client } from '../../../models/client.model';
 import { Router } from '@angular/router';
-
-
+import { TitleService } from 'src/@vex/services/title.services';
 
 @UntilDestroy()
 @Component({
@@ -38,20 +37,15 @@ import { Router } from '@angular/router';
   ]
 })
 export class GestionClientComponent implements OnInit, AfterViewInit {
-
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
-
-
+  
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
   selectedPrintOption: string = 'simple';
- 
-
   
   @Input()
-  columns: TableColumn<Client>[] = 
-[
-    { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
+  columns: TableColumn<Client>[] = [
+  { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
     
     { label: 'Code', property: 'code', type: 'text', visible: false, cssClasses: ['font-medium'] },
     { label: 'Nom', property: 'nom', type: 'text', visible: true },
@@ -93,33 +87,44 @@ export class GestionClientComponent implements OnInit, AfterViewInit {
     { label: 'Adresse R', property: 'adresse_r', type: 'text', visible: false },
     { label: 'Nb jours', property: 'nb_jour', type: 'text', visible: false },
     { label: 'Observation', property: 'observation', type: 'text', visible: false }
-];
+  ];
+
+  isDesktop$: Observable<boolean>;
   pageSize = 10;
   pageSizeOptions: number[] = [5, 10, 20, 50];
   dataSource: MatTableDataSource<Client> | null;
   selection = new SelectionModel<Client>(true, []);
   searchCtrl = new UntypedFormControl();
 
-  labels = aioTableLabels;
-
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog,private router:Router) {
+  constructor(
+    private dialog: MatDialog,
+    private router: Router,
+    private breakpointObserver: BreakpointObserver,
+    private titleService: TitleService
+  ) {
+    this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
+      .pipe(
+        map(result => !result.matches),
+        shareReplay()
+      );
   }
 
   get visibleColumns() {
     return this.columns.filter(column => column.visible).map(column => column.property);
   }
 
- 
+  getData() {
+    return of(aioTableData.map(client => new Client(client)));
+  }
 
-  deleteSelected(){ }
+  deleteSelected() {}
+
   ngOnInit() {
-  
     this.dataSource = new MatTableDataSource();
-
-    
+    this.titleService.setTitle('Liste Client');
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
     ).subscribe(value => this.onFilterChange(value));
@@ -129,24 +134,27 @@ export class GestionClientComponent implements OnInit, AfterViewInit {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
+
   onPrintOptionChange(value: string) {
     if (value === 'listClients') {
-      // Logique pour imprimer la liste des clients
       console.log('Impression : Liste clients');
     }
   }
+
   openPrintDialog() {
     this.dialogRef = this.dialog.open(this.printDialog);
   }
 
+  print(option: string) {
+    console.log("Option sélectionnée :", option);
+  }
 
- deleteCustomers():void{}
- deleteCustomer():void{}
+  deleteCustomers(): void {}
+  deleteCustomer(): void {}
 
-updateCustomer(row):void{}
+  updateCustomer(row): void {}
 
-  fermer(){this.router.navigate([''])}
-
+  fermer() { this.router.navigate(['']) }
 
   onFilterChange(value: string) {
     if (!this.dataSource) {
@@ -168,10 +176,7 @@ updateCustomer(row):void{}
     const numRows = this.dataSource.data.length;
     return numSelected === numRows;
   }
-  print(option: string) {
-    console.log("Option sélectionnée :", option);
-    // Ajoute ici le traitement selon l'option choisie
-  }
+
   masterToggle() {
     this.isAllSelected() ?
       this.selection.clear() :
@@ -181,7 +186,8 @@ updateCustomer(row):void{}
   trackByProperty<T>(index: number, column: TableColumn<T>) {
     return column.property;
   }
-  addclient():void{this.router.navigate(['pages/param-client/add-or-update-client'])
-  }
 
+  addclient(): void {
+    this.router.navigate(['pages/param-client/add-or-update-client'])
+  }
 }

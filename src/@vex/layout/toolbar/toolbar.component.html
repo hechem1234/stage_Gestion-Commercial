@@ -3,6 +3,10 @@
   <button (click)="openSidenav()" [class.hidden]="!mobileQuery" mat-icon-button type="button">
     <mat-icon svgIcon="mat:menu"></mat-icon>
   </button>
+  <span class="text-xl font-semibold text-white w-full   text-xl font-semibold flex items-center justify-center h-14 px-8">
+  {{ titel$ | async }}
+</span>
+
 
   <a *ngIf="isVerticalLayout$ | async"
      [routerLink]="['']"

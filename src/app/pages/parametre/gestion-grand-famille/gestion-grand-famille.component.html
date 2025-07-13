@@ -1,84 +1,83 @@
 <vex-page-layout>
-  <div class="-mt-16 w-full flex flex-col items-center justify-center space-y-0">
-    <div class="w-full bg-[#0a1929] text-white text-xl font-semibold flex items-center justify-center h-14 px-8">
-      Liste des Articles
+  <div class="bg-[#f7f8fa] px-6 h-16 border-b sticky left-0 flex items-center justify-between div_round mx-[10px] mt-2">
+    <div class="flex space-x-2">
+      <button (click)="openAddGrandFamilleDialog()" mat-flat-button
+        class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md w-[130px]px-4 py-2 flex items-center gap-1">
+        <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+        Ajouter
+      </button>
+
+      <button mat-flat-button
+        class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md w-[130px]px-4 py-2 flex items-center gap-1">
+        <mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>
+        Imprimer
+      </button>
+
+      <button (click)="fermer()" mat-flat-button
+        class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md w-[130px]px-4 py-2 flex items-center gap-1">
+        <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
+        Fermer
+      </button>
+    </div>
+
+    <button [matMenuTriggerFor]="columnFilterMenu" class="flex-none" mat-icon-button
+      matTooltip="Filter Columns" type="button" style="color: #005282;">
+      <mat-icon svgIcon="mat:filter_list"></mat-icon>
+    </button>
+  </div>
+
+  <div *ngIf="isDesktop$ | async" class="mx-5 my-2">
+    <div class="overflow-auto">
+      <table @stagger [dataSource]="dataSource" class="w-full div_round bg-[#005282]" mat-table matSort>
+        <ng-container matColumnDef="checkbox">
+          <th mat-header-cell *matHeaderCellDef>
+            <mat-checkbox (change)="$event ? masterToggle() : null"
+              [checked]="selection.hasValue() && isAllSelected()"
+              [indeterminate]="selection.hasValue() && !isAllSelected()" color="primary">
+            </mat-checkbox>
+          </th>
+          <td mat-cell *matCellDef="let row" class="w-4">
+            <mat-checkbox (change)="$event ? selection.toggle(row) : null" (click)="$event.stopPropagation()"
+              [checked]="selection.isSelected(row)" color="primary">
+            </mat-checkbox>
+          </td>
+        </ng-container>
+
+        <ng-container *ngFor="let column of columns; trackBy: trackByProperty">
+          <ng-container *ngIf="column.type === 'text'" [matColumnDef]="column.property">
+            <th mat-header-cell *matHeaderCellDef class="uppercase mat-sort-header text-white">{{ column.label }}</th>
+            <td mat-cell *matCellDef="let row" [ngClass]="column.cssClasses">{{ row[column.property] }}</td>
+          </ng-container>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let row" class="text-secondary w-10"></td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="visibleColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: visibleColumns;" (click)="updateGrandFamille(row)"
+          class="hover:bg-hover trans-ease-out cursor-pointer" @fadeInUp>
+        </tr>
+      </table>
+
+      <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize" class="sticky left-0 mt-2"></mat-paginator>
     </div>
   </div>
 
-      <div class="bg-[#f7f8fa] px-6 h-16 border-b sticky left-0 flex items-center justify-between div_round mx-[10px] mt-2">
-        <div class="flex space-x-2">
-          <button (click)="openAddGrandFamilleDialog()" mat-flat-button
-            class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
-
-            <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
-            Ajouter
-          </button>
-
-          <button mat-flat-button
-            class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
-
-            <mat-icon svgIcon="mat:print" class="mr-1"></mat-icon>
-            Imprimer
-          </button>
-
-          <button (click)="fermer()" mat-flat-button
-            class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">
-            <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>
-            Fermer
-          </button>
-        </div>
-
-        <button [matMenuTriggerFor]="columnFilterMenu" class=" flex-none" mat-icon-button
-          matTooltip="Filter Columns" type="button" style="color: #005282;">
-          <mat-icon svgIcon="mat:filter_list"></mat-icon>
-        </button>
-      </div>
-  <vex-page-layout-content [class.container]="layoutCtrl.value === 'boxed'"
-    [class.px-gutter]="layoutCtrl.value === 'fullwidth'" >
-      <div class="overflow-auto ">
-        <table @stagger [dataSource]="dataSource" class="w-full div_round bg-[#005282] " mat-table matSort>
-
-          <ng-container matColumnDef="checkbox">
-            <th mat-header-cell *matHeaderCellDef   >
-              <mat-checkbox (change)="$event ? masterToggle() : null"
-                [checked]="selection.hasValue() && isAllSelected()"
-                [indeterminate]="selection.hasValue() && !isAllSelected()" color="primary">
-              </mat-checkbox>
-            </th>
-            <td mat-cell *matCellDef="let row" class="w-4 ">
-              <mat-checkbox (change)="$event ? selection.toggle(row) : null" (click)="$event.stopPropagation()"
-                [checked]="selection.isSelected(row)" color="primary">
-              </mat-checkbox>
-            </td>
-          </ng-container>
-
-          <ng-container *ngFor="let column of columns; trackBy: trackByProperty">
-            <ng-container *ngIf="column.type === 'text'" [matColumnDef]="column.property">
-              <th mat-header-cell *matHeaderCellDef class="uppercase mat-sort-header text-white"> {{ column.label }}</th>
-              <td mat-cell *matCellDef="let row" [ngClass]="column.cssClasses">{{ row[column.property] }}</td>
-            </ng-container>
-          </ng-container>
-
-          <ng-container matColumnDef="actions">
-            <th mat-header-cell *matHeaderCellDef></th>
-            <td mat-cell *matCellDef="let row" class="text-secondary w-10">
-
-            </td>
-          </ng-container>
-
-          <tr mat-header-row *matHeaderRowDef="visibleColumns"></tr>
-          <tr mat-row *matRowDef="let row; columns: visibleColumns;" (click)="updateGrandFamille(row)"
-            class="hover:bg-hover trans-ease-out cursor-pointer" @fadeInUp>
-          </tr>
-          
-        </table>
-      
-
-      <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize" class="sticky left-0 mt-2"></mat-paginator>
-      </div>
-  </vex-page-layout-content>
+  <div *ngIf="!(isDesktop$ | async)" class="mx-5 my-2 div_round">
+    <mat-card class="example-card" appearance="outlined">
+      <mat-card-header>
+        <div mat-card-avatar class="example-header-image"></div>
+        <mat-card-title>Grandes Familles</mat-card-title>
+        <mat-card-subtitle>Liste des grandes familles</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <!-- Contenu mobile ici -->
+      </mat-card-content>
+    </mat-card>
+  </div>
 </vex-page-layout>
-
 
 <mat-menu #columnFilterMenu="matMenu" xPosition="before" yPosition="below">
   <button (click)="toggleColumnVisibility(column, $event)" *ngFor="let column of columns" class="mat-menu-item block">
@@ -87,6 +86,7 @@
     </mat-checkbox>
   </button>
 </mat-menu>
+
 <ng-template #addGrandFamilleDialog>
   <div class="flex items-center" mat-dialog-title>
     <h2 class="headline m-0 flex-auto">Ajouter une Grande Famille</h2>
@@ -94,53 +94,42 @@
       <mat-icon svgIcon="mat:close"></mat-icon>
     </button>
   </div>
+
   <mat-divider class="text-border"></mat-divider>
 
   <mat-dialog-content>
     <form [formGroup]="addGrandFamilleForm" class="article-form">
       <div class="mat-tab-group-fixed-height">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
-          <mat-form-field appearance="outline" class="w-full ">
-            <mat-label>
-              <mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Famille
-            </mat-label>
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Famille</mat-label>
             <input matInput formControlName="code_famille" class="square-input" />
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="w-full ">
-            <mat-label>
-              <mat-icon svgIcon="mat:description" class="mr-1"></mat-icon>Désignation
-            </mat-label>
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label><mat-icon svgIcon="mat:description" class="mr-1"></mat-icon>Désignation</mat-label>
             <input matInput formControlName="designation" class="square-input" />
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="w-full ">
-            <mat-label>
-              <mat-icon svgIcon="mat:image" class="mr-1"></mat-icon>Photo
-            </mat-label>
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label><mat-icon svgIcon="mat:image" class="mr-1"></mat-icon>Photo</mat-label>
             <input matInput formControlName="photo" class="square-input" />
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="w-full ">
-            <mat-label>
-              <mat-icon svgIcon="mat:public" class="mr-1"></mat-icon>Pub Web
-            </mat-label>
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label><mat-icon svgIcon="mat:public" class="mr-1"></mat-icon>Pub Web</mat-label>
             <input matInput formControlName="pub_web" class="square-input" />
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="w-full ">
-            <mat-label>
-              <mat-icon svgIcon="mat:date_range"></mat-icon>Date Modification
-            </mat-label>
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label><mat-icon svgIcon="mat:date_range"></mat-icon>Date Modification</mat-label>
             <input matInput [matDatepicker]="debutVentePicker" formControlName="date_modification" />
             <mat-datepicker-toggle matSuffix [for]="debutVentePicker"></mat-datepicker-toggle>
             <mat-datepicker #debutVentePicker></mat-datepicker>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="w-full ">
-            <mat-label>
-              <mat-icon svgIcon="mat:shopping_cart" class="mr-1"></mat-icon>Dernier Achat
-            </mat-label>
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label><mat-icon svgIcon="mat:shopping_cart" class="mr-1"></mat-icon>Dernier Achat</mat-label>
             <input matInput formControlName="dernier_achat" class="square-input" />
           </mat-form-field>
         </div>
@@ -149,8 +138,11 @@
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
-     <button mat-button [mat-dialog-close]="addGrandFamilleForm.value" cdkFocusInitial  class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1">  <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>Enregister</button>
-    <button mat-button (click)="onNoClick()"class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md  w-[130px]px-4 py-2 flex items-center gap-1"> <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>Annuler </button>
-    
+    <button mat-button [mat-dialog-close]="addGrandFamilleForm.value" cdkFocusInitial class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md w-[130px]px-4 py-2 flex items-center gap-1">
+      <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>Enregistrer
+    </button>
+    <button mat-button (click)="onNoClick()" class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md w-[130px]px-4 py-2 flex items-center gap-1">
+      <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>Annuler
+    </button>
   </mat-dialog-actions>
 </ng-template>

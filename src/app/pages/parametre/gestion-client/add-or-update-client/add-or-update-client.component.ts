@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FormArray, Validators } from '@angular/forms';
-
+import { TitleService } from 'src/@vex/services/title.services';
 @Component({
   selector: 'vex-add-or-update-client',
   templateUrl: './add-or-update-client.component.html',
@@ -30,7 +30,7 @@ export class AddOrUpdateClientComponent {
 
   selectedChip = 'complément';
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(private fb: FormBuilder, private router: Router,private titleService: TitleService) {
     this.mainForm = this.fb.group({
       code: [''],
       nom: [''],
@@ -77,6 +77,7 @@ export class AddOrUpdateClientComponent {
   }
 
   ngOnInit() {
+    this.titleService.setTitle('Ajouter Client');
   }
 
   fermerAdd(): void {

@@ -6,7 +6,7 @@ import { AddOrUpdateArticleComponent } from './add-or-update-article/add-or-upda
 import { GestionArticleComponent } from './gestion-article.component';
 
 import {MatChipsModule} from '@angular/material/chips';
-
+import {MatCardModule} from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { MatRadioModule } from '@angular/material/radio';
 import {  _MatCheckboxRequiredValidatorModule, MatCheckboxModule } from '@angular/material/checkbox';
@@ -62,7 +62,8 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
     MatSelectModule,
     MatNativeDateModule, 
     MatDatepickerModule,
-    MatChipsModule
+    MatChipsModule,
+    MatCardModule
     
     
     

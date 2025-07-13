@@ -13,7 +13,11 @@ import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ville } from '../../../models/ville.model';
 import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { TitleService } from 'src/@vex/services/title.services';
 
 @UntilDestroy()
 @Component({
@@ -35,11 +39,10 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 })
 export class GestionVilleComponent implements OnInit, AfterViewInit {
 
-  @ViewChild('printDialog') printDialog!: TemplateRef<any>;
+  @ViewChild('addVilleDialog') addVilleDialogTemplate!: TemplateRef<any>;
 
   layoutCtrl = new UntypedFormControl('fullwidth');
-  dialogRef: any;
-  selectedPrintOption: string = 'simple';
+  isDesktop$: Observable<boolean>;
 
   @Input()
   columns: TableColumn<ville>[] = [
@@ -55,15 +58,25 @@ export class GestionVilleComponent implements OnInit, AfterViewInit {
   dataSource: MatTableDataSource<ville> | null;
   selection = new SelectionModel<ville>(true, []);
   searchCtrl = new UntypedFormControl();
-
   labels = aioTableLabels;
   addVilleForm: FormGroup;
 
-  @ViewChild('addVilleDialog') addVilleDialogTemplate!: TemplateRef<any>;
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder) {
+  constructor(
+    private dialog: MatDialog,
+    private router: Router,
+    private fb: FormBuilder,
+    private titleService: TitleService,
+    private breakpointObserver: BreakpointObserver
+  ) {
+    this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
+      .pipe(
+        map(result => !result.matches),
+        shareReplay()
+      );
+
     this.addVilleForm = this.fb.group({
       id: [''],
       code: [''],
@@ -77,14 +90,25 @@ export class GestionVilleComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    
+    this.dataSource = new MatTableDataSource();
+    this.titleService.setTitle('Liste des villes');
+    this.searchCtrl.valueChanges.pipe(
+      untilDestroyed(this)
+    ).subscribe(value => this.onFilterChange(value));
   }
 
   ngAfterViewInit() {
-    if (this.dataSource) {
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.sort = this.sort;
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
+
+  onFilterChange(value: string) {
+    if (!this.dataSource) {
+      return;
     }
+    value = value.trim();
+    value = value.toLowerCase();
+    this.dataSource.filter = value;
   }
 
   deleteVille(): void { }
@@ -108,11 +132,9 @@ export class GestionVilleComponent implements OnInit, AfterViewInit {
   }
 
   masterToggle() {
-    if (this.isAllSelected()) {
-      this.selection.clear();
-    } else if (this.dataSource) {
+    this.isAllSelected() ?
+      this.selection.clear() :
       this.dataSource.data.forEach(row => this.selection.select(row));
-    }
   }
 
   trackByProperty<T>(index: number, column: TableColumn<T>) {
@@ -126,7 +148,7 @@ export class GestionVilleComponent implements OnInit, AfterViewInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        console.log('Nouvelle Ville:', result);
+        console.log('Nouvelle ville:', result);
         const newVille = new ville(result);
         if (this.dataSource) {
           const data = this.dataSource.data;

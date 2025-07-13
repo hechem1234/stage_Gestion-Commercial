@@ -6,7 +6,7 @@ import { NavigationService } from '../../services/navigation.service';
 import { PopoverService } from '../../components/popover/popover.service';
 import { MegaMenuComponent } from '../../components/mega-menu/mega-menu.component';
 import { Observable, of } from 'rxjs';
-
+import { TitleService } from 'src/@vex/services/title.services';
 @Component({
   selector: 'vex-toolbar',
   templateUrl: './toolbar.component.html',
@@ -27,14 +27,17 @@ export class ToolbarComponent {
   isNavbarInToolbar$: Observable<boolean> = this.configService.config$.pipe(map(config => config.navbar.position === 'in-toolbar'));
   isNavbarBelowToolbar$: Observable<boolean> = this.configService.config$.pipe(map(config => config.navbar.position === 'below-toolbar'));
   userVisible$: Observable<boolean> = this.configService.config$.pipe(map(config => config.toolbar.user.visible));
-
+  titel$: Observable<string>;
   megaMenuOpen$: Observable<boolean> = of(false);
 
-  constructor(private layoutService: LayoutService,
+  constructor( private titleService: TitleService,
+    private layoutService: LayoutService,
               private configService: ConfigService,
               private navigationService: NavigationService,
-              private popoverService: PopoverService) { }
-
+              private popoverService: PopoverService) { 
+                 this.titel$ = this.titleService.title$;
+              }
+ 
   openQuickpanel(): void {
     this.layoutService.openQuickpanel();
   }
