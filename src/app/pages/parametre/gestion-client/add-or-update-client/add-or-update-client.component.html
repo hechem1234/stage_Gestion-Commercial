@@ -133,7 +133,7 @@
           </div>
         </div>
 
-        <div class="w-full lg:w-3/5 bg-[#edf1f4] ml-4">
+        <div *ngIf="isDesktop$ | async"  class="w-full lg:w-3/5 bg-[#edf1f4] ml-4">
           <div class="w-full bg-[#f7f8fa] p-4 div_round">
             <mat-chip-set class="text-center">
               <mat-chip *ngFor="let chip of chips"
@@ -146,7 +146,7 @@
 
           <div class="w-full bg-[#f7f8fa] div_round mt-4 p-4">
             <div *ngIf="selectedChip === 'complément'">
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mt-4">
                 <mat-form-field appearance="outline" class="w-full">
                   <mat-label><mat-icon svgIcon="mat:store" class="mr-1"></mat-icon>Dépôt</mat-label>
                   <mat-select formControlName="depot">
@@ -182,7 +182,7 @@
             </div>
 
             <div *ngIf="selectedChip === 'juridique'">
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mt-4">
                 <mat-form-field appearance="outline" class="w-full">
                   <mat-label><mat-icon svgIcon="mat:event" class="mr-1"></mat-icon>Date de fin</mat-label>
                   <input matInput [matDatepicker]="picker" formControlName="date_fin">
@@ -203,7 +203,7 @@
             </div>
 
             <div *ngIf="selectedChip === 'remis'">
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mt-4">
                 <mat-form-field appearance="outline" class="w-full">
                   <mat-label><mat-icon svgIcon="mat:attach_money" class="mr-1"></mat-icon>Tarif</mat-label>
                   <mat-select formControlName="tarif">
@@ -287,6 +287,162 @@
             </div>
           </div>
         </div>
+          <div *ngIf="!(isDesktop$ | async)"  class="w-full lg:w-3/5 bg-[#edf1f4]">
+          <div class="w-full bg-[#f7f8fa] p-4 div_round mt-4">
+            <mat-chip-set class="text-center">
+              <mat-chip *ngFor="let chip of chips"
+                [ngClass]="selectedChip === chip.key ? 'chip-selected' : 'chip-default'"
+                (click)="selectChip(chip.key)">
+                {{ chip.label }}
+              </mat-chip>
+            </mat-chip-set>
+          </div>
+
+          <div class="w-full bg-[#f7f8fa] div_round mt-4 p-4">
+            <div *ngIf="selectedChip === 'complément'">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mt-4">
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:store" class="mr-1"></mat-icon>Dépôt</mat-label>
+                  <mat-select formControlName="depot">
+                    <mat-option *ngFor="let d of depots" [value]="d">{{ d }}</mat-option>
+                    <mat-option (click)="add()">
+                      <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                      Ajouter
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:person_pin" class="mr-1"></mat-icon>Représentant</mat-label>
+                  <input matInput formControlName="représentant">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:local_shipping" class="mr-1"></mat-icon>Expédition</mat-label>
+                  <input matInput formControlName="expedition">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:account_balance" class="mr-1"></mat-icon>RIB compte</mat-label>
+                  <mat-select formControlName="rib_compte">
+                    <mat-option *ngFor="let rib of ribComptes" [value]="rib">{{ rib }}</mat-option>
+                    <mat-option (click)="add()">
+                      <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                      Ajouter
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div *ngIf="selectedChip === 'juridique'">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mt-4">
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:event" class="mr-1"></mat-icon>Date de fin</mat-label>
+                  <input matInput [matDatepicker]="picker" formControlName="date_fin">
+                  <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                  <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:assignment" class="mr-1"></mat-icon>Autorisation N°</mat-label>
+                  <input matInput formControlName="autorisation_N">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:receipt" class="mr-1"></mat-icon>B.C.N</mat-label>
+                  <input matInput formControlName="BCN">
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div *ngIf="selectedChip === 'remis'">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mt-4">
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:attach_money" class="mr-1"></mat-icon>Tarif</mat-label>
+                  <mat-select formControlName="tarif">
+                    <mat-option *ngFor="let t of tarifs" [value]="t">{{ t }}</mat-option>
+                    <mat-option (click)="add()">
+                      <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                      Ajouter
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:payment" class="mr-1"></mat-icon>Mod.Reg</mat-label>
+                  <mat-select formControlName="mod_reg">
+                    <mat-option *ngFor="let m of modesReglement" [value]="m">{{ m }}</mat-option>
+                    <mat-option (click)="add()">
+                      <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                      Ajouter
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:calendar_today" class="mr-1"></mat-icon>NB Jours</mat-label>
+                  <input type="number" matInput formControlName="nb_jour">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:percent" class="mr-1"></mat-icon>Remise</mat-label>
+                  <input type="number" matInput formControlName="remis">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:account_balance" class="mr-1"></mat-icon>Banque</mat-label>
+                  <mat-select formControlName="banque">
+                    <mat-option *ngFor="let b of banques" [value]="b">{{ b }}</mat-option>
+                    <mat-option (click)="add()">
+                      <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
+                      Ajouter
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:credit_card" class="mr-1"></mat-icon>RIB</mat-label>
+                  <input matInput formControlName="rib">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:trending_up" class="mr-1"></mat-icon>Majoration</mat-label>
+                  <input type="number" matInput formControlName="majoration">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:location_city" class="mr-1"></mat-icon>Ville</mat-label>
+                  <input matInput formControlName="ville_r">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:home" class="mr-1"></mat-icon>Adresse</mat-label>
+                  <input matInput formControlName="adresse_r">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:credit_score" class="mr-1"></mat-icon>Plafond Crédit</mat-label>
+                  <input type="number" matInput formControlName="plaf_crédit">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                  <mat-label><mat-icon svgIcon="mat:show_chart" class="mr-1"></mat-icon>Marge</mat-label>
+                  <input type="number" matInput formControlName="marge">
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div *ngIf="selectedChip === 'observation'" class="mt-4">
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label><mat-icon svgIcon="mat:description" class="mr-1"></mat-icon>Observation</mat-label>
+                <textarea matInput formControlName="observation" rows="5" placeholder="Saisir les remarques ou commentaires..."></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+       
+        
       </div>
     </div>
   </form>

@@ -3,6 +3,9 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UntypedFormControl } from '@angular/forms';
 import { TitleService } from 'src/@vex/services/title.services';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
+import { Observable,  } from 'rxjs';
 @Component({
   selector: 'vex-add-or-update-article',
   templateUrl: './add-or-update-article.component.html',
@@ -10,6 +13,7 @@ import { TitleService } from 'src/@vex/services/title.services';
 })
 export class AddOrUpdateArticleComponent {
   mainForm!: FormGroup;
+  isDesktop$: Observable<boolean>;
   images: any[] = [];
   familleOptions: string[] = ['test', 'test'];
   typeOptions: string[] = ['test', 'test'];
@@ -41,7 +45,7 @@ export class AddOrUpdateArticleComponent {
   selectedChip = 'tarification';
   afficheprix = true;
 
-  constructor(private fb: FormBuilder, private router: Router,private titleService: TitleService) {
+  constructor(private fb: FormBuilder, private router: Router,private titleService: TitleService,private breakpointObserver: BreakpointObserver) {
     this.mainForm = this.fb.group({
       famille: [''],
       réference: [''],
@@ -105,6 +109,11 @@ export class AddOrUpdateArticleComponent {
       point_bonus: [''],
       commision: [''],
     });
+           this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
+          .pipe(
+            map(result => !result.matches),
+            shareReplay()
+          );
   }
   ngOnInit(): void {
      this.titleService.setTitle('Ajouter Article');

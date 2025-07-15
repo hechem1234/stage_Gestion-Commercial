@@ -1,15 +1,20 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { FormArray, Validators } from '@angular/forms';
 import { TitleService } from 'src/@vex/services/title.services';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { map, shareReplay } from 'rxjs/operators';
+import { Observable,  } from 'rxjs';
+
+
 @Component({
   selector: 'vex-add-or-update-client',
   templateUrl: './add-or-update-client.component.html',
   styleUrls: ['./add-or-update-client.component.scss']
 })
 export class AddOrUpdateClientComponent {
-
+  
+    isDesktop$: Observable<boolean>;
   mainForm!: FormGroup;
   showSummary = false;
 
@@ -30,7 +35,7 @@ export class AddOrUpdateClientComponent {
 
   selectedChip = 'complément';
 
-  constructor(private fb: FormBuilder, private router: Router,private titleService: TitleService) {
+  constructor(private fb: FormBuilder, private router: Router,private titleService: TitleService,private breakpointObserver: BreakpointObserver,) {
     this.mainForm = this.fb.group({
       code: [''],
       nom: [''],
@@ -74,6 +79,11 @@ export class AddOrUpdateClientComponent {
       zone: ['']
 
     });
+        this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
+          .pipe(
+            map(result => !result.matches),
+            shareReplay()
+          );
   }
 
   ngOnInit() {
