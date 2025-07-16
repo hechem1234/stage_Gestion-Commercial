@@ -1,5 +1,4 @@
 export class  devis {
- 
   num_devis:          string; 
   date:               Date;
   code_client:        string;

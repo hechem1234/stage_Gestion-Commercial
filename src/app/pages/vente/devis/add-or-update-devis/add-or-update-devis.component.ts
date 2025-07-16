@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
+import { UntypedFormControl } from '@angular/forms';
+import { TitleService } from 'src/@vex/services/title.services';
+import { DevisModule } from '../devis.module';
 
 @Component({
   selector: 'vex-add-or-update-devis',
@@ -8,46 +11,51 @@ import { Router } from '@angular/router';
   styleUrls: ['./add-or-update-devis.component.scss']
 })
 export class AddOrUpdateDevisComponent {
+  layoutCtrl = new UntypedFormControl('fullwidth');
   mainForm!: FormGroup;
-   articles: any[] = [];
- 
-  constructor(private fb:FormBuilder,private router:Router){
-   
+  articles: any[] = [];
+
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+    private titleService: TitleService
+  ) {
+    this.initMainForm();
   }
-  
-  ngOnInit():void{this.initmainform()}
 
+  ngOnInit(): void {
+    this.titleService.setTitle('Ajouter Devis');
+  }
 
-    initmainform(): void {
+  initMainForm(): void {
     this.mainForm = this.fb.group({
-        num_devis: [''],
+      num_devis: [''],
       date: [''],
       code_client: [''],
-      TTC: [0],
+      TTC: [],
       nom: [''],
       utilisateur: [''],
-      THT: [0],
-      TTVA: [0],
-      TR: [0],
+      THT: [],
+      TTVA: [],
+      TR: [],
       ASSUJETIE: [false],
-      
       Code_dépot: [''],
       Nompassagé: [''],
       saisie_par: [''],
       adresse: [''],
-      MT_fodec: [0],
+      MT_fodec: [],
       autre_num: [''],
       accepté: [false],
       Mode_payement: [''],
       validiter: [''],
       CODe_per: [''],
-      t_cart: [0],
-      t_Poids: [0],
+      t_cart: [],
+      t_Poids: [],
       observation: [''],
       Réprésentant: [''],
       livraison: [''],
       CODe_projet: [''],
-      REmise_globale: [0],
+      REmise_globale: [],
       VALIDER: [false],
       note: [''],
       unité_pêche: [''],
@@ -57,7 +65,7 @@ export class AddOrUpdateDevisComponent {
       Transféré: [false],
       Num_BL: [''],
       date_bl: [''],
-      mt_timbre: [0],
+      mt_timbre: [],
       livré: [false],
       code_etat_piece: [''],
       Modifier_par: [''],
@@ -65,18 +73,18 @@ export class AddOrUpdateDevisComponent {
       type: [''],
       dernier_transfere: [''],
       heure_modification: [''],
-      mt_droit_cons: [0]
+      mt_droit_cons: []
     });
-  
   }
-  fermerAdd():void{
+
+  fermerAdd(): void {
     this.router.navigate(['/pages/vente-devis/home']);
   }
-    onSubmit(): void {
+
+  onSubmit(): void {
     if (this.mainForm.valid) {
-      this.articles.push(this.mainForm.value);
-      console.log("devis ajouté :", this.mainForm.value);
-      console.log("Liste des devis :", this.articles);
+      const devisData = this.mainForm.value;
+      console.log('Devis à ajouter:', devisData);
       this.fermerAdd();
     }
   }
