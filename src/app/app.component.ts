@@ -285,7 +285,7 @@ export class AppComponent implements OnInit {
                 type: "link",
                 label: "Gestion Retrait",
                 route: "pages/gestion-retrait/home",
-                icon: "mat:inventory_2",
+                icon: "mat:inventory",
               },
             ]
 
