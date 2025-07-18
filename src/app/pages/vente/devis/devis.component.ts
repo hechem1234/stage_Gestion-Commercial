@@ -1,21 +1,21 @@
-import { AfterViewInit, Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { Observable, of, ReplaySubject } from 'rxjs';
+import { SelectionModel } from '@angular/cdk/collections';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { map, shareReplay } from 'rxjs/operators';
-import { MatTableDataSource } from '@angular/material/table';
+import { AfterViewInit, Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { UntypedFormControl } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatFormFieldDefaultOptions } from '@angular/material/form-field';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { MatDialog } from '@angular/material/dialog';
-import { TableColumn } from '../../../../@vex/interfaces/table-column.interface';
-import { SelectionModel } from '@angular/cdk/collections';
-import { fadeInUp400ms } from '../../../../@vex/animations/fade-in-up.animation';
-import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatFormFieldDefaultOptions } from '@angular/material/form-field';
-import { stagger40ms } from '../../../../@vex/animations/stagger.animation';
-import { UntypedFormControl } from '@angular/forms';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { devis } from '../../../models/devis.model';
+import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Observable } from 'rxjs';
+import { map, shareReplay } from 'rxjs/operators';
 import { TitleService } from 'src/@vex/services/title.services';
+import { devis } from 'src/app/models/devis.model';
+import { fadeInUp400ms } from '../../../../@vex/animations/fade-in-up.animation';
+import { stagger40ms } from '../../../../@vex/animations/stagger.animation';
+import { TableColumn } from '../../../../@vex/interfaces/table-column.interface';
 
 @UntilDestroy()
 @Component({

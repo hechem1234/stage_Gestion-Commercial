@@ -1,26 +1,25 @@
-import { Component, Inject, LOCALE_ID, OnInit, Renderer2 } from "@angular/core";
-import { ConfigService } from "../@vex/config/config.service";
-import { Settings } from "luxon";
-import { DOCUMENT } from "@angular/common";
-import { Platform } from "@angular/cdk/platform";
-import { NavigationService } from "../@vex/services/navigation.service";
-import { LayoutService } from "../@vex/services/layout.service";
-import { ActivatedRoute } from "@angular/router";
 import { coerceBooleanProperty } from "@angular/cdk/coercion";
-import { SplashScreenService } from "../@vex/services/splash-screen.service";
-import { VexConfigName } from "../@vex/config/config-name.model";
-import { ColorSchemeName } from "../@vex/config/colorSchemeName";
+import { Platform } from "@angular/cdk/platform";
+import { DOCUMENT } from "@angular/common";
+import { Component, Inject, LOCALE_ID, OnInit, Renderer2 } from "@angular/core";
 import {
   MatIconRegistry,
   SafeResourceUrlWithIconOptions,
 } from "@angular/material/icon";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
+import { ActivatedRoute } from "@angular/router";
+import { Settings } from "luxon";
+import { BehaviorSubject } from "rxjs";
 import {
   ColorVariable,
   colorVariables,
 } from "../@vex/components/config-panel/color-variables";
-import { link } from "fs";
-import { BehaviorSubject } from "rxjs";
+import { ColorSchemeName } from "../@vex/config/colorSchemeName";
+import { VexConfigName } from "../@vex/config/config-name.model";
+import { ConfigService } from "../@vex/config/config.service";
+import { LayoutService } from "../@vex/services/layout.service";
+import { NavigationService } from "../@vex/services/navigation.service";
+import { SplashScreenService } from "../@vex/services/splash-screen.service";
 
 @Component({
   selector: "vex-root",
@@ -256,6 +255,42 @@ export class AppComponent implements OnInit {
         },
       ]
 
+    }else if(role === 'Caisse/Banque') {
+      menuItems = [
+        {
+          type: "subheading",
+          label: "Gestion Caisse Banque",
+          children:
+
+            [
+              {
+                type: "link",
+                label: "Gestion Comptes",
+                route: "pages/compte/home",
+                icon: "mat:inventory_2",
+              },
+              {
+                type: "link",
+                label: "Gestion Type Comptes",
+                route: "pages/type-compte/home",
+                icon: "mat:inventory_2",
+              },
+               {
+                type: "link",
+                label: "Gestion  Versement",
+                route: "pages/gestion-versement/home",
+                icon: "mat:inventory_2",
+              },
+              {
+                type: "link",
+                label: "Gestion Retrait",
+                route: "pages/gestion-retrait/home",
+                icon: "mat:inventory_2",
+              },
+            ]
+
+        },
+      ]
     }
     this.navigationService.items = menuItems;
   }
@@ -276,7 +311,7 @@ export class AppComponent implements OnInit {
             icon: "mat:insights",
             routerLinkActiveOptions: { exact: true },
           },
-          
+
           {
             type: 'link',
             label: 'Finance',
@@ -284,7 +319,7 @@ export class AppComponent implements OnInit {
             icon: 'mat:account_balance',
             routerLinkActiveOptions: { exact: true }
           },
-           
+
         ],
       },
       {
@@ -297,7 +332,7 @@ export class AppComponent implements OnInit {
             route: "/apps/aio-table",
             icon: "mat:assignment",
           },
-         
+
           {
             type: "link",
             label: "Calendar",
@@ -344,7 +379,7 @@ export class AppComponent implements OnInit {
               },
             ],
           },
-          
+
           {
             type: "dropdown",
             label: "Contacts",
@@ -362,10 +397,10 @@ export class AppComponent implements OnInit {
               },
             ],
           },
-          
+
         ],
       },
- 
+
       {
         type: "subheading",
         label: "Customize",

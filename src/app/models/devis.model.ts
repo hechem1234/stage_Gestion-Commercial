@@ -1,9 +1,9 @@
 export class  devis {
-  num_devis:          string; 
+  num_devis:          string;
   date:               Date;
   code_client:        string;
   TTC:                number;
-  nom:                string;
+  nom:                String;
   utilisateur:        string;
   THT:                number;
   TTVA:               number;

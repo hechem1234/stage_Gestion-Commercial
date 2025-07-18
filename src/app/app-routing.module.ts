@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { CustomLayoutComponent } from './custom-layout/custom-layout.component';
-import { VexRoutes } from '../@vex/interfaces/vex-route.interface';
 import { QuicklinkModule, QuicklinkStrategy } from 'ngx-quicklink';
+import { VexRoutes } from '../@vex/interfaces/vex-route.interface';
+import { CustomLayoutComponent } from './custom-layout/custom-layout.component';
 
 const routes: VexRoutes = [
   // {
@@ -21,10 +21,7 @@ const routes: VexRoutes = [
     path: '',
     loadChildren: () => import('./menu/menu.module').then(m => m.MenuModule),
   },
-  {
-    path: 'modeCaisse',
-    loadChildren: () => import('./caisse/caisse.module').then(m => m.CaisseModule),
-  },
+
   {
     path: '',
     component: CustomLayoutComponent,
@@ -82,7 +79,22 @@ const routes: VexRoutes = [
       {
         path: 'pages',
         children: [
-
+          {
+            path: 'gestion-retrait',
+            loadChildren: () => import('./pages/caisse-banque/gestion-retrait/retrait.module').then(m => m.RetraitModule),
+          },
+           {
+            path: 'gestion-versement',
+            loadChildren: () => import('./pages/caisse-banque/versement/versement.module').then(m => m.VersementModule),
+          },
+          {
+            path: 'compte',
+            loadChildren: () => import('./pages/caisse-banque/gestion-compte/gestion-compte.module').then(m => m.GestionCompteModule),
+          },
+          {
+            path: 'type-compte',
+            loadChildren: () => import('./pages/caisse-banque/gestion-type-compte/gestion-type-compte.module').then(m => m.GestionTypeCompteModule),
+          },
           {
             path: 'param-article',
             loadChildren: () => import('./pages/parametre/gestion-article/gestion-article.module').then(m => m.GestionArticleModule)
@@ -153,7 +165,7 @@ const routes: VexRoutes = [
           //   loadChildren: () => import('./pages/pages/errors/error-500/error-500.module').then(m => m.Error500Module)
           // }
         ]
-      
+
       },
 
 

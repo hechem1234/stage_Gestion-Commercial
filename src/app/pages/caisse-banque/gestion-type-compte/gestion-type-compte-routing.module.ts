@@ -1,16 +1,17 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { ModeCaisseComponent } from './mode-caisse/mode-caisse.component';
+import { GestionTypeCompteComponent } from './gestion-type-compte.component';
 
 const routes: Routes = [
   {
-    path:'',
-    component:ModeCaisseComponent
-  }
+    path: 'home',
+    component:GestionTypeCompteComponent
+  },
+
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class CaisseRoutingModule { }
+export class GestionTypeCompteRoutingModule { }
