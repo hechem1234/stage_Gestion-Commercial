@@ -18,6 +18,7 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { map, shareReplay } from 'rxjs/operators';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { TitleService } from 'src/@vex/services/title.services';
+import { VilleService } from 'src/app/service/ville.service';
 
 @UntilDestroy()
 @Component({
@@ -55,7 +56,7 @@ export class GestionVilleComponent implements OnInit, AfterViewInit {
 
   pageSize = 10;
   pageSizeOptions: number[] = [5, 10, 20, 50];
-  dataSource: MatTableDataSource<ville> | null;
+  dataSource: MatTableDataSource<ville>;
   selection = new SelectionModel<ville>(true, []);
   searchCtrl = new UntypedFormControl();
   labels = aioTableLabels;
@@ -69,7 +70,8 @@ export class GestionVilleComponent implements OnInit, AfterViewInit {
     private router: Router,
     private fb: FormBuilder,
     private titleService: TitleService,
-    private breakpointObserver: BreakpointObserver
+    private breakpointObserver: BreakpointObserver,
+    private villeService: VilleService
   ) {
     this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
       .pipe(
@@ -90,7 +92,16 @@ export class GestionVilleComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    this.dataSource = new MatTableDataSource();
+    this.villeService.listerVilles().subscribe({
+      next: (villes) => {
+        this.dataSource = new MatTableDataSource(villes);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+      },
+      error: (error) => {
+        console.error('Erreur lors du chargement des articles :', error);
+      }
+    });
     this.titleService.setTitle('Liste des villes');
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
