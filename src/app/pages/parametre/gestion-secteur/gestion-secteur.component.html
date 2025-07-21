@@ -28,7 +28,13 @@
 
   <div *ngIf="isDesktop$ | async" class="mx-5 my-2">
     <div class="overflow-auto">
-      <table @stagger [dataSource]="dataSource" class="w-full div_round bg-[#005282]" mat-table matSort>
+      <!-- Loading Spinner -->
+      <div *ngIf="isLoading" class="flex justify-center items-center py-8">
+        <mat-spinner diameter="50"></mat-spinner>
+      </div>
+      
+      <!-- Data Table -->
+      <table @stagger [dataSource]="dataSource" class="w-full div_round bg-[#005282]" mat-table matSort *ngIf="!isLoading">>
         <ng-container matColumnDef="checkbox">
           <th mat-header-cell *matHeaderCellDef>
             <mat-checkbox (change)="$event ? masterToggle() : null"
@@ -51,12 +57,29 @@
         </ng-container>
 
         <ng-container matColumnDef="actions">
-          <th mat-header-cell *matHeaderCellDef></th>
-          <td mat-cell *matCellDef="let row" class="text-secondary w-10"></td>
+          <th mat-header-cell *matHeaderCellDef class="uppercase text-white">Actions</th>
+          <td mat-cell *matCellDef="let row" class="text-secondary w-10">
+            <div class="flex items-center gap-1">
+              <button 
+                mat-icon-button 
+                (click)="updateSecteur(row); $event.stopPropagation()"
+                matTooltip="Modifier"
+                class="text-blue-600 hover:text-blue-800">
+                <mat-icon svgIcon="mat:edit"></mat-icon>
+              </button>
+              <button 
+                mat-icon-button 
+                (click)="deleteSecteur(row); $event.stopPropagation()"
+                matTooltip="Supprimer"
+                class="text-red-600 hover:text-red-800">
+                <mat-icon svgIcon="mat:delete"></mat-icon>
+              </button>
+            </div>
+          </td>
         </ng-container>
 
         <tr mat-header-row *matHeaderRowDef="visibleColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: visibleColumns;" (click)="updateSecteur(row)"
+        <tr mat-row *matRowDef="let row; columns: visibleColumns;" 
           class="hover:bg-hover trans-ease-out cursor-pointer" @fadeInUp>
         </tr>
       </table>
@@ -89,7 +112,7 @@
 
 <ng-template #addSecteurDialog>
   <div class="flex items-center" mat-dialog-title>
-    <h2 class="headline m-0 flex-auto">Ajouter un Secteur</h2>
+    <h2 class="headline m-0 flex-auto">{{ editMode ? 'Modifier' : 'Ajouter' }} un Secteur</h2>
     <button class="text-secondary" mat-dialog-close mat-icon-button type="button">
       <mat-icon svgIcon="mat:close"></mat-icon>
     </button>
@@ -102,13 +125,23 @@
       <div class="mat-tab-group-fixed-height">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
           <mat-form-field appearance="outline" class="w-full">
-            <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Secteur</mat-label>
-            <input matInput formControlName="code_secteur" class="square-input" />
+            <mat-label><mat-icon svgIcon="mat:code" class="mr-1"></mat-icon>Code Secteur (Auto-généré si vide)</mat-label>
+            <input matInput formControlName="code_secteur" class="square-input" placeholder="Laissez vide pour génération automatique" />
+            <mat-hint *ngIf="!editMode">Laissez vide pour que le système génère automatiquement le code</mat-hint>
+            <mat-error *ngIf="addSecteurForm.get('code_secteur')?.hasError('maxlength')">
+              Le code secteur ne peut pas dépasser 20 caractères
+            </mat-error>
           </mat-form-field>
 
           <mat-form-field appearance="outline" class="w-full">
             <mat-label><mat-icon svgIcon="mat:local_offer" class="mr-1"></mat-icon>Libellé</mat-label>
-            <input matInput formControlName="libelle" class="square-input" />
+            <input matInput formControlName="libelle" class="square-input" required />
+            <mat-error *ngIf="addSecteurForm.get('libelle')?.hasError('required')">
+              Le libellé est obligatoire
+            </mat-error>
+            <mat-error *ngIf="addSecteurForm.get('libelle')?.hasError('maxlength')">
+              Le libellé ne peut pas dépasser 100 caractères
+            </mat-error>
           </mat-form-field>
         </div>
       </div>
@@ -116,10 +149,20 @@
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
-    <button mat-button [mat-dialog-close]="addSecteurForm.value" cdkFocusInitial class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md w-[130px]px-4 py-2 flex items-center gap-1">
-      <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>Enregistrer
+    <button 
+      mat-button 
+      [mat-dialog-close]="addSecteurForm.value" 
+      [disabled]="addSecteurForm.invalid || isLoading"
+      cdkFocusInitial 
+      class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md w-[130px]px-4 py-2 flex items-center gap-1">
+      <mat-icon svgIcon="mat:save" class="mr-1"></mat-icon>
+      {{ editMode ? 'Modifier' : 'Enregistrer' }}
     </button>
-    <button mat-button (click)="onNoClick()" class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md w-[130px]px-4 py-2 flex items-center gap-1">
+    <button 
+      mat-button 
+      (click)="onNoClick()" 
+      [disabled]="isLoading"
+      class="!bg-[#005282] !text-white rounded-lg shadow-none hover:!bg-[#c75f2c] hover:!text-black transition-colors duration-200 text-white rounded-md w-[130px]px-4 py-2 flex items-center gap-1">
       <mat-icon svgIcon="mat:close" class="mr-1"></mat-icon>Annuler
     </button>
   </mat-dialog-actions>

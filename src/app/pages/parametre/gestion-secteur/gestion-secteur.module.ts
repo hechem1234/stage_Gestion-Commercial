@@ -24,6 +24,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MAT_DATE_FORMATS, MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatCardMdImage, MatCardModule } from '@angular/material/card';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @NgModule({
   declarations: [
@@ -57,7 +59,9 @@ import { MatCardMdImage, MatCardModule } from '@angular/material/card';
     MatSelectModule,
     MatNativeDateModule, 
     MatDatepickerModule,
-    MatCardModule
+    MatCardModule,
+    MatProgressSpinnerModule,
+    MatSnackBarModule
   ]
 })
 export class GestionSecteurModule { }
