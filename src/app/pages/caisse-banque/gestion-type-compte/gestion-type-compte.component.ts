@@ -1,4 +1,4 @@
-import { Component, Input, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, TemplateRef, ViewChild } from '@angular/core';
 import { typeCompte } from 'src/app/models/typeCompte.model';
 import { AddOrUpdateTypeCompteComponent } from './add-or-update-type-compte/add-or-update-type-compte.component';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -12,7 +12,7 @@ import { Router } from '@angular/router';
 import { Observable, map, shareReplay } from 'rxjs';
 import { TableColumn } from 'src/@vex/interfaces/table-column.interface';
 import { TitleService } from 'src/@vex/services/title.services';
-import { Compte } from 'src/app/models/compte.model';
+import { TypeCompteService } from 'src/app/services/type-compte.service';
 
 @Component({
   selector: 'vex-gestion-type-compte',
@@ -22,35 +22,35 @@ import { Compte } from 'src/app/models/compte.model';
 export class GestionTypeCompteComponent {
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
 
-
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
   selectedPrintOption: string = 'simple';
 
-
-
   @Input()
-
-  columns: TableColumn<typeCompte>[] = [
+ columns: TableColumn<typeCompte>[] = [
     { label: 'Sélection', property: 'checkbox', type: 'checkbox', visible: true },
-
-    { label: 'Code Type Compte', property: 'IDtype_compte ', type: 'text', visible: true },
-    { label: 'Libellé Type Compte', property: 'libelle ', type: 'text', visible: true },
-
-  ];
+    { label: 'Code Type Compte', property: 'iDtype_compte', type: 'text', visible: true }, // 'i' minuscule
+    { label: 'Libellé Type Compte', property: 'libelle', type: 'text', visible: true },
+];
   isDesktop$: Observable<boolean>;
   pageSize = 10;
   pageSizeOptions: number[] = [5, 10, 20, 50];
-  dataSource: MatTableDataSource<typeCompte> | null;
+  dataSource: MatTableDataSource<typeCompte> | null = null;
   selection = new SelectionModel<typeCompte>(true, []);
   isMobile: boolean = false;
 
+  @ViewChild(MatPaginator, { static: true }) paginator!: MatPaginator;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
+  constructor(
+    private dialog: MatDialog,
+    private router: Router,
+    private breakpointObserver: BreakpointObserver,
+    private titleService: TitleService,
+    private typeCompteService: TypeCompteService,
+        private cdRef: ChangeDetectorRef // Ajoutez cette ligne
 
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-
-  constructor(private dialog: MatDialog, private router: Router, private breakpointObserver: BreakpointObserver, private titleService: TitleService) {
+  ) {
     this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
       .pipe(
         map(result => !result.matches),
@@ -58,30 +58,51 @@ export class GestionTypeCompteComponent {
       );
   }
 
-  get visibleColumns() {
-    return this.columns.filter(column => column.visible).map(column => column.property);
-  }
-
   ngOnInit() {
     this.titleService.setTitle('Liste Type Des Comptes');
+    this.loadData();
   }
-  fermer() { this.router.navigate(['']) }
-  toggleColumnVisibility(column, event) {
+loadData() {
+    this.typeCompteService.getAllTypesCompte().subscribe({
+        next: (data) => {
+            console.log('Données reçues:', data);
+            this.dataSource = new MatTableDataSource(data);
+            this.dataSource.paginator = this.paginator;
+            this.dataSource.sort = this.sort;
+            this.cdRef.detectChanges(); // Ajoutez cette ligne
+        },
+        error: (err) => {
+            console.error('Erreur lors du chargement des types de compte', err);
+        }
+    });
+}
+
+  fermer() {
+    this.router.navigate(['']);
+  }
+
+  toggleColumnVisibility(column: TableColumn<typeCompte>, event: Event) {
     event.stopPropagation();
     event.stopImmediatePropagation();
     column.visible = !column.visible;
   }
 
+  get visibleColumns() {
+    return this.columns.filter(column => column.visible).map(column => column.property);
+  }
+
   isAllSelected() {
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
+    const numRows = this.dataSource?.data.length ?? 0;
     return numSelected === numRows;
   }
 
   masterToggle() {
-    this.isAllSelected() ?
-      this.selection.clear() :
-      this.dataSource.data.forEach(row => this.selection.select(row));
+    if (this.dataSource) {
+      this.isAllSelected() ?
+        this.selection.clear() :
+        this.dataSource.data.forEach(row => this.selection.select(row));
+    }
   }
 
   trackByProperty<T>(index: number, column: TableColumn<T>) {
@@ -98,7 +119,7 @@ export class GestionTypeCompteComponent {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         console.log('Compte enregistré ou modifié :', result);
-        // Rafraîchir la liste si nécessaire
+        this.loadData(); // Rafraîchir la liste après ajout ou modification
       }
     });
   }

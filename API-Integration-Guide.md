@@ -12,7 +12,7 @@ The API base URL is configured in the environment files:
 ```typescript
 export const environment = {
   production: false,
-  apiUrl: 'https://localhost:44357/api'
+  apiUrl: 'https://localhost:5163/api'
 };
 ```
 
@@ -20,7 +20,7 @@ export const environment = {
 ```typescript
 export const environment = {
   production: true,
-  apiUrl: 'https://localhost:44357/api'
+  apiUrl: 'https://localhost:5163/api'
 };
 ```
 
