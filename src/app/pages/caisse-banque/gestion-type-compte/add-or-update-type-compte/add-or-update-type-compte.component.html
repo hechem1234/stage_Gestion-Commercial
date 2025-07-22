@@ -1,6 +1,6 @@
 <form [formGroup]="compteForm" (ngSubmit)="AddOrUpdateTypeCompte()" style="width: 570px" class="max-width-200">
   <div class="flex items-center" mat-dialog-title>
-    <h2>Ajouter Type Compte</h2>
+    <h2>{{ data?.compte ? 'Modifier' : 'Ajouter' }} Type Compte</h2>
     <span class="flex-1"></span>
     <button class="text-secondary" mat-dialog-close mat-icon-button type="button">
       <mat-icon svgIcon="mat:close"></mat-icon>
@@ -12,24 +12,22 @@
   <mat-dialog-content class="flex flex-col">
     <div class="mb-5 flex">
       <div class="flex-grow ml-2">
-         <mat-form-field appearance="outline" class="w-full">
+        <mat-form-field appearance="outline" class="w-full">
           <mat-label>Code Type Compte</mat-label>
-          <input formControlName="IDtype_compte" matInput placeholder="Code du compte" required />
+          
+<input formControlName="iDtype_compte" matInput placeholder="Code du compte"  />
+
           <mat-icon matPrefix svgIcon="mat:code"></mat-icon>
         </mat-form-field>
       </div>
       <div class="flex-grow ml-2">
-         <mat-form-field appearance="outline" class="w-full">
+        <mat-form-field appearance="outline" class="w-full">
           <mat-label>Libellé Type Compte</mat-label>
-          <input formControlName="libelle_compte" matInput placeholder="libelle" required />
+          <input formControlName="libelle" matInput placeholder="Libellé" required />
           <mat-icon matPrefix svgIcon="mat:description"></mat-icon>
         </mat-form-field>
       </div>
     </div>
-
-
-
-
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
