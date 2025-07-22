@@ -21,17 +21,20 @@ import { TypeCompteService } from 'src/app/services/type-compte.service';
 })
 export class GestionTypeCompteComponent {
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
+  @ViewChild(MatPaginator, { static: true }) paginator!: MatPaginator;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
   selectedPrintOption: string = 'simple';
 
   @Input()
- columns: TableColumn<typeCompte>[] = [
+  columns: TableColumn<typeCompte>[] = [
     { label: 'Sélection', property: 'checkbox', type: 'checkbox', visible: true },
-    { label: 'Code Type Compte', property: 'iDtype_compte', type: 'text', visible: true }, // 'i' minuscule
+    { label: 'Code Type Compte', property: 'iDtype_compte', type: 'text', visible: true },
     { label: 'Libellé Type Compte', property: 'libelle', type: 'text', visible: true },
-];
+  ];
+
   isDesktop$: Observable<boolean>;
   pageSize = 10;
   pageSizeOptions: number[] = [5, 10, 20, 50];
@@ -39,17 +42,13 @@ export class GestionTypeCompteComponent {
   selection = new SelectionModel<typeCompte>(true, []);
   isMobile: boolean = false;
 
-  @ViewChild(MatPaginator, { static: true }) paginator!: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort!: MatSort;
-
   constructor(
     private dialog: MatDialog,
     private router: Router,
     private breakpointObserver: BreakpointObserver,
     private titleService: TitleService,
     private typeCompteService: TypeCompteService,
-        private cdRef: ChangeDetectorRef // Ajoutez cette ligne
-
+    private cdRef: ChangeDetectorRef
   ) {
     this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
       .pipe(
@@ -62,20 +61,21 @@ export class GestionTypeCompteComponent {
     this.titleService.setTitle('Liste Type Des Comptes');
     this.loadData();
   }
-loadData() {
+
+  loadData() {
     this.typeCompteService.getAllTypesCompte().subscribe({
-        next: (data) => {
-            console.log('Données reçues:', data);
-            this.dataSource = new MatTableDataSource(data);
-            this.dataSource.paginator = this.paginator;
-            this.dataSource.sort = this.sort;
-            this.cdRef.detectChanges(); // Ajoutez cette ligne
-        },
-        error: (err) => {
-            console.error('Erreur lors du chargement des types de compte', err);
-        }
+      next: (data) => {
+        console.log('Données reçues:', data);
+        this.dataSource = new MatTableDataSource(data);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+        this.cdRef.detectChanges();
+      },
+      error: (err) => {
+        console.error('Erreur lors du chargement des types de compte', err);
+      }
     });
-}
+  }
 
   fermer() {
     this.router.navigate(['']);
@@ -109,18 +109,47 @@ loadData() {
     return column.property;
   }
 
-  addOrUpdateCompte(codeCompte: any): void {
-    const dialogRef = this.dialog.open(AddOrUpdateTypeCompteComponent, {
-      data: {
-        compte: null
-      }
-    });
+// Renommez la méthode pour correspondre au template HTML
+addOrUpdateCompte(typeCompte?: typeCompte): void {
+  const dialogRef = this.dialog.open(AddOrUpdateTypeCompteComponent, {
+    width: '600px',
+    data: { compte: typeCompte || null }
+  });
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        console.log('Compte enregistré ou modifié :', result);
-        this.loadData(); // Rafraîchir la liste après ajout ou modification
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+      if (result.iDtype_compte) {
+        // Modification
+        this.typeCompteService.updateTypeCompte(result).subscribe({
+          next: () => this.loadData(),
+          error: (err) => console.error('Erreur modification:', err)
+        });
+      } else {
+        // Ajout - envoi uniquement le libellé
+        this.typeCompteService.addTypeCompte(result.libelle).subscribe({
+          next: () => this.loadData(),
+          error: (err) => {
+            console.error('Erreur ajout:', err);
+            console.log('Détails de l\'erreur:', err.error);
+          }
+        });
       }
-    });
+    }
+  });
+}
+
+  // Supprimer un type de compte
+  deleteTypeCompte(id: string): void {
+    if (confirm('Êtes-vous sûr de vouloir supprimer ce type de compte ?')) {
+      this.typeCompteService.deleteTypeCompte(id).subscribe({
+        next: () => {
+          this.loadData();
+          console.log('Suppression réussie');
+        },
+        error: (err) => {
+          console.error('Erreur lors de la suppression:', err);
+        }
+      });
+    }
   }
 }

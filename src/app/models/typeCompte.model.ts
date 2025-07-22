@@ -1,4 +1,4 @@
 export class typeCompte {
-  IDtype_compte:string;
+  iDtype_compte:string;
   libelle:string;
  }
