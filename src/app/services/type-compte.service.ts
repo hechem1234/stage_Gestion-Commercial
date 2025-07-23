@@ -27,7 +27,7 @@ addTypeCompte(libelle: string): Observable<typeCompte> {
   return this.http.post<typeCompte>(
     `${this.apiUrl}/ajouter`,
     body,
-    { headers: { 'Content-Type': 'application/json' } }
+     {responseType: 'text' as 'json' }
   );
 }
 
