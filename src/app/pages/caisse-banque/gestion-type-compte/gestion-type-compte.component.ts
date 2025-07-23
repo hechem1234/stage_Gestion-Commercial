@@ -1,9 +1,9 @@
-import { ChangeDetectorRef, Component, Input, TemplateRef, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, Input, TemplateRef, ViewChild } from '@angular/core';
 import { typeCompte } from 'src/app/models/typeCompte.model';
 import { AddOrUpdateTypeCompteComponent } from './add-or-update-type-compte/add-or-update-type-compte.component';
 import { SelectionModel } from '@angular/cdk/collections';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { UntypedFormControl } from '@angular/forms';
+import { UntypedFormControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -19,28 +19,37 @@ import { TypeCompteService } from 'src/app/services/type-compte.service';
   templateUrl: './gestion-type-compte.component.html',
   styleUrls: ['./gestion-type-compte.component.scss']
 })
-export class GestionTypeCompteComponent {
+export class GestionTypeCompteComponent implements AfterViewInit {
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
-  @ViewChild(MatPaginator, { static: true }) paginator!: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort!: MatSort;
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort) sort!: MatSort;
 
-  layoutCtrl = new UntypedFormControl('fullwidth');
-  dialogRef: any;
-  selectedPrintOption: string = 'simple';
-
+  // Colonnes à afficher dans le tableau
+  displayedColumns: string[] = ['checkbox', 'iDtype_compte', 'libelle', 'actions'];
+  
+  // Configuration des colonnes
   @Input()
   columns: TableColumn<typeCompte>[] = [
     { label: 'Sélection', property: 'checkbox', type: 'checkbox', visible: true },
     { label: 'Code Type Compte', property: 'iDtype_compte', type: 'text', visible: true },
     { label: 'Libellé Type Compte', property: 'libelle', type: 'text', visible: true },
+    { label: 'Actions', property: 'actions', type: 'button', visible: true }
   ];
+
+  // Formulaire pour ajouter/modifier un type de compte
+  compteForm: FormGroup;
+
+  layoutCtrl = new UntypedFormControl('fullwidth');
+  dialogRef: any;
+  selectedPrintOption: string = 'simple';
 
   isDesktop$: Observable<boolean>;
   pageSize = 10;
   pageSizeOptions: number[] = [5, 10, 20, 50];
-  dataSource: MatTableDataSource<typeCompte> | null = null;
+  dataSource: MatTableDataSource<typeCompte> = new MatTableDataSource<typeCompte>();
   selection = new SelectionModel<typeCompte>(true, []);
   isMobile: boolean = false;
+  isLoading: boolean = false;
 
   constructor(
     private dialog: MatDialog,
@@ -48,8 +57,15 @@ export class GestionTypeCompteComponent {
     private breakpointObserver: BreakpointObserver,
     private titleService: TitleService,
     private typeCompteService: TypeCompteService,
-    private cdRef: ChangeDetectorRef
+    private cdRef: ChangeDetectorRef,
+    private fb: FormBuilder
   ) {
+    // Initialisation du formulaire
+    this.compteForm = this.fb.group({
+      iDtype_compte: [{ value: '', disabled: true }],
+      libelle: ['', Validators.required]
+    });
+
     this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
       .pipe(
         map(result => !result.matches),
@@ -57,22 +73,29 @@ export class GestionTypeCompteComponent {
       );
   }
 
-  ngOnInit() {
-    this.titleService.setTitle('Liste Type Des Comptes');
+  ngAfterViewInit() {
+    // Configuration du paginator et du sort après l'initialisation de la vue
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
     this.loadData();
   }
 
+  ngOnInit() {
+    this.titleService.setTitle('Liste Type Des Comptes');
+  }
+
   loadData() {
+    this.isLoading = true;
     this.typeCompteService.getAllTypesCompte().subscribe({
       next: (data) => {
         console.log('Données reçues:', data);
-        this.dataSource = new MatTableDataSource(data);
-        this.dataSource.paginator = this.paginator;
-        this.dataSource.sort = this.sort;
+        this.dataSource.data = data;
+        this.isLoading = false;
         this.cdRef.detectChanges();
       },
       error: (err) => {
         console.error('Erreur lors du chargement des types de compte', err);
+        this.isLoading = false;
       }
     });
   }

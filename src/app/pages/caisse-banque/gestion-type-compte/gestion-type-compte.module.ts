@@ -27,6 +27,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink } from '@angular/router';
 import { PageLayoutModule } from 'src/@vex/components/page-layout/page-layout.module';
 import { ToolbarModule } from 'src/@vex/layout/toolbar/toolbar.module';
+import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 
 
 @NgModule({
@@ -63,7 +64,8 @@ import { ToolbarModule } from 'src/@vex/layout/toolbar/toolbar.module';
     MatNativeDateModule,
     MatDatepickerModule,
     MatChipsModule,
-    MatCardModule
-  ]
+    MatCardModule,
+    MatProgressSpinnerModule
+]
 })
 export class GestionTypeCompteModule { }
