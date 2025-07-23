@@ -34,7 +34,7 @@
       </div>
       
       <!-- Data Table -->
-      <table [dataSource]="dataSource" class="w-full div_round bg-[#005282]" mat-table matSort *ngIf="!isLoading">
+<table [dataSource]="dataSource" class="w-full div_round bg-white" mat-table matSort *ngIf="!isLoading">
         <ng-container matColumnDef="checkbox">
           <th mat-header-cell *matHeaderCellDef>
             <mat-checkbox (change)="$event ? masterToggle() : null"
@@ -81,7 +81,7 @@
           </td>
         </ng-container>
 
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+<tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-[#005282]"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns;" 
           class="hover:bg-hover trans-ease-out cursor-pointer">
         </tr>
@@ -110,8 +110,12 @@
 </vex-page-layout>
 
 <mat-menu #columnFilterMenu="matMenu" xPosition="before" yPosition="below">
-  <button (click)="toggleColumnVisibility(column, $event)" *ngFor="let column of columns" class="mat-menu-item block">
-    <mat-checkbox (click)="$event.stopPropagation()" [(ngModel)]="column.visible" color="primary">
+  <button *ngFor="let column of columns" class="mat-menu-item block" (click)="$event.stopPropagation()">
+    <mat-checkbox 
+      [(ngModel)]="column.visible" 
+      (click)="$event.stopPropagation()" 
+      color="primary"
+      (change)="updateDisplayedColumns()">
       {{ column.label }}
     </mat-checkbox>
   </button>

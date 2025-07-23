@@ -175,4 +175,9 @@ addOrUpdateCompte(typeCompte?: typeCompte): void {
       });
     }
   }
+  updateDisplayedColumns() {
+  this.displayedColumns = this.columns
+    .filter(column => column.visible)
+    .map(column => column.property);
+}
 }

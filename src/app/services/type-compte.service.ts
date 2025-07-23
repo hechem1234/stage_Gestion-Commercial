@@ -42,8 +42,9 @@ updateTypeCompte(typeCompte: typeCompte): Observable<typeCompte> {
   getTypeCompteById(id: string): Observable<typeCompte> {
     return this.http.get<typeCompte>(`${this.apiUrl}/${id}`);
   }
-  deleteTypeCompte(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/supprimer/${id}`);
-  }
+deleteTypeCompte(id: string): Observable<void> {
+  return this.http.delete<void>(`${this.apiUrl}/supprimer/iDtype_compte${id}`);
+}
+
 }
  
