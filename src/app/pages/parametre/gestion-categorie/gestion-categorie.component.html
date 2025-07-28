@@ -31,10 +31,10 @@
       </div>
       <div *ngIf="isDesktop$ | async" class="mx-5 my-2">
       <div class="overflow-auto ">
-        <table @stagger [dataSource]="dataSource" class="w-full div_round bg-[#005282] " mat-table matSort>
+        <table @stagger [dataSource]="dataSource" class="w-full div_round bg-white " mat-table matSort>
 
           <ng-container matColumnDef="checkbox">
-            <th mat-header-cell *matHeaderCellDef   >
+            <th mat-header-cell *matHeaderCellDef class="uppercase mat-sort-header text-white bg-[#005282]"  >
               <mat-checkbox (change)="$event ? masterToggle() : null"
                 [checked]="selection.hasValue() && isAllSelected()"
                 [indeterminate]="selection.hasValue() && !isAllSelected()" color="primary">
@@ -49,19 +49,35 @@
 
           <ng-container *ngFor="let column of columns; trackBy: trackByProperty">
             <ng-container *ngIf="column.type === 'text'" [matColumnDef]="column.property">
-              <th mat-header-cell *matHeaderCellDef class="uppercase mat-sort-header text-white"> {{ column.label }}</th>
+              <th mat-header-cell *matHeaderCellDef class="uppercase mat-sort-header "> {{ column.label }}</th>
               <td mat-cell *matCellDef="let row" [ngClass]="column.cssClasses">{{ row[column.property] }}</td>
             </ng-container>
           </ng-container>
 
           <ng-container matColumnDef="actions">
-            <th mat-header-cell *matHeaderCellDef></th>
+            <th mat-header-cell *matHeaderCellDef class="uppercase text-white">Actions</th>
             <td mat-cell *matCellDef="let row" class="text-secondary w-10">
-
+              <div class="flex items-center gap-1">
+                <button 
+                  mat-icon-button 
+                  (click)="updateCategorie(row); $event.stopPropagation()"
+                  matTooltip="Modifier"
+                  class="text-blue-600 hover:text-blue-800">
+                  <mat-icon svgIcon="mat:edit"></mat-icon>
+                </button>
+                <button 
+                  mat-icon-button 
+                  (click)="deleteCategorie(row); $event.stopPropagation()"
+                  matTooltip="Supprimer"
+                  class="text-red-600 hover:text-red-800">
+                  <mat-icon svgIcon="mat:delete"></mat-icon>
+                </button>
+              </div>
             </td>
           </ng-container>
+          
 
-          <tr mat-header-row *matHeaderRowDef="visibleColumns"></tr>
+          <tr mat-header-row *matHeaderRowDef="visibleColumns" class="bg-[#005282] text-white"></tr>
           <tr mat-row *matRowDef="let row; columns: visibleColumns;" (click)="updateCategorie(row)"
             class="hover:bg-hover trans-ease-out cursor-pointer" @fadeInUp>
           </tr>
@@ -119,7 +135,7 @@
 <ng-template #addCategorieDialog>
 
   <div class="flex items-center " mat-dialog-title>
-    <h2 class="headline m-0 flex-auto">Ajouter une Catégorie </h2>
+    <h2 class="headline m-0 flex-auto"> Catégorie </h2>
     <button class="text-secondary" mat-dialog-close mat-icon-button type="button">
       <mat-icon svgIcon="mat:close"></mat-icon>
     </button>

@@ -17,6 +17,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { famille_article } from 'src/app/models/famille-article.model';
 import { Router } from '@angular/router';
 import { TitleService } from 'src/@vex/services/title.services';
+import { FamilleArticleService } from 'src/app/service/famille-article.service';
 
 @UntilDestroy()
 @Component({
@@ -36,9 +37,9 @@ import { TitleService } from 'src/@vex/services/title.services';
     }
   ]
 })
-export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
+export class GestionFamilleArticleComponent implements OnInit {
   @ViewChild('printDialog') printDialog!: TemplateRef<any>;
-  
+
   layoutCtrl = new UntypedFormControl('fullwidth');
   dialogRef: any;
   selectedPrintOption: string = 'list';
@@ -51,7 +52,7 @@ export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
     { label: 'Désignation', property: 'designation', type: 'text', visible: true },
     { label: 'ID', property: 'id', type: 'text', visible: false },
     { label: 'Marge', property: 'marge', type: 'text', visible: false },
-    { label: 'Avec FODEC', property: 'avec_fodec', type: 'text', visible:false },
+    { label: 'Avec FODEC', property: 'avec_fodec', type: 'text', visible: false },
     { label: 'Taux TVA', property: 'taux_tva', type: 'text', visible: true },
     { label: 'Ordre', property: 'ordre', type: 'text', visible: true },
     { label: 'Code Fournisseur', property: 'code_fournisseur', type: 'text', visible: false },
@@ -64,7 +65,7 @@ export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
     { label: 'Marge Min', property: 'marge_min', type: 'text', visible: false },
     { label: 'Num Ordre', property: 'num_ordre', type: 'text', visible: false },
     { label: 'Date Modification', property: 'date_modification', type: 'text', visible: false },
-    { label: 'Date Création', property: 'date_creation', type: 'text', visible: false},
+    { label: 'Date Création', property: 'date_creation', type: 'text', visible: false },
     { label: 'Taux Remise', property: 'taux_remis', type: 'text', visible: false },
     { label: 'Date Début Stat Vente', property: 'date_debut_stat_vente', type: 'text', visible: false },
     { label: 'Date Fin Stat Vente', property: 'date_fin_stat_vente', type: 'text', visible: false },
@@ -75,7 +76,7 @@ export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
     { label: 'Etage', property: 'etage', type: 'text', visible: false },
     { label: 'Rayon', property: 'rayon', type: 'text', visible: false },
     { label: 'Casier', property: 'casier', type: 'text', visible: false },
-    { label: 'Actions', property: 'actions', type: 'button', visible: false}
+    { label: 'Actions', property: 'actions', type: 'button', visible: false }
   ];
 
   pageSize = 10;
@@ -93,7 +94,8 @@ export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
     private dialog: MatDialog,
     private router: Router,
     private breakpointObserver: BreakpointObserver,
-    private titleService: TitleService
+    private titleService: TitleService,
+    private familleArticleSer: FamilleArticleService
   ) {
     this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet])
       .pipe(
@@ -111,17 +113,18 @@ export class GestionFamilleArticleComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    this.dataSource = new MatTableDataSource();
+    this.loadDataFamilleArticle()
     this.titleService.setTitle('Liste Famille Article');
-    this.searchCtrl.valueChanges.pipe(
-      untilDestroyed(this)
-    ).subscribe(value => this.onFilterChange(value));
+
+  }
+  loadDataFamilleArticle() {
+    this.familleArticleSer.ListeDataFamilleArticle().subscribe((data) => {
+      this.dataSource.data = data
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    })
   }
 
-  ngAfterViewInit() {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
-  }
 
   onFilterChange(value: string) {
     if (!this.dataSource) {

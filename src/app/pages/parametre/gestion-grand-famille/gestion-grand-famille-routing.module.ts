@@ -3,11 +3,12 @@ import { RouterModule, Routes } from '@angular/router';
 import { GestionGrandFamilleComponent } from './gestion-grand-famille.component';
 
 const routes: Routes = [
-      {
-        path:'home',
-        component:GestionGrandFamilleComponent,
-        
-      },
+
+  {
+    path:'home',
+    component:GestionGrandFamilleComponent,
+    
+  },
 ];
 
 @NgModule({

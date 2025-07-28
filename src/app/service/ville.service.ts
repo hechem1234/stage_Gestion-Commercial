@@ -9,7 +9,7 @@ import { ville } from '../models/ville.model';
 })
 export class VilleService {
 
-  private apiUrl = `${environment.apiUrl}/api/ville`;
+  private apiUrl = `${environment.apiUrl}/ville`;
 
   constructor(private http: HttpClient) { }
 

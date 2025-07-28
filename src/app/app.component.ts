@@ -203,10 +203,11 @@ export class AppComponent implements OnInit {
               },
               {
                 type: "link",
-                label: "Gestion Grand Famille ",
+                label: "Gestion Grand Famille",
                 route: "pages/param-grand-famille/home",
-                icon: "mat:folder",
+                icon: "mat:folder_special",
               },
+              
               {
                 type: "link",
                 label: "Gestion Ville ",
@@ -285,7 +286,7 @@ export class AppComponent implements OnInit {
                 type: "link",
                 label: "Gestion Retrait",
                 route: "pages/gestion-retrait/home",
-                icon: "mat:inventory_2",
+                icon: "mat:inventory",
               },
             ]
 

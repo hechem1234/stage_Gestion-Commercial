@@ -63,7 +63,7 @@
       <mat-form-field appearance="outline" class="col-span-12 md:col-span-3">
         <mat-label><mat-icon svgIcon="mat:category"></mat-icon>Code Groupe Famille</mat-label>
         <mat-select formControlName="code_gfamile">
-          <mat-option *ngFor="let option of groupfamille" [value]="option">{{ option }}</mat-option>
+          <mat-option *ngFor="let option of groupfamille" [value]="option.code_Gfamille">{{ option.code_Gfamille }} | {{ option.designation }}</mat-option>
           <mat-option (click)="add()">
             <mat-icon svgIcon="mat:add" class="mr-1"></mat-icon>
             Ajouter

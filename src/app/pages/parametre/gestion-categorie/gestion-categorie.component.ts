@@ -19,6 +19,7 @@ import { map, shareReplay } from 'rxjs/operators';
 
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { TitleService } from 'src/@vex/services/title.services';
+import { CategorieService } from 'src/app/service/categorie.service';
 @UntilDestroy()
 @Component({
   selector: 'vex-gestion-categorie',
@@ -50,23 +51,24 @@ export class GestionCategorieComponent implements OnInit, AfterViewInit {
   columns: TableColumn<Categorie>[] = [
     { label: 'Checkbox', property: 'checkbox', type: 'checkbox', visible: true },
     { label: 'Catégorie', property: 'categorie', type: 'text', visible: true, cssClasses: ['text-secondary', 'font-medium'] },
-    { label: 'Désignation', property: 'designation', type: 'text', visible: true, cssClasses: ['text-secondary'] }
+    { label: 'Désignation', property: 'designation', type: 'text', visible: true, cssClasses: ['text-secondary'] },
+    { label: 'Actions', property: 'actions', type: 'button', visible: true },
   ];
 
   pageSize = 10;
   pageSizeOptions: number[] = [5, 10, 20, 50];
-  dataSource: MatTableDataSource<Categorie> | null;
+  dataSource: MatTableDataSource<Categorie>;
   selection = new SelectionModel<Categorie>(true, []);
   searchCtrl = new UntypedFormControl();
-isDesktop$: Observable<boolean>;
+  isDesktop$: Observable<boolean>;
   labels = aioTableLabels;
   addCategorieForm: FormGroup;
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder,private titleService: TitleService,private breakpointObserver: BreakpointObserver) {
-          this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet]) .pipe(
+  constructor(private dialog: MatDialog, private router: Router, private fb: FormBuilder, private titleService: TitleService, private breakpointObserver: BreakpointObserver, private categorieService: CategorieService) {
+    this.isDesktop$ = this.breakpointObserver.observe([Breakpoints.Handset, Breakpoints.Tablet]).pipe(
       map(result => !result.matches),
       shareReplay());
     this.addCategorieForm = this.fb.group({
@@ -80,7 +82,8 @@ isDesktop$: Observable<boolean>;
   }
 
   ngOnInit() {
-    this.dataSource = new MatTableDataSource();
+    this.loadCategories();
+
     this.titleService.setTitle('Liste Catégorie');
     this.searchCtrl.valueChanges.pipe(
       untilDestroyed(this)
@@ -100,12 +103,6 @@ isDesktop$: Observable<boolean>;
     value = value.toLowerCase();
     this.dataSource.filter = value;
   }
-
-  deleteCategories(): void {}
-  deleteCategorie(): void {}
-
-  updateCategorie(row): void {}
-
   fermer() {
     this.router.navigate(['']);
   }
@@ -139,12 +136,96 @@ isDesktop$: Observable<boolean>;
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        console.log('Nouvelle catégorie:', result);
+        this.saveCategorie();
+      }
+      this.resetForm();
+    });
+  }
+  editMode = false;
+  currentCategorie: Categorie | null = null;
+
+  saveCategorie(): void {
+    if (this.addCategorieForm.invalid) {
+      alert('Veuillez remplir tous les champs obligatoires');
+      return;
+    }
+
+    const formValue = this.addCategorieForm.getRawValue();
+
+    const data: Categorie = {
+      categorie: formValue.categorie,
+      designation: formValue.designation
+    };
+
+    if (this.editMode && this.currentCategorie) {
+      this.categorieService.AddOrUpdate(data).pipe(
+        untilDestroyed(this)
+      ).subscribe(() => {
+        this.loadCategories();
+        this.editMode = false;
+      });
+    } else {
+      this.categorieService.AddOrUpdate(data).pipe(
+        untilDestroyed(this)
+      ).subscribe(() => this.loadCategories());
+    }
+  }
+
+
+
+  loadCategories(): void {
+    this.categorieService.listerCategories().pipe(
+      untilDestroyed(this)
+    ).subscribe({
+      next: (categories) => {
+        this.dataSource = new MatTableDataSource(categories);
+        this.dataSource.paginator = this.paginator;
+        this.dataSource.sort = this.sort;
+      },
+      error: (err) => {
+        console.error('Erreur lors du chargement des catégories', err);
       }
     });
+  }
+  updateCategorie(row: Categorie): void {
+    this.editMode = true;
+    this.currentCategorie = row;
+    this.addCategorieForm.patchValue({
+      categorie: row.categorie,
+      designation: row.designation
+    });
+
+    // Optionally disable `categorie` field if it's a key
+    this.addCategorieForm.get('categorie')?.disable();
+
+    this.openAddCategorieDialog();
+  }
+  deleteCategorie(categorie: Categorie): void {
+    if (confirm(`Supprimer la catégorie "${categorie.designation}" ?`)) {
+      this.categorieService.supprimerCategorie(categorie.categorie).pipe(
+        untilDestroyed(this)
+      ).subscribe(() => {
+        this.loadCategories();
+        this.selection.clear();
+      });
+    }
+  }
+
+  deleteCategories(): void {
+    this.selection.selected.forEach(cat => this.deleteCategorie(cat));
+  }
+  resetForm(): void {
+    this.editMode = false;
+    this.currentCategorie = null;
+    this.addCategorieForm.reset();
+    this.addCategorieForm.get('categorie')?.enable();
   }
 
   onNoClick(): void {
     this.dialog.closeAll();
+    this.resetForm();
   }
+
 }
+
+

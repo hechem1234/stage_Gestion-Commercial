@@ -29,7 +29,6 @@ import {MatCardModule} from '@angular/material/card';
 @NgModule({
   declarations: [
     GestionCategorieComponent,
-   
   ],
   imports: [
     CommonModule,
@@ -39,7 +38,7 @@ import {MatCardModule} from '@angular/material/card';
     MatCheckboxModule,
     MatInputModule,
     MatFormFieldModule,
-    MatIconModule,
+   
     MatButtonModule,
     MatListModule,
     MatToolbarModule,
